@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor de Risco</title>
+</head>
+<body>
+    <h1>Painel Preventivo de Cancelamento</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Nota de Risco</th>
+                <th>Nível</th>
+                <th>Motivo Identificado</th>
+                <th>Ação Sugerida</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clientes %}
+            <tr>
+                <td><strong>{{ c.empresa }}</strong></td>
+                <td>{{ c.score }} / 100</td>
+                <td><span class="badge {{ c.nivel }}">{{ c.nivel }}</span></td>
+                <td>{{ c.motivo }}</td>
+                <td>{{ c.acao }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
