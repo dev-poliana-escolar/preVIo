@@ -1,0 +1,65 @@
+{
+  "clientes": 134,
+  "positivos": 34,
+  "regra_alerta": "Classe alto na dimensão avaliada, ou em pelo menos uma dimensão no combinado",
+  "impacto_mensal_observado_brl": 203458.54,
+  "latencia_ms": {
+    "media": 3760.7,
+    "p95": 3869.56
+  },
+  "classes": {
+    "early_churn_risk": {
+      "baixo": 0,
+      "medio": 0,
+      "alto": 36,
+      "dados_insuficientes": 98
+    },
+    "revenue_churn_risk": {
+      "baixo": 43,
+      "medio": 2,
+      "alto": 67,
+      "dados_insuficientes": 22
+    }
+  },
+  "dados_insuficientes": {
+    "early_churn_risk": 98,
+    "revenue_churn_risk": 22,
+    "ao_menos_uma_dimensao": 101,
+    "ambas_dimensoes": 19
+  },
+  "metricas": {
+    "early_churn_risk": {
+      "vp": 9,
+      "fp": 27,
+      "fn": 25,
+      "vn": 73,
+      "recall": 0.2647058823529412,
+      "precisao": 0.25,
+      "f1": 0.2571428571428571,
+      "taxa_falsos_positivos": 0.27,
+      "impacto_mensal_capturado_brl": 70055.46
+    },
+    "revenue_churn_risk": {
+      "vp": 14,
+      "fp": 53,
+      "fn": 20,
+      "vn": 47,
+      "recall": 0.4117647058823529,
+      "precisao": 0.208955223880597,
+      "f1": 0.27722772277227725,
+      "taxa_falsos_positivos": 0.53,
+      "impacto_mensal_capturado_brl": 99988.01
+    },
+    "combinado": {
+      "vp": 19,
+      "fp": 62,
+      "fn": 15,
+      "vn": 38,
+      "recall": 0.5588235294117647,
+      "precisao": 0.2345679012345679,
+      "f1": 0.33043478260869563,
+      "taxa_falsos_positivos": 0.62,
+      "impacto_mensal_capturado_brl": 133632.46
+    }
+  }
+}
