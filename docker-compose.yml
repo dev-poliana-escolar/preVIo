@@ -4,4 +4,12 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - .:/app
+      - .:/app                 
+      - ./dados:/app/dados:ro  # planilhas (somente leitura)
+    environment:
+      PREVIO_DADOS: /app/dados
+      
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate
+      OLLAMA_MODELO: qwen2.5:1.5b
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # necessário no Linux
