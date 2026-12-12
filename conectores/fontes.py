@@ -23,11 +23,26 @@ Padronização feita aqui (e só aqui):
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import logging
 from pathlib import Path
 
 import pandas as pd
 
-FUSO = "America/Fortaleza"  
+FUSO = "America/Fortaleza"
+logger = logging.getLogger(__name__)
+
+
+def _chave_texto(s: pd.Series) -> pd.Series:
+    # Planilhas podem entregar identificadores inteiros como floats.
+    return s.astype("string").str.strip().str.replace(r"^([0-9]+)\.0+$", r"\1", regex=True)
+
+
+def _cnpj(s: pd.Series) -> pd.Series:
+    return _chave_texto(s).str.replace(r"[^0-9]", "", regex=True).replace("", pd.NA)
+
+
+def _etiqueta(s: pd.Series) -> pd.Series:
+    return _chave_texto(s).str.replace(r"\s+", " ", regex=True).str.upper().replace("", pd.NA)
 
 # Funções de conversão de data (cada sistema usa um formato diferente)
 def data_bitrix(s: pd.Series) -> pd.Series:
@@ -94,6 +109,21 @@ class FonteArquivos(Fonte):
         self.pasta = Path(pasta_dados)
         self.usar_cache = usar_cache
         self._memo: dict[str, pd.DataFrame] = {}
+        self.orfaos: dict[str, int] = {}
+
+    def _registrar_orfaos(self, juncao: str, total: int) -> None:
+        self.orfaos[juncao] = total
+        logger.log(logging.WARNING if total else logging.INFO, "%s: %d órfãos", juncao, total)
+
+    def _cruzar(self, esquerda: pd.DataFrame, direita: pd.DataFrame,
+                *, chave: str, juncao: str) -> pd.DataFrame:
+        cruzado = esquerda.merge(
+            direita.dropna(subset=[chave]), on=chave, how="left",
+            validate="many_to_one", indicator=True,
+        )
+        encontrou = cruzado["_merge"].eq("both")
+        self._registrar_orfaos(juncao, int((~encontrou).sum()))
+        return cruzado.loc[encontrou].drop(columns="_merge").reset_index(drop=True)
 
     # leitura bruta
     def _ler(self, nome: str) -> pd.DataFrame:
@@ -116,7 +146,7 @@ class FonteArquivos(Fonte):
         return pd.DataFrame({
             "cliente_id": b["ID"],
             "nome": b["Nome da empresa"],
-            "cnpj": b["CNPJ"],
+            "cnpj": _cnpj(b["CNPJ"]),
             "segmento": b["Segmento da Empresa"], # B2G / B2B
             "area": b["Área de atuação Empresa"],
             "prioridade_suporte": b["Ordem de Priorização (Suporte)"],
@@ -131,10 +161,11 @@ class FonteArquivos(Fonte):
             "ponto_id": b["ID"],
             "cliente_id": b["Cliente (ID da empresa)"],
             "nome": b["Nome do Ponto"],
-            "etiqueta": b["Etiqueta"], # chave com o Zabbix
+            "etiqueta": _etiqueta(b["Etiqueta"]), # chave com o Zabbix
             "ativo_flag": b["Ponto Ativo"].eq("sim"),
             "inicio": data_bitrix(b["Data Início Contrato"]),
             "fim": data_bitrix(b["Data Fim Contrato"]),
+            "criado_em": data_bitrix(b["Criado em"]),
         })
 
     def chamados(self) -> pd.DataFrame:
@@ -165,6 +196,11 @@ class FonteArquivos(Fonte):
             "categoria": b["[Sugerido] Categoria do motivo"],
             "valor_mensal": b["[Sugerido] Valor mensal impactado"],
             "data": data_bitrix(b["Criado em"]),
+            "data_efetiva": data_bitrix(b["[Sugerido] Data efetiva da desativação"]),
+            "pontos_ids": _chave_texto(b["[Cancelamento] - Pontos"]).map(
+                lambda ids: tuple(int(ponto) for ponto in ids.split(";") if ponto.strip()),
+                na_action="ignore",
+            ),
         })
 
     def faturamento(self) -> pd.DataFrame:
@@ -175,25 +211,35 @@ class FonteArquivos(Fonte):
             "vigencia_fim": data_omie(b["Vigência Fim"]),
             "valor": b["Valor Bruto da Nota"],
             "pontos_faturados": b["Quantidade de pontos faturados"],
+            "numero_fiscal": _chave_texto(b["Número NFCom"]).replace("", pd.NA),
+            "periodicidade": b["Periodicidade"],
         })
 
     # Omie 
     def titulos(self) -> pd.DataFrame:
         """Contas a receber, já com `cliente_id` do Bitrix (ligação por CNPJ)."""
         cr = self._ler("omie_contas_receber")
-        oc = self._ler("omie_clientes")[["codigo_cliente_omie", "cnpj_cpf"]]
-        emp = self.empresas()[["cliente_id", "cnpj"]]
+        oc = self._ler("omie_clientes")[["codigo_cliente_omie", "cnpj_cpf"]].copy()
+        oc["cnpj"] = _cnpj(oc.pop("cnpj_cpf"))
+        oc["codigo_cliente_omie"] = _chave_texto(oc["codigo_cliente_omie"]).replace("", pd.NA)
+        oc["cnpj"] = oc["cnpj"].where(oc["codigo_cliente_omie"].notna())
+        cr["codigo_cliente_omie"] = _chave_texto(cr["codigo_cliente_fornecedor"]).replace("", pd.NA)
+        emp = self.empresas()[["cliente_id", "cnpj"]].dropna(subset=["cliente_id"])
 
-        ponte = oc.merge(emp, left_on="cnpj_cpf", right_on="cnpj", how="inner")
-        df = cr.merge(ponte[["codigo_cliente_omie", "cliente_id"]],
-                      left_on="codigo_cliente_fornecedor",
-                      right_on="codigo_cliente_omie", how="inner")
+        ponte = self._cruzar(oc, emp, chave="cnpj", juncao="omie_clientes → empresas")
+        df = self._cruzar(
+            cr, ponte[["codigo_cliente_omie", "cliente_id"]],
+            chave="codigo_cliente_omie", juncao="titulos → ponte Omie/Bitrix",
+        )
         return pd.DataFrame({
             "titulo_id": df["codigo_lancamento_omie"],
             "cliente_id": df["cliente_id"],
             "vencimento": data_omie(df["data_vencimento"]),
             "pagamento": data_omie(df["data_pagamento"]),   # vazio = não pago
             "valor": df["valor_documento"],
+            "emissao": data_omie(df["data_emissao"]),
+            "registro": data_omie(df["data_registro"]),
+            "numero_fiscal": _chave_texto(df["numero_documento_fiscal"]).replace("", pd.NA),
         })
 
     # Zabbix
@@ -203,18 +249,21 @@ class FonteArquivos(Fonte):
         No Zabbix cada problema tem 2 linhas: abertura (value=1) e recuperação
         (value=0). A abertura aponta para a recuperação por `r_eventid`.
         Duração = clock da recuperação - clock da abertura.
-        Se r_eventid == 0, o problema não foi resolvido até a data de corte
-        (`fim` fica vazio).
+        Se r_eventid == 0, a extração não registra recuperação (`fim` vazio).
         """
         z = self._ler("zabbix_eventos")
         z["quando"] = data_zabbix(z["clock"])
         aberturas = z[z["value"] == 1].copy()
-        recuperacao = z[z["value"] == 0].set_index("eventid")["quando"]
+        recuperacao = z[z["value"] == 0].dropna(subset=["eventid"]).set_index("eventid")["quando"]
         aberturas["fim"] = aberturas["r_eventid"].map(recuperacao)
+        referenciadas = aberturas["r_eventid"].notna() & aberturas["r_eventid"].ne(0)
+        self._registrar_orfaos("zabbix_aberturas → recuperacoes",
+                               int((referenciadas & aberturas["fim"].isna()).sum()))
 
-        pts = self.pontos()[["ponto_id", "cliente_id", "etiqueta"]]
-        aberturas = aberturas.merge(
-            pts, left_on="tag_CODIGO_INTEGRACAO_PONTO_ACESSO", right_on="etiqueta", how="inner"
+        aberturas["etiqueta"] = _etiqueta(aberturas["tag_CODIGO_INTEGRACAO_PONTO_ACESSO"])
+        pts = self.pontos()[["ponto_id", "cliente_id", "etiqueta"]].dropna(subset=["ponto_id", "cliente_id"])
+        aberturas = self._cruzar(
+            aberturas, pts, chave="etiqueta", juncao="zabbix_aberturas → pontos",
         )
         out = pd.DataFrame({
             "evento_id": aberturas["eventid"],
