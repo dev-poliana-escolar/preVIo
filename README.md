@@ -11,6 +11,7 @@ b. Docker com Docker Compose para executar em contêiner.
 ## Sumário
 1. [Executar localmente com venv](#1-executar-localmente-com-venv)
 2. [Executar com Docker Compose](#2-executar-com-docker-compose)
+3. [Configurar geração de mensagens](#geração-de-mensagens-ollama)
 
 ## 1. Executar localmente com `venv`
 
@@ -60,3 +61,16 @@ b. Docker com Docker Compose para executar em contêiner.
     ```bash
     docker compose down
     ```
+
+## Geração de mensagens (Ollama)
+
+A função de geração de mensagens usa o Ollama local e o modelo `qwen2.5:1.5b`.\
+Instale o Ollama na sua máquina e baixe o modelo:
+
+```bash
+ollama pull qwen2.5:1.5b
+ollama list
+```
+
+Antes de gerar uma mensagem, mantenha o serviço do Ollama em execução.\
+No Docker Compose, o projeto já aponta para o Ollama.
