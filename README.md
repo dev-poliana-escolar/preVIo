@@ -3,6 +3,8 @@
 Aplicação web em Flask para visualizar uma análise demonstrativa de risco de
 perda de clientes. Os dados usados atualmente são simulados.
 
+Para executar a previsão por cliente e consultar os relatórios, veja o [guia do motor híbrido](docs/MOTOR_HIBRIDO.md).
+
 ## Requisitos
 
 a. Python 3.12+ para executar localmente; ou \
