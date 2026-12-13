@@ -1,5 +1,7 @@
 # Experimentos de previsão de churn do Grupo Interjato
 
+Para interpretar siglas, campos e resultados individuais, consulte o [dicionário dos benchmarks](../../dados/benchmarks/DICIONARIO.md).
+
 A [amostra congelada](baseline/amostra.json) reúne 34 clientes com desativação e 100 controles, no corte de 02/03/2026 às 12h em Fortaleza. O impacto mensal observado soma R$ 203.458,54. SHA-256 da amostra: `f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6`.
 
 | Experimento | VP / FP | Recall | Impacto mensal capturado | Evidência |
