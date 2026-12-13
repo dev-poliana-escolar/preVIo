@@ -6,15 +6,15 @@ import os
 from pathlib import Path
 from random import Random
 from statistics import mean
-from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
 
 import pandas as pd
 from typesafe_sdk import TypeSafeClient
 
-from motor import laya_engine, laya_engine_v1
-from motor.laya_engine_v1 import CAMPOS, MODELO
+from motor.metricas_benchmark import _gravar, _metricas
+from arquivo_ia.motor import laya_engine, laya_engine_v1
+from arquivo_ia.motor.laya_engine_v1 import CAMPOS, MODELO
 from motor.preve_risco import preparar_base_clientes
 
 CORTE = "2026-03-02 12:00:00"
@@ -22,20 +22,7 @@ SEED = 20260302
 POSITIVOS = 34
 NEGATIVOS = 100
 OLLAMA_LOCAL = "http://127.0.0.1:11434"
-PASTA_PADRAO = Path(__file__).resolve().parents[1] / "docs/benchmarks"
-
-
-def _gravar(caminho: Path, dados: dict | list[dict]) -> None:
-    # A troca atômica preserva o último checkpoint completo se a execução parar.
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=caminho.parent, delete=False) as arquivo:
-        temporario = Path(arquivo.name)
-        try:
-            json.dump(dados, arquivo, ensure_ascii=False, indent=2, allow_nan=False)
-            arquivo.write("\n")
-            arquivo.flush()
-            temporario.replace(caminho)
-        finally:
-            temporario.unlink(missing_ok=True)
+PASTA_PADRAO = Path(__file__).resolve().parents[1] / "benchmarks"
 
 
 def _amostra(caminho: Path) -> dict:
@@ -120,24 +107,6 @@ def _inferir(amostra: dict, amostra_path: Path, caminho: Path, modelo: str) -> d
     return resultados
 
 
-def _metricas(linhas: list[dict], alertas: list[bool]) -> dict:
-    reais = [linha["alvo_cancelamento_total"] or linha["alvo_cancelamento_parcial"] for linha in linhas]
-    tp = sum(real and alerta for real, alerta in zip(reais, alertas, strict=True))
-    fp = sum(not real and alerta for real, alerta in zip(reais, alertas, strict=True))
-    fn = sum(reais) - tp
-    tn = len(reais) - sum(reais) - fp
-    capturado = sum(linha["alvo_valor_mensal_impactado"] or 0
-                    for linha, real, alerta in zip(linhas, reais, alertas, strict=True) if real and alerta)
-    return {
-        "vp": tp, "fp": fp, "fn": fn, "vn": tn,
-        "recall": tp / (tp + fn) if tp + fn else None,
-        "precisao": tp / (tp + fp) if tp + fp else None,
-        "f1": 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else None,
-        "taxa_falsos_positivos": fp / (fp + tn) if fp + tn else None,
-        "impacto_mensal_capturado_brl": round(capturado, 2),
-    }
-
-
 def _relatorio(amostra: dict, resultados: dict) -> dict:
     linhas = amostra["clientes"]
     avaliacoes = [resultados[str(linha["cliente_id"])] for linha in linhas]
@@ -177,7 +146,7 @@ def main() -> None:
     rodada = {"laya-interjato-v2:latest": "v2", "laya-interjato-v3:latest": "v3"}.get(modelo, "baseline")
     pasta = args.pasta or PASTA_PADRAO / rodada
     pasta.mkdir(parents=True, exist_ok=True)
-    amostra_path = (args.pasta or PASTA_PADRAO / "baseline") / "amostra.json"
+    amostra_path = args.pasta / "amostra.json" if args.pasta else PASTA_PADRAO.parents[1] / "dados/benchmarks/amostra.json"
     if modelo != MODELO and not amostra_path.is_file():
         parser.error(f"A amostra congelada precisa existir em {amostra_path}")
     sufixo = "" if modelo == MODELO else f"_{quote(modelo.removesuffix(':latest'), safe='')}"

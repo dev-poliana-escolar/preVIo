@@ -5,10 +5,7 @@ __pycache__/
 !.env.example
 
 dados/.cache_*.pkl
-dados_treino/
-modelos/*.gguf
-/laya-interjato-v2.gguf
-
-/dados_treino_v3/
+arquivo_ia/dados_treino/
+arquivo_ia/dados_treino_v3/
 *.gguf
 *.jsonl

@@ -10,10 +10,10 @@ import pandas as pd
 from typesafe_sdk import Choice, RetryPolicy, TypeSafeClient, TypeSafeError
 
 from conectores.fontes import FonteArquivos
-from motor.diagnostico_sinal import preparar_particoes, pipeline_tabular, regressao_logistica
+from motor.treino_hibrido import preparar_particoes, pipeline_tabular, regressao_logistica
 
 RAIZ = Path(__file__).resolve().parents[1]
-AMOSTRA = RAIZ / "docs/benchmarks/baseline/amostra.json"
+AMOSTRA = RAIZ / "dados/benchmarks/amostra.json"
 MODELO = RAIZ / "modelos/hibrido_logistica.joblib"
 SEM_SINAIS = "Sem sinais críticos de risco no corte"
 ACAO_ROTINA = "Manter acompanhamento de rotina (sem intervenção urgente)."

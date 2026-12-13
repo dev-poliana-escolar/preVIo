@@ -2,7 +2,9 @@
 .git
 __pycache__
 *.pyc
-dados
+dados/*
+!dados/benchmarks/
+arquivo_ia/
 .env
 **/.env
 **/.venv

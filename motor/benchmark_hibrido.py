@@ -9,11 +9,11 @@ import pandas as pd
 from sklearn.metrics import auc, precision_recall_curve, roc_auc_score
 
 from conectores.fontes import FonteArquivos
-from motor.benchmark_laya import _gravar, _metricas
+from motor.metricas_benchmark import _gravar, _metricas
 from motor.features import consolidar_clientes
 from motor.hibrido_engine import AMOSTRA, MODELO, RAIZ, avaliar_cliente, cliente_laya
 
-SAIDA = AMOSTRA.parents[1] / "hibrido"
+SAIDA = RAIZ / "docs/benchmarks/hibrido"
 HASH_AMOSTRA = "f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6"
 
 

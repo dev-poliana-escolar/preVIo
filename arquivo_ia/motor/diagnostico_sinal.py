@@ -1,23 +1,18 @@
-"""Execute com python -m motor.diagnostico_sinal para reproduzir as tabelas."""
+"""Execute com python -m arquivo_ia.motor.diagnostico_sinal para reproduzir as tabelas."""
 import json
 from pathlib import Path
 
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (auc, f1_score, precision_recall_curve, precision_score,
                              recall_score, roc_auc_score)
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 from conectores.fontes import FonteArquivos
-from motor.features import consolidar_clientes
+from motor.treino_hibrido import preparar_particoes, pipeline_tabular, regressao_logistica
 
-RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "docs/benchmarks/diagnostico_sinal"
-JANELA = pd.Timedelta(days=177)
+RAIZ = Path(__file__).resolve().parents[2]
+SAIDA = RAIZ / "arquivo_ia/benchmarks/diagnostico_sinal"
 SEED = 20260302
 
 
@@ -40,44 +35,8 @@ def perfil(teste, colunas):
     return pd.DataFrame(registros).sort_values("efeito_com_cobertura", key=abs, ascending=False)
 
 
-def preparar_particoes(amostra, fonte):
-    corte = pd.Timestamp(amostra["data_corte"])
-    teste = pd.DataFrame(amostra["clientes"]).set_index("cliente_id")
-    colunas = [c for c in teste if not c.startswith("alvo_")]
-    teste["alvo"] = teste.alvo_cancelamento_parcial | teste.alvo_cancelamento_total
-    assert teste.index.is_unique and teste.pontos_ativos.gt(0).all() and len(teste) == 134 and teste.alvo.sum() == 34
-    dados = fonte.carregar_tudo()
-    eventos = dados["cancelamentos"]
-    eventos = eventos[eventos.tipo.isin(["Contrato completo", "Ponto(s) específico(s)"])]
-    def positivos(inicio):
-        data = eventos.data_efetiva
-        return eventos.loc[(data > inicio) & (data <= inicio + JANELA), "cliente_id"]
-
-    assert (teste.index.isin(positivos(corte)) == teste.alvo).all()
-    partes = []
-    cortes = []
-    for distancia in (367, 184):
-        inicio = corte - pd.Timedelta(days=distancia)
-        base = consolidar_clientes({**dados, "cancelamentos": eventos.iloc[:0]}, inicio)
-        base = base.set_index("cliente_id")
-        base["alvo"] = base.index.isin(positivos(inicio))
-        base = base.loc[~base.index.isin(teste.index) & base.pontos_ativos.gt(0)]
-        partes.append(base)
-        cortes.append(dict(corte=inicio, fim=inicio + JANELA, linhas=len(base), positivos=base.alvo.sum()))
-    return pd.concat(partes), teste, colunas, cortes
-
-
-def pipeline_tabular(estimador):
-    return make_pipeline(SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
-                         StandardScaler(), estimador)
-
-
-def regressao_logistica():
-    return LogisticRegression(class_weight="balanced", max_iter=2000)
-
-
 def main():
-    amostra = json.loads((RAIZ / "docs/benchmarks/baseline/amostra.json").read_text())
+    amostra = json.loads((RAIZ / "dados/benchmarks/amostra.json").read_text())
     treino, teste, colunas, cortes = preparar_particoes(amostra, FonteArquivos(RAIZ / "dados", usar_cache=False))
     modelos = {
         "Logística": regressao_logistica(),

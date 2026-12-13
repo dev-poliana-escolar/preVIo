@@ -56,9 +56,9 @@ Ao menos uma dimensão retornou `dados_insuficientes` para **101 clientes**. Amb
 Na raiz do projeto, com as dependências instaladas e o Ollama local disponível, execute:
 
 ```bash
-python -m motor.benchmark_laya
+python -m arquivo_ia.motor.benchmark_laya
 ```
 
-- [amostra.json](amostra.json) contém a amostra congelada, os indicadores no corte e os alvos observados.
+- [amostra.json](../../../dados/benchmarks/amostra.json) contém a amostra congelada, os indicadores no corte e os alvos observados.
 - [resultados.json](resultados.json) contém as respostas, probabilidades e latências por cliente, além dos hashes da amostra e do motor e do digest do modelo.
 - [metricas.json](metricas.json) contém os indicadores agregados. Com o checkpoint compatível, o script reutiliza as 134 respostas gravadas.

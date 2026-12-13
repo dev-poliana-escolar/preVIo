@@ -1,4 +1,4 @@
-"""Gera os JSONL churn-v2. Execute com python -m motor.gerar_dataset_treino_v3."""
+"""Gera os JSONL churn-v2. Execute com python -m arquivo_ia.motor.gerar_dataset_treino_v3."""
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,10 +8,10 @@ import pandas as pd
 
 from conectores.fontes import FonteArquivos
 from motor.features import consolidar_clientes
-from motor.laya_engine import CONTRATO, OPCOES, QUESTIONS, montar_state
+from arquivo_ia.motor.laya_engine import CONTRATO, OPCOES, QUESTIONS, montar_state
 
-RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "dados_treino_v3"
+RAIZ = Path(__file__).resolve().parents[2]
+SAIDA = RAIZ / "arquivo_ia/dados_treino_v3"
 HORIZONTE = pd.Timedelta(days=177)
 EARLY, REVENUE = QUESTIONS
 PERGUNTAS = {k: v.model_dump(mode="json", exclude_none=True) for k, v in QUESTIONS.items()}
@@ -122,7 +122,7 @@ def sinteticos(reais, rng):
 
 
 def main():
-    congelada = json.loads((RAIZ / "docs/benchmarks/baseline/amostra.json").read_text())
+    congelada = json.loads((RAIZ / "dados/benchmarks/amostra.json").read_text())
     corte = pd.Timestamp(congelada["data_corte"])
     excluidos = {r["cliente_id"] for r in congelada["clientes"]}
     assert len(excluidos) == 134

@@ -5,12 +5,12 @@ from random import Random
 import pandas as pd
 
 from conectores.fontes import FonteArquivos
-from motor.benchmark_laya import PASTA_PADRAO, SEED
+from arquivo_ia.motor.benchmark_laya import SEED
 from motor.features import consolidar_clientes
-from motor.laya_engine_v1 import OPCOES, QUESTIONS, montar_state
+from arquivo_ia.motor.laya_engine_v1 import OPCOES, QUESTIONS, montar_state
 from motor.preve_risco import PASTA_DADOS
 
-SAIDA = PASTA_DADOS.parent / "dados_treino"
+SAIDA = PASTA_DADOS.parent / "arquivo_ia/dados_treino"
 HORIZONTE = pd.Timedelta(days=27)
 EARLY, REVENUE = QUESTIONS
 PERGUNTAS = {nome: pergunta.model_dump(mode="json", exclude_none=True)
@@ -127,7 +127,7 @@ def _distribuicao(linhas):
 
 
 def main():
-    amostra = json.loads((PASTA_PADRAO / "amostra.json").read_text())
+    amostra = json.loads((PASTA_DADOS / "benchmarks/amostra.json").read_text())
     corte_teste = pd.Timestamp(amostra["data_corte"])
     ids_teste = {linha["cliente_id"] for linha in amostra["clientes"]}
     rng = Random(SEED)

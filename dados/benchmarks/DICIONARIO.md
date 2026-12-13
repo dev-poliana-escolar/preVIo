@@ -39,9 +39,9 @@ No JSON, `0.588235` representa uma fração e corresponde a aproximadamente 58,8
 
 | Onde procurar | O que se encontra |
 |---|---|
-| [baseline/amostra.json](../../docs/benchmarks/baseline/amostra.json) | Lista `clientes` com o ID, os indicadores congelados e os alvos. Use `cliente_id` para cruzar com todos os resultados. |
-| [baseline](../../docs/benchmarks/baseline/RELATORIO.md), [v2](../../docs/benchmarks/v2/COMPARATIVO.md), [v3](../../docs/benchmarks/v3/RELATORIO_V3.md) | `resultados*.json` contém as respostas individuais do Laya, indexadas pela representação textual do ID. `metricas*.json` agrega a rodada por dimensão e regra combinada. |
-| [diagnostico_sinal](../../docs/benchmarks/diagnostico_sinal/RELATORIO.md) | Em `cortes.csv`, cada linha é um corte histórico. Em `perfil.csv`, cada linha é uma variável (`feature`), e `cobertura` é a fração do grupo com valor disponível. `importancia.csv` mede a queda média de ROC-AUC ao embaralhar uma variável. `metricas.csv` compara regressão logística e floresta aleatória. |
+| [amostra.json](amostra.json) | Lista `clientes` com o ID, os indicadores congelados e os alvos. Use `cliente_id` para cruzar com todos os resultados. |
+| [baseline](../../arquivo_ia/benchmarks/baseline/RELATORIO.md), [v2](../../arquivo_ia/benchmarks/v2/COMPARATIVO.md), [v3](../../arquivo_ia/benchmarks/v3/RELATORIO_V3.md) | `resultados*.json` contém as respostas individuais do Laya, indexadas pela representação textual do ID. `metricas*.json` agrega a rodada por dimensão e regra combinada. |
+| [diagnostico_sinal](../../arquivo_ia/benchmarks/diagnostico_sinal/RELATORIO.md) | Em `cortes.csv`, cada linha é um corte histórico. Em `perfil.csv`, cada linha é uma variável (`feature`), e `cobertura` é a fração do grupo com valor disponível. `importancia.csv` mede a queda média de ROC-AUC ao embaralhar uma variável. `metricas.csv` compara regressão logística e floresta aleatória. |
 | [hibrido](../../docs/benchmarks/hibrido/exemplos.json) | Em `resultados_regras.json` e `resultados_laya.json`, `clientes` é uma lista. Cada item descreve o risco e o encaminhamento de uma empresa. Os dois arquivos cobrem a mesma população: somá-los duplicaria os clientes. |
 
 ## 4. Nomes dos campos e unidades
@@ -67,7 +67,7 @@ Bitrix fornece cadastro, pontos, chamados e faturamento. Zabbix fornece os event
 
 **Laya.** `early_churn_risk` avalia desativação precoce, nos primeiros 90 dias desde a ativação. `revenue_churn_risk` avalia risco de perda de receita recorrente. As classes são `baixo`, `medio`, `alto` e `dados_insuficientes`. O alerta combinado dispara com `alto` em qualquer dimensão e conta o cliente uma vez. Para comparar rodadas, o benchmark usa os mesmos 34 desfechos nas duas dimensões. O recall de Early, portanto, mede quantos desses 34 receberam alerta Early. A auditoria dos 128 clientes já acima de 90 dias é uma verificação separada.
 
-**Classe e score.** `probabilidades` contém os pesos de cada classe previstos pelo Laya. Nos relatórios, `P(alto) + P(medio)` soma as duas probabilidades da dimensão. O V3 calcula seu `score_risco` com pesos distintos para médio e alto. Por isso, todos os 134 clientes puderam receber a classe baixa mesmo com 114 scores distintos. [Relatório V3](../../docs/benchmarks/v3/RELATORIO_V3.md)
+**Classe e score.** `probabilidades` contém os pesos de cada classe previstos pelo Laya. Nos relatórios, `P(alto) + P(medio)` soma as duas probabilidades da dimensão. O V3 calcula seu `score_risco` com pesos distintos para médio e alto. Por isso, todos os 134 clientes puderam receber a classe baixa mesmo com 114 scores distintos. [Relatório V3](../../arquivo_ia/benchmarks/v3/RELATORIO_V3.md)
 
 **Híbrido.** A regressão logística produz um `score_risco` de 0 a 100 para priorização. Um score 80 requer calibração para ser interpretado como 80% de chance de cancelamento. As faixas são `baixo` para score < 30, `medio` para 30 ≤ score < 50 e `alto` para score ≥ 50. Os modos `regras` e `laya` alteram a triagem posterior ao score. Um cliente médio pode receber proposta de abordagem e continuar fora do alerta usado para calcular VP e FP.
 
@@ -75,4 +75,4 @@ Bitrix fornece cadastro, pontos, chamados e faturamento. Zabbix fornece os event
 
 ## 6. Exemplo completo de leitura
 
-Para o cliente **1982**, cruze o mesmo `cliente_id` no resultado híbrido e na amostra. O score **96,96** gerou alerta alto. Na amostra, `alvo_cancelamento_total` é `true`: o cliente soma **1 VP**. O saldo vencido era **R$ 3.305,80**, mas o valor que entra no impacto mensal capturado é **R$ 826,45**, registrado em `alvo_valor_mensal_impactado`. Assim, um arquivo explica por que o cliente entrou na fila e o outro permite avaliar o que a fila teria identificado. [Saída individual](../../docs/benchmarks/hibrido/exemplos.json) · [Desfecho observado](../../docs/benchmarks/baseline/amostra.json)
+Para o cliente **1982**, cruze o mesmo `cliente_id` no resultado híbrido e na amostra. O score **96,96** gerou alerta alto. Na amostra, `alvo_cancelamento_total` é `true`: o cliente soma **1 VP**. O saldo vencido era **R$ 3.305,80**, mas o valor que entra no impacto mensal capturado é **R$ 826,45**, registrado em `alvo_valor_mensal_impactado`. Assim, um arquivo explica por que o cliente entrou na fila e o outro permite avaliar o que a fila teria identificado. [Saída individual](../../docs/benchmarks/hibrido/exemplos.json) · [Desfecho observado](amostra.json)

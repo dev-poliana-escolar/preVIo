@@ -2,7 +2,7 @@
 
 **Ajustar apenas o limiar do score salvo não recupera a cobertura do modelo base.** O V2 atribuiu score zero a 97 dos 134 clientes, incluindo 25 dos 34 cancelamentos. Qualquer limiar positivo deixa esses 25 casos fora da fila. Para alcançar os 19 cancelamentos detectados pelo alerta original do modelo base, seria preciso incluir o zero e alertar todos os 134 clientes.
 
-A análise usa o corte de **2 de março de 2026 às 12h**, no fuso de Fortaleza. Os mesmos 34 clientes com desativação total ou parcial posterior ao corte e os mesmos 100 controles entram nas duas dimensões. Em Early Churn, portanto, o recall abaixo mede a detecção desse alvo comum. [Amostra congelada](../baseline/amostra.json) · [Predições do V2](resultados_laya-interjato-v2.json) · [Predições do modelo base](../baseline/resultados.json)
+A análise usa o corte de **2 de março de 2026 às 12h**, no fuso de Fortaleza. Os mesmos 34 clientes com desativação total ou parcial posterior ao corte e os mesmos 100 controles entram nas duas dimensões. Em Early Churn, portanto, o recall abaixo mede a detecção desse alvo comum. [Amostra congelada](../../../dados/benchmarks/amostra.json) · [Predições do V2](resultados_laya-interjato-v2.json) · [Predições do modelo base](../baseline/resultados.json)
 
 ## Classes atribuídas pelo V2
 

@@ -12,7 +12,7 @@ O híbrido detectou 20 das 34 desativações e identificou R$ 156.750,14 de impa
 
 ## Como ler a comparação
 
-A [amostra congelada](baseline/amostra.json) mantém os 134 clientes de 02/03/2026 às 12h, em Fortaleza. Há 34 desativações parciais ou totais e 100 controles. O alerta Laya é a classe alto em qualquer dimensão. No híbrido, a regressão estima risco de desativação em 177 dias e alerta em score ≥ 50. O impacto soma a perda mensal observada nos verdadeiros positivos. A receita efetivamente retida após um contato exigiria medição posterior.
+A [amostra congelada](../../dados/benchmarks/amostra.json) mantém os 134 clientes de 02/03/2026 às 12h, em Fortaleza. Há 34 desativações parciais ou totais e 100 controles. O alerta Laya é a classe alto em qualquer dimensão. No híbrido, a regressão estima risco de desativação em 177 dias e alerta em score ≥ 50. O impacto soma a perda mensal observada nos verdadeiros positivos. A receita efetivamente retida após um contato exigiria medição posterior.
 
 A ROC-AUC usa o score numérico e a PR-AUC usa integração trapezoidal. Precisão indefinida indica fila vazia. As latências Laya vêm das rodadas originais. As latências híbridas cobrem a avaliação individual completa em CPU, a partir dos indicadores e cadastro em memória. O modo Laya inclui a chamada HTTP sequencial a /v1/systemone. Treino, leitura de planilhas e gravação dos resultados ficam fora da medição.
 
@@ -28,7 +28,7 @@ Nos casos de risco baixo, a área é Monitoramento e a diretriz é nula. O consu
 
 ## Exemplos e reprodução
 
-[Três payloads completos de clientes da amostra](hibrido/exemplos.json) cobrem o maior score (regras), o score médio mais próximo de 40 (Laya) e o menor score (regras). [Resultados por regras](hibrido/resultados_regras.json) · [Resultados com Laya](hibrido/resultados_laya.json) · [Métricas e hashes](hibrido/metricas.json) · [Diagnóstico tabular](diagnostico_sinal/RELATORIO.md).
+[Três payloads completos de clientes da amostra](hibrido/exemplos.json) cobrem o maior score (regras), o score médio mais próximo de 40 (Laya) e o menor score (regras). [Resultados por regras](hibrido/resultados_regras.json) · [Resultados com Laya](hibrido/resultados_laya.json) · [Métricas e hashes](hibrido/metricas.json) · [Diagnóstico tabular](../../arquivo_ia/benchmarks/diagnostico_sinal/RELATORIO.md).
 
 Na raiz do projeto, com as dependências de requirements.txt instaladas e laya:latest no Ollama local, execute:
 

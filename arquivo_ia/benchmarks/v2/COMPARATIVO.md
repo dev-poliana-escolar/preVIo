@@ -43,7 +43,7 @@ A latência mede uma chamada local sequencial por cliente com as duas perguntas.
 ## Reprodução
 
 ```bash
-python -m motor.benchmark_laya --model laya-interjato-v2
+python -m arquivo_ia.motor.benchmark_laya --model laya-interjato-v2
 ```
 
-Os checkpoints registram o mesmo SHA-256 da amostra (`f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6`) e contêm respostas para os mesmos 134 clientes. [Amostra](../baseline/amostra.json), [respostas do baseline](../baseline/resultados.json), [métricas do baseline](../baseline/metricas.json), [respostas do V2](resultados_laya-interjato-v2.json), [métricas do V2](metricas_laya-interjato-v2.json).
+Os checkpoints registram o mesmo SHA-256 da amostra (`f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6`) e contêm respostas para os mesmos 134 clientes. [Amostra](../../../dados/benchmarks/amostra.json), [respostas do baseline](../baseline/resultados.json), [métricas do baseline](../baseline/metricas.json), [respostas do V2](resultados_laya-interjato-v2.json), [métricas do V2](metricas_laya-interjato-v2.json).
