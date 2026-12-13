@@ -1,0 +1,10 @@
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+.badge.alto { background-color: #fee2e2; color: #b91c1c; }
+.badge.medio { background-color: #fef3c7; color: #b45309; }
+.badge.baixo { background-color: #dcfce7; color: #15803d; }
