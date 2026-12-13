@@ -18,8 +18,8 @@
     "roc_auc": 0.5944117647058823,
     "pr_auc": 0.4249711144061481,
     "latencia_ms": {
-      "media": 4.920507462686567,
-      "p95": 6.78705
+      "media": 5.711216417910448,
+      "p95": 6.6652
     },
     "origens": {
       "logistica+regras": 121,
@@ -45,18 +45,18 @@
     "roc_auc": 0.5944117647058823,
     "pr_auc": 0.4249711144061481,
     "latencia_ms": {
-      "media": 440.2421343283582,
-      "p95": 552.2838499999999
+      "media": 7.435216417910448,
+      "p95": 7.9049499999999995
     },
     "origens": {
-      "logistica+laya:latest": 121,
+      "logistica+regras_fallback": 121,
       "logistica+monitoramento": 13
     },
     "areas": {
-      "Comercial": 65,
-      "Suporte": 52,
+      "Suporte": 77,
+      "Comercial": 29,
       "Monitoramento": 13,
-      "Financeiro": 4
+      "Financeiro": 15
     }
   }
 }

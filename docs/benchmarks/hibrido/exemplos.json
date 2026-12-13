@@ -23,7 +23,7 @@
     "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
     "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
     "origem": "logistica+regras",
-    "latencia_ms": 4.993
+    "latencia_ms": 6.107
   },
   {
     "cliente_id": 7980,
@@ -48,8 +48,8 @@
     "area_responsavel": "Suporte",
     "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
     "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-    "origem": "logistica+laya:latest",
-    "latencia_ms": 448.565
+    "origem": "logistica+regras_fallback",
+    "latencia_ms": 7.183
   },
   {
     "cliente_id": 2197,
@@ -73,6 +73,6 @@
     "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
     "diretriz_proposta": null,
     "origem": "logistica+monitoramento",
-    "latencia_ms": 2.113
+    "latencia_ms": 3.937
   }
 ]

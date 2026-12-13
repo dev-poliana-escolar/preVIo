@@ -28,11 +28,11 @@
         "violacoes_sla": 6,
         "pontos_afetados_30d": 5
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 2712.703
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 9.82
     },
     {
       "cliente_id": 1043,
@@ -52,11 +52,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 457.752
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.817
     },
     {
       "cliente_id": 1106,
@@ -84,8 +84,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 608.907
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.21
     },
     {
       "cliente_id": 1163,
@@ -109,11 +109,11 @@
         "violacoes_sla": 4,
         "minutos_queda_7d": 6.8833
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 691.389
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.25
     },
     {
       "cliente_id": 1179,
@@ -136,11 +136,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 728.552
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.808
     },
     {
       "cliente_id": 1282,
@@ -164,7 +164,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.833
+      "latencia_ms": 3.465
     },
     {
       "cliente_id": 1317,
@@ -188,7 +188,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.211
+      "latencia_ms": 3.344
     },
     {
       "cliente_id": 1362,
@@ -208,11 +208,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 528.242
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.02
     },
     {
       "cliente_id": 1365,
@@ -232,11 +232,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 516.986
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.139
     },
     {
       "cliente_id": 1473,
@@ -260,11 +260,11 @@
         "quedas_7d": 3,
         "violacoes_sla": 5
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 619.671
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.76
     },
     {
       "cliente_id": 1508,
@@ -288,11 +288,11 @@
         "pontos_afetados_30d": 5,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 633.121
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.212
     },
     {
       "cliente_id": 1555,
@@ -317,8 +317,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 428.051
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.078
     },
     {
       "cliente_id": 1606,
@@ -343,11 +343,11 @@
         "violacoes_sla": 4,
         "pontos_afetados_30d": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 479.158
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.783
     },
     {
       "cliente_id": 1633,
@@ -375,8 +375,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 479.452
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.131
     },
     {
       "cliente_id": 1649,
@@ -399,11 +399,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 483.673
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.195
     },
     {
       "cliente_id": 1679,
@@ -427,7 +427,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 1.931
+      "latencia_ms": 4.59
     },
     {
       "cliente_id": 1760,
@@ -455,8 +455,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 480.66
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.171
     },
     {
       "cliente_id": 1777,
@@ -476,11 +476,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 370.944
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.131
     },
     {
       "cliente_id": 1840,
@@ -505,8 +505,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 407.32
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.335
     },
     {
       "cliente_id": 1946,
@@ -528,11 +528,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 420.706
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.755
     },
     {
       "cliente_id": 1982,
@@ -554,11 +554,11 @@
         "saldo_vencido": 3305.8,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 420.83
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.368
     },
     {
       "cliente_id": 2065,
@@ -582,11 +582,11 @@
         "quedas_7d": 2,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 460.615
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.247
     },
     {
       "cliente_id": 2076,
@@ -610,7 +610,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.161
+      "latencia_ms": 4.187
     },
     {
       "cliente_id": 2080,
@@ -635,8 +635,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 431.539
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.303
     },
     {
       "cliente_id": 2090,
@@ -660,11 +660,11 @@
         "violacoes_sla": 6,
         "pontos_afetados_30d": 6
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 503.541
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.332
     },
     {
       "cliente_id": 2160,
@@ -688,11 +688,11 @@
         "violacoes_sla": 9,
         "pontos_afetados_30d": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 498.923
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.282
     },
     {
       "cliente_id": 2197,
@@ -716,7 +716,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 1.992
+      "latencia_ms": 4.263
     },
     {
       "cliente_id": 2216,
@@ -736,11 +736,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 372.961
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.562
     },
     {
       "cliente_id": 2227,
@@ -764,11 +764,11 @@
         "violacoes_sla": 5,
         "minutos_queda_7d": 28.9167
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 491.986
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 4.632
     },
     {
       "cliente_id": 2263,
@@ -792,7 +792,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 1.794
+      "latencia_ms": 2.056
     },
     {
       "cliente_id": 2313,
@@ -817,8 +817,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 417.701
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 4.134
     },
     {
       "cliente_id": 2480,
@@ -842,11 +842,11 @@
         "quedas_7d": 4,
         "violacoes_sla": 5
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 479.776
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 4.374
     },
     {
       "cliente_id": 2516,
@@ -870,11 +870,11 @@
         "quedas_7d": 2,
         "violacoes_sla": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 477.838
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 4.214
     },
     {
       "cliente_id": 2631,
@@ -900,8 +900,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 415.682
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 4.133
     },
     {
       "cliente_id": 2697,
@@ -921,11 +921,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 374.824
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 5.09
     },
     {
       "cliente_id": 2713,
@@ -949,11 +949,11 @@
         "minutos_queda_7d": 9.5333,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 490.279
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.893
     },
     {
       "cliente_id": 2864,
@@ -977,11 +977,11 @@
         "quedas_7d": 2,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 532.729
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.238
     },
     {
       "cliente_id": 2967,
@@ -1005,11 +1005,11 @@
         "quedas_7d": 2,
         "minutos_queda_7d": 28.0667
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 515.612
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.724
     },
     {
       "cliente_id": 2985,
@@ -1033,11 +1033,11 @@
         "violacoes_sla": 3,
         "pontos_afetados_30d": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 490.7
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.161
     },
     {
       "cliente_id": 3030,
@@ -1060,11 +1060,11 @@
         "saldo_vencido": 4858.7,
         "violacoes_sla": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 497.014
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.129
     },
     {
       "cliente_id": 3069,
@@ -1084,11 +1084,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 372.217
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.65
     },
     {
       "cliente_id": 3109,
@@ -1112,11 +1112,11 @@
         "pontos_afetados_30d": 3,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 503.908
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.208
     },
     {
       "cliente_id": 3131,
@@ -1140,11 +1140,11 @@
         "quedas_7d": 5,
         "violacoes_sla": 9
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 496.217
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.886
     },
     {
       "cliente_id": 3301,
@@ -1168,7 +1168,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.073
+      "latencia_ms": 3.968
     },
     {
       "cliente_id": 3334,
@@ -1192,11 +1192,11 @@
         "quedas_7d": 3,
         "violacoes_sla": 7
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 478.647
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.993
     },
     {
       "cliente_id": 3405,
@@ -1223,8 +1223,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 462.328
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.261
     },
     {
       "cliente_id": 3453,
@@ -1249,8 +1249,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 413.054
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.373
     },
     {
       "cliente_id": 3509,
@@ -1278,8 +1278,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 489.251
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 8.93
     },
     {
       "cliente_id": 3553,
@@ -1303,7 +1303,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.122
+      "latencia_ms": 3.366
     },
     {
       "cliente_id": 3602,
@@ -1326,8 +1326,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 371.562
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.83
     },
     {
       "cliente_id": 3612,
@@ -1355,8 +1355,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 483.447
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.159
     },
     {
       "cliente_id": 3629,
@@ -1379,11 +1379,11 @@
         "saldo_vencido": 7638.38,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 478.783
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 8.707
     },
     {
       "cliente_id": 3874,
@@ -1403,11 +1403,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 375.864
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.601
     },
     {
       "cliente_id": 3933,
@@ -1431,11 +1431,11 @@
         "violacoes_sla": 5,
         "pontos_afetados_30d": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 498.668
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.543
     },
     {
       "cliente_id": 3944,
@@ -1458,8 +1458,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 387.992
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.857
     },
     {
       "cliente_id": 3959,
@@ -1483,7 +1483,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 1.928
+      "latencia_ms": 3.525
     },
     {
       "cliente_id": 3969,
@@ -1503,11 +1503,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 371.055
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.29
     },
     {
       "cliente_id": 3989,
@@ -1531,11 +1531,11 @@
         "quedas_7d": 5,
         "violacoes_sla": 9
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 472.101
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.142
     },
     {
       "cliente_id": 4006,
@@ -1557,11 +1557,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 6
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 418.754
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.793
     },
     {
       "cliente_id": 4075,
@@ -1586,11 +1586,11 @@
         "pontos_afetados_30d": 3,
         "minutos_queda_7d": 22.75
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 501.418
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.247
     },
     {
       "cliente_id": 4125,
@@ -1613,8 +1613,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 373.735
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.157
     },
     {
       "cliente_id": 4229,
@@ -1638,11 +1638,11 @@
         "violacoes_sla": 6,
         "pontos_afetados_30d": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 487.396
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.719
     },
     {
       "cliente_id": 4249,
@@ -1666,8 +1666,8 @@
       "area_responsavel": "Financeiro",
       "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 434.966
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.211
     },
     {
       "cliente_id": 4281,
@@ -1692,8 +1692,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 431.555
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.993
     },
     {
       "cliente_id": 4283,
@@ -1713,11 +1713,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 381.879
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.63
     },
     {
       "cliente_id": 4360,
@@ -1741,11 +1741,11 @@
         "violacoes_sla": 5,
         "pontos_afetados_30d": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 501.413
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.444
     },
     {
       "cliente_id": 4402,
@@ -1769,7 +1769,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.406
+      "latencia_ms": 2.018
     },
     {
       "cliente_id": 4412,
@@ -1794,11 +1794,11 @@
         "minutos_queda_7d": 10.8,
         "dias_ate_fim_vigencia": 25
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 490.124
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 4.088
     },
     {
       "cliente_id": 4417,
@@ -1823,8 +1823,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 428.578
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.686
     },
     {
       "cliente_id": 4524,
@@ -1847,11 +1847,11 @@
         "violacoes_sla": 4,
         "minutos_queda_7d": 36.45
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 454.155
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.125
     },
     {
       "cliente_id": 4546,
@@ -1871,11 +1871,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 385.935
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.126
     },
     {
       "cliente_id": 4561,
@@ -1899,7 +1899,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 1.916
+      "latencia_ms": 4.095
     },
     {
       "cliente_id": 4658,
@@ -1923,11 +1923,11 @@
         "violacoes_sla": 3,
         "pontos_afetados_30d": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 506.178
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.179
     },
     {
       "cliente_id": 4726,
@@ -1954,8 +1954,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 464.964
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.143
     },
     {
       "cliente_id": 4762,
@@ -1979,11 +1979,11 @@
         "quedas_7d": 3,
         "violacoes_sla": 5
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 493.118
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.032
     },
     {
       "cliente_id": 4774,
@@ -2007,11 +2007,11 @@
         "violacoes_sla": 3,
         "minutos_queda_7d": 26.9833
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 499.446
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.687
     },
     {
       "cliente_id": 4953,
@@ -2034,8 +2034,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 392.869
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.02
     },
     {
       "cliente_id": 4976,
@@ -2057,11 +2057,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 419.235
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.594
     },
     {
       "cliente_id": 5022,
@@ -2084,8 +2084,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 379.58
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.766
     },
     {
       "cliente_id": 5222,
@@ -2111,8 +2111,8 @@
       "area_responsavel": "Financeiro",
       "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 523.958
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.23
     },
     {
       "cliente_id": 5228,
@@ -2134,11 +2134,11 @@
         "saldo_vencido": 9431.9,
         "minutos_queda_7d": 16.3167
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 441.682
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.15
     },
     {
       "cliente_id": 5242,
@@ -2163,8 +2163,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 427.116
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.833
     },
     {
       "cliente_id": 5320,
@@ -2187,11 +2187,11 @@
         "minutos_queda_7d": 2,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 432.098
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.327
     },
     {
       "cliente_id": 5355,
@@ -2215,11 +2215,11 @@
         "minutos_queda_7d": 14.0667,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 498.881
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.237
     },
     {
       "cliente_id": 5414,
@@ -2245,8 +2245,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 430.624
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.655
     },
     {
       "cliente_id": 5461,
@@ -2266,11 +2266,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 372.227
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.072
     },
     {
       "cliente_id": 5510,
@@ -2294,11 +2294,11 @@
         "quedas_7d": 2,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 473.967
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.209
     },
     {
       "cliente_id": 5533,
@@ -2325,8 +2325,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 488.724
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.783
     },
     {
       "cliente_id": 5656,
@@ -2354,8 +2354,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 496.358
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.562
     },
     {
       "cliente_id": 5685,
@@ -2379,11 +2379,11 @@
         "quedas_7d": 3,
         "violacoes_sla": 8
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 477.127
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.09
     },
     {
       "cliente_id": 5716,
@@ -2405,11 +2405,11 @@
         "dias_atraso_maximo": 20,
         "saldo_vencido": 1258.28
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 513.892
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.691
     },
     {
       "cliente_id": 5727,
@@ -2437,8 +2437,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 492.044
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.132
     },
     {
       "cliente_id": 5754,
@@ -2463,11 +2463,11 @@
         "minutos_queda_7d": 16.5333,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 514.345
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.239
     },
     {
       "cliente_id": 5832,
@@ -2490,8 +2490,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 370.832
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.585
     },
     {
       "cliente_id": 5874,
@@ -2514,11 +2514,11 @@
         "saldo_vencido": 3864.74,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 480.359
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.151
     },
     {
       "cliente_id": 5883,
@@ -2538,11 +2538,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 393.817
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.127
     },
     {
       "cliente_id": 5904,
@@ -2566,11 +2566,11 @@
         "quedas_7d": 2,
         "minutos_queda_7d": 11.4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 555.684
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.753
     },
     {
       "cliente_id": 5995,
@@ -2592,11 +2592,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 5
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 453.636
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.244
     },
     {
       "cliente_id": 6062,
@@ -2618,11 +2618,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 456.502
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.174
     },
     {
       "cliente_id": 6126,
@@ -2642,11 +2642,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 404.982
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 82.865
     },
     {
       "cliente_id": 6226,
@@ -2669,11 +2669,11 @@
         "violacoes_sla": 4,
         "minutos_queda_7d": 20.5333
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 476.311
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 8.103
     },
     {
       "cliente_id": 6433,
@@ -2695,11 +2695,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 8
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 463.091
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.829
     },
     {
       "cliente_id": 6440,
@@ -2723,11 +2723,11 @@
         "violacoes_sla": 7,
         "pontos_afetados_30d": 6
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 550.453
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.752
     },
     {
       "cliente_id": 6514,
@@ -2750,11 +2750,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 6
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 523.862
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.382
     },
     {
       "cliente_id": 6628,
@@ -2782,8 +2782,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 520.833
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.994
     },
     {
       "cliente_id": 6653,
@@ -2803,11 +2803,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 400.732
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 8.107
     },
     {
       "cliente_id": 6681,
@@ -2830,11 +2830,11 @@
         "violacoes_sla": 5,
         "minutos_queda_7d": 19.8
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 499.373
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.233
     },
     {
       "cliente_id": 6712,
@@ -2858,7 +2858,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.633
+      "latencia_ms": 3.48
     },
     {
       "cliente_id": 6750,
@@ -2882,8 +2882,8 @@
       "area_responsavel": "Financeiro",
       "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 470.153
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.527
     },
     {
       "cliente_id": 6796,
@@ -2906,8 +2906,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 403.276
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.141
     },
     {
       "cliente_id": 6876,
@@ -2927,11 +2927,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 402.766
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.119
     },
     {
       "cliente_id": 6961,
@@ -2956,11 +2956,11 @@
         "pontos_afetados_30d": 3,
         "minutos_queda_7d": 28.8
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 543.413
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.593
     },
     {
       "cliente_id": 7088,
@@ -2985,8 +2985,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 466.783
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.287
     },
     {
       "cliente_id": 7199,
@@ -3014,8 +3014,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 517.362
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.245
     },
     {
       "cliente_id": 7284,
@@ -3038,11 +3038,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 9
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 508.682
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.586
     },
     {
       "cliente_id": 7351,
@@ -3063,11 +3063,11 @@
         "dias_atraso_maximo": 25,
         "saldo_vencido": 3002.17
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 461.33
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.027
     },
     {
       "cliente_id": 7361,
@@ -3090,8 +3090,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 396.58
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 6.946
     },
     {
       "cliente_id": 7445,
@@ -3115,11 +3115,11 @@
         "dias_ate_fim_vigencia": 23,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 530.449
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.577
     },
     {
       "cliente_id": 7475,
@@ -3139,11 +3139,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 400.478
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.043
     },
     {
       "cliente_id": 7483,
@@ -3171,8 +3171,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 524.95
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.268
     },
     {
       "cliente_id": 7515,
@@ -3194,11 +3194,11 @@
         "saldo_vencido": 0,
         "violacoes_sla": 4
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 459.128
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.793
     },
     {
       "cliente_id": 7552,
@@ -3223,11 +3223,11 @@
         "violacoes_sla": 25,
         "pontos_afetados_30d": 30
       },
-      "area_responsavel": "Financeiro",
-      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 526.247
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.147
     },
     {
       "cliente_id": 7567,
@@ -3247,11 +3247,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 404.694
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.064
     },
     {
       "cliente_id": 7599,
@@ -3271,11 +3271,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 408.473
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.688
     },
     {
       "cliente_id": 7638,
@@ -3300,11 +3300,11 @@
         "violacoes_sla": 6,
         "pontos_afetados_30d": 7
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 527.826
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.229
     },
     {
       "cliente_id": 7669,
@@ -3324,11 +3324,11 @@
         "dias_atraso_maximo": 0,
         "saldo_vencido": 0
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 406.045
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.061
     },
     {
       "cliente_id": 7805,
@@ -3350,11 +3350,11 @@
         "saldo_vencido": 3716.74,
         "violacoes_sla": 3
       },
-      "area_responsavel": "Suporte",
-      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 463.988
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.778
     },
     {
       "cliente_id": 7818,
@@ -3378,7 +3378,7 @@
       "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
       "diretriz_proposta": null,
       "origem": "logistica+monitoramento",
-      "latencia_ms": 2.436
+      "latencia_ms": 3.587
     },
     {
       "cliente_id": 7851,
@@ -3402,11 +3402,11 @@
         "violacoes_sla": 3,
         "minutos_queda_7d": 18.5333
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 536.027
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.355
     },
     {
       "cliente_id": 7869,
@@ -3430,11 +3430,11 @@
         "quedas_7d": 2,
         "violacoes_sla": 2
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 534.792
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.201
     },
     {
       "cliente_id": 7924,
@@ -3462,8 +3462,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 544.365
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.685
     },
     {
       "cliente_id": 7944,
@@ -3486,8 +3486,8 @@
       "area_responsavel": "Comercial",
       "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
       "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 400.586
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.046
     },
     {
       "cliente_id": 7980,
@@ -3512,8 +3512,8 @@
       "area_responsavel": "Suporte",
       "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
       "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 448.565
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.183
     },
     {
       "cliente_id": 7997,
@@ -3537,11 +3537,11 @@
         "quedas_7d": 3,
         "violacoes_sla": 7
       },
-      "area_responsavel": "Comercial",
-      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
-      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
-      "origem": "logistica+laya:latest",
-      "latencia_ms": 523.313
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras_fallback",
+      "latencia_ms": 7.776
     }
   ]
 }
