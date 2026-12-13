@@ -74,3 +74,16 @@ ollama list
 
 Antes de gerar uma mensagem, mantenha o serviço do Ollama em execução.\
 No Docker Compose, o projeto já aponta para o Ollama.
+
+## Modelo experimental de risco de cancelamento
+
+`motor.preve_risco.gerar_analise_risco()` treina uma regressão logística com
+indicadores de chamados, eventos, financeiro e pontos contratados. O resultado
+contém apenas contratos ativos, ordenados por `probabilidade` (0 a 1), faixa de
+risco e até três fatores que mais contribuíram para cada previsão. É possível
+informar uma fonte de dados e uma `data_referencia` para reproduzir o corte.
+
+As probabilidades são exploratórias, não calibradas nem validadas em uma base
+independente. A base atual tem 80 solicitações históricas de cancelamento
+completo, portanto o resultado deve apoiar a triagem humana, não decisões
+automáticas.

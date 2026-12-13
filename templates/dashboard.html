@@ -1,32 +1,92 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Monitor de Risco</title>
-</head>
-<body>
-    <h1>Painel Preventivo de Cancelamento</h1>
-    <table>
+{% extends "base.html" %}
+{% block titulo %}preVio · Risco de cancelamento{% endblock %}
+
+{% block conteudo %}
+<p class="intro">
+  Probabilidade de cada cliente ativo pedir o cancelamento do contrato nos
+  próximos {{ horizonte }} dias, com base nos últimos 90 dias até {{ data_ref }}.
+</p>
+
+<section class="resumo">
+    <div><b>{{ resumo.ativos }}</b> clientes ativos</div>
+    <div><b class="alto">{{ resumo.alto }}</b> com risco alto</div>
+    <div><b class="medio">{{ resumo.medio }}</b> com risco médio</div>
+    <div><b>{{ resumo.media_pct }}%</b> risco médio da carteira</div>
+</section>
+
+<section class="filtros">
+    <input id="busca" type="search" placeholder="Buscar cliente">
+    <select id="faixa">
+        <option value="">Todas as faixas</option>
+        <option>Alto</option>
+        <option>Médio</option>
+        <option>Baixo</option>
+    </select>
+    <span id="contagem"></span>
+</section>
+
+<div class="tabela-wrap">
+    <table id="tabela">
         <thead>
-            <tr>
-                <th>Cliente</th>
-                <th>Nota de Risco</th>
-                <th>Nível</th>
-                <th>Motivo Identificado</th>
-                <th>Ação Sugerida</th>
-            </tr>
+        <tr>
+            <th>Cliente</th>
+            <th>Segmento</th>
+            <th>Município</th>
+            <th title="A barra fica cheia a partir de 50%">Risco</th>
+            <th>Faixa</th>
+            <th>Principais motivos</th>
+        </tr>
         </thead>
         <tbody>
-            {% for c in clientes %}
-            <tr>
-                <td><strong>{{ c.empresa }}</strong></td>
-                <td>{{ c.score }} / 100</td>
-                <td><span class="badge {{ c.nivel }}">{{ c.nivel }}</span></td>
-                <td>{{ c.motivo }}</td>
-                <td>{{ c.acao }}</td>
-            </tr>
-            {% endfor %}
+        {% for c in clientes %}
+        <tr data-nome="{{ c.nome|lower }}" data-faixa="{{ c.faixa }}">
+            <td>{{ c.nome }}</td>
+            <td>{{ c.segmento }}</td>
+            <td>{{ c.municipio }}</td>
+            <td class="risco">
+            <span class="barra"><i style="width: {{ [c.pct * 2, 100]|min }}%"></i></span>
+            {{ "%.1f"|format(c.pct) }}%
+            </td>
+            <td class="faixa-{{ c.faixa|lower }}">{{ c.faixa }}</td>
+            <td>
+            {% if c.motivos %}
+                <ul>{% for m in c.motivos %}<li>{{ m }}</li>{% endfor %}</ul>
+            {% else %}–{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
         </tbody>
     </table>
-</body>
-</html>
+</div>
+
+<footer class="rodape">
+    <p><b>Como ler:</b> a faixa é relativa à carteira. Alto são os 10% com maior
+    probabilidade, Médio os 20% seguintes e Baixo o restante. Os motivos são os
+    fatores que mais aumentam o risco daquele cliente em comparação com a média.</p>
+    <p><b>Qualidade do modelo:</b> AUC {{ "%.2f"|format(metricas.auc) }} em validação
+    cruzada separada por cliente, treinado com {{ metricas.positivos }} casos de
+    cancelamento. É um apoio para priorizar contato, não uma certeza.</p>
+</footer>
+
+<script>
+    const busca = document.getElementById("busca");
+    const faixa = document.getElementById("faixa");
+    const linhas = document.querySelectorAll("#tabela tbody tr");
+    const contagem = document.getElementById("contagem");
+
+    function filtrar() {
+        const termo = busca.value.trim().toLowerCase();
+        let visiveis = 0;
+        linhas.forEach(function (tr) {
+        const ok = tr.dataset.nome.includes(termo) &&
+                    (!faixa.value || tr.dataset.faixa === faixa.value);
+        tr.hidden = !ok;
+        if (ok) visiveis++;
+        });
+        contagem.textContent = visiveis + " de " + linhas.length + " clientes";
+    }
+    busca.addEventListener("input", filtrar);
+    faixa.addEventListener("change", filtrar);
+    filtrar();
+</script>
+{% endblock %}
