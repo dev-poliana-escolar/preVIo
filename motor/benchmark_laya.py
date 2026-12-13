@@ -1,16 +1,19 @@
-"""Congela a amostra e mede o Laya base. Execute com python -m motor.benchmark_laya."""
+"""Avalia modelos Laya na mesma amostra de churn."""
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 from random import Random
 from statistics import mean
 from tempfile import NamedTemporaryFile
+from urllib.parse import quote
 from urllib.request import urlopen
 
 import pandas as pd
+from typesafe_sdk import TypeSafeClient
 
-from motor.laya_engine import CAMPOS, CONTRATO, MODELO, avaliar_cliente, criar_cliente
+from motor.laya_engine import CAMPOS, CONTRATO, MODELO, avaliar_cliente
 from motor.preve_risco import preparar_base_clientes
 
 CORTE = "2026-03-02 12:00:00"
@@ -64,13 +67,13 @@ def _json_ollama(endpoint: str) -> dict:
         return json.load(resposta)
 
 
-def _inferir(amostra: dict, amostra_path: Path, caminho: Path) -> dict:
-    tag = next((m for m in _json_ollama("tags")["models"] if m["name"] == MODELO), None)
+def _inferir(amostra: dict, amostra_path: Path, caminho: Path, modelo: str) -> dict:
+    tag = next((m for m in _json_ollama("tags")["models"] if m["name"] == modelo), None)
     if tag is None:
-        raise ValueError(f"Modelo local {MODELO} ausente")
+        raise ValueError(f"Modelo local {modelo} ausente")
     metadados = {
         "contrato": CONTRATO,
-        "modelo": MODELO,
+        "modelo": modelo,
         "modelo_digest": tag["digest"],
         "ollama": _json_ollama("version")["version"],
         "amostra_sha256": hashlib.sha256(amostra_path.read_bytes()).hexdigest(),
@@ -87,9 +90,16 @@ def _inferir(amostra: dict, amostra_path: Path, caminho: Path) -> dict:
     total = len(amostra["clientes"])
     print(f"Checkpoint: {len(resultados)}/{total} clientes concluídos.", flush=True)
     if pendentes:
-        with criar_cliente(OLLAMA_LOCAL) as cliente:
+        with TypeSafeClient(
+            base_url=OLLAMA_LOCAL,
+            api_key=os.environ.get("TYPESAFE_API_KEY", "ollama"),
+            model=modelo,
+            timeout=120,
+        ) as cliente:
             for linha in pendentes:
                 resultado = avaliar_cliente(linha, cliente)
+                if modelo != MODELO:
+                    resultado["origem"] = modelo
                 resultados[str(resultado["cliente_id"])] = resultado
                 _gravar(caminho, checkpoint)
                 if len(resultados) % 10 == 0 or len(resultados) == total:
@@ -124,6 +134,8 @@ def _relatorio(amostra: dict, resultados: dict) -> dict:
     alertas["combinado"] = [any(par) for par in zip(*(alertas[p] for p in perguntas), strict=True)]
     sem_dados = {p: [r[p] == "dados_insuficientes" for r in avaliacoes] for p in perguntas}
     pares = list(zip(*(sem_dados[p] for p in perguntas), strict=True))
+    acima_90 = [r for linha, r in zip(linhas, avaliacoes, strict=True)
+                if linha["dias_desde_ativacao"] is not None and linha["dias_desde_ativacao"] > 90]
     return {
         "clientes": len(linhas),
         "positivos": sum(linha["alvo_cancelamento_total"] or linha["alvo_cancelamento_parcial"] for linha in linhas),
@@ -135,6 +147,10 @@ def _relatorio(amostra: dict, resultados: dict) -> dict:
         "dados_insuficientes": {**{p: sum(lista) for p, lista in sem_dados.items()},
                                 "ao_menos_uma_dimensao": sum(map(any, pares)),
                                 "ambas_dimensoes": sum(map(all, pares))},
+        "early_churn_acima_90_dias": {
+            "clientes": len(acima_90),
+            "alto": sum(r["early_churn_risk"] == "alto" for r in acima_90),
+        },
         "metricas": {nome: _metricas(linhas, sinais) for nome, sinais in alertas.items()},
     }
 
@@ -142,13 +158,18 @@ def _relatorio(amostra: dict, resultados: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pasta", type=Path, default=PASTA_PADRAO)
+    parser.add_argument("--model", default=MODELO, help="Nome ou tag do modelo local no Ollama")
     args = parser.parse_args()
+    modelo = args.model if ":" in args.model.rsplit("/", 1)[-1] else f"{args.model}:latest"
     args.pasta.mkdir(parents=True, exist_ok=True)
     amostra_path = args.pasta / "amostra.json"
+    if modelo != MODELO and not amostra_path.is_file():
+        parser.error(f"A amostra congelada precisa existir em {amostra_path}")
+    sufixo = "" if modelo == MODELO else f"_{quote(modelo.removesuffix(':latest'), safe='')}"
     amostra = _amostra(amostra_path)
-    resultados = _inferir(amostra, amostra_path, args.pasta / "resultados.json")
+    resultados = _inferir(amostra, amostra_path, args.pasta / f"resultados{sufixo}.json", modelo)
     relatorio = _relatorio(amostra, resultados)
-    _gravar(args.pasta / "metricas.json", relatorio)
+    _gravar(args.pasta / f"metricas{sufixo}.json", relatorio)
     print(json.dumps(relatorio, ensure_ascii=False, indent=2))
 
 
