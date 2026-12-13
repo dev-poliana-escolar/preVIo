@@ -13,7 +13,8 @@ from urllib.request import urlopen
 import pandas as pd
 from typesafe_sdk import TypeSafeClient
 
-from motor.laya_engine import CAMPOS, CONTRATO, MODELO, avaliar_cliente
+from motor import laya_engine, laya_engine_v1
+from motor.laya_engine_v1 import CAMPOS, MODELO
 from motor.preve_risco import preparar_base_clientes
 
 CORTE = "2026-03-02 12:00:00"
@@ -21,7 +22,7 @@ SEED = 20260302
 POSITIVOS = 34
 NEGATIVOS = 100
 OLLAMA_LOCAL = "http://127.0.0.1:11434"
-PASTA_PADRAO = Path(__file__).resolve().parents[1] / "benchmarks" / "laya_base"
+PASTA_PADRAO = Path(__file__).resolve().parents[1] / "docs/benchmarks"
 
 
 def _gravar(caminho: Path, dados: dict) -> None:
@@ -71,14 +72,26 @@ def _inferir(amostra: dict, amostra_path: Path, caminho: Path, modelo: str) -> d
     tag = next((m for m in _json_ollama("tags")["models"] if m["name"] == modelo), None)
     if tag is None:
         raise ValueError(f"Modelo local {modelo} ausente")
+    motor = laya_engine if modelo.split(":")[0] == "laya-interjato-v3" else laya_engine_v1
+    linhas = amostra["clientes"]
+    if motor is laya_engine:
+        # Reconstituir apenas os indicadores novos; IDs, alvos e features originais vêm do JSON.
+        base = preparar_base_clientes(amostra["data_corte"]).set_index("cliente_id")
+        colunas = {c for campos in motor.CAMPOS.values() for c in campos.values()}
+        novos = sorted(colunas - linhas[0].keys())
+        extras = json.loads(base.loc[[r["cliente_id"] for r in linhas], novos].to_json(
+            orient="records", double_precision=15))
+        linhas = [dict(r, **e) for r, e in zip(linhas, extras, strict=True)]
     metadados = {
-        "contrato": CONTRATO,
+        "contrato": motor.CONTRATO,
         "modelo": modelo,
         "modelo_digest": tag["digest"],
         "ollama": _json_ollama("version")["version"],
         "amostra_sha256": hashlib.sha256(amostra_path.read_bytes()).hexdigest(),
-        "motor_sha256": hashlib.sha256(Path(__file__).with_name("laya_engine.py").read_bytes()).hexdigest(),
+        "motor_sha256": hashlib.sha256(Path(motor.__file__).read_bytes()).hexdigest(),
     }
+    if motor is laya_engine:
+        metadados["states_sha256"] = hashlib.sha256(json.dumps([motor.montar_state(r) for r in linhas], sort_keys=True).encode()).hexdigest()
     checkpoint = {"metadados": metadados, "clientes": {}}
     if caminho.exists():
         checkpoint = json.loads(caminho.read_text(encoding="utf-8"))
@@ -86,7 +99,7 @@ def _inferir(amostra: dict, amostra_path: Path, caminho: Path, modelo: str) -> d
             raise ValueError("Checkpoint incompatível com a amostra, contrato ou modelo atual")
 
     resultados = checkpoint["clientes"]
-    pendentes = [linha for linha in amostra["clientes"] if str(linha["cliente_id"]) not in resultados]
+    pendentes = [linha for linha in linhas if str(linha["cliente_id"]) not in resultados]
     total = len(amostra["clientes"])
     print(f"Checkpoint: {len(resultados)}/{total} clientes concluídos.", flush=True)
     if pendentes:
@@ -97,7 +110,7 @@ def _inferir(amostra: dict, amostra_path: Path, caminho: Path, modelo: str) -> d
             timeout=120,
         ) as cliente:
             for linha in pendentes:
-                resultado = avaliar_cliente(linha, cliente)
+                resultado = motor.avaliar_cliente(linha, cliente)
                 if modelo != MODELO:
                     resultado["origem"] = modelo
                 resultados[str(resultado["cliente_id"])] = resultado
@@ -157,19 +170,21 @@ def _relatorio(amostra: dict, resultados: dict) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pasta", type=Path, default=PASTA_PADRAO)
+    parser.add_argument("--pasta", type=Path, help="Pasta personalizada com amostra e saídas")
     parser.add_argument("--model", default=MODELO, help="Nome ou tag do modelo local no Ollama")
     args = parser.parse_args()
     modelo = args.model if ":" in args.model.rsplit("/", 1)[-1] else f"{args.model}:latest"
-    args.pasta.mkdir(parents=True, exist_ok=True)
-    amostra_path = args.pasta / "amostra.json"
+    rodada = {"laya-interjato-v2:latest": "v2", "laya-interjato-v3:latest": "v3"}.get(modelo, "baseline")
+    pasta = args.pasta or PASTA_PADRAO / rodada
+    pasta.mkdir(parents=True, exist_ok=True)
+    amostra_path = (args.pasta or PASTA_PADRAO / "baseline") / "amostra.json"
     if modelo != MODELO and not amostra_path.is_file():
         parser.error(f"A amostra congelada precisa existir em {amostra_path}")
     sufixo = "" if modelo == MODELO else f"_{quote(modelo.removesuffix(':latest'), safe='')}"
     amostra = _amostra(amostra_path)
-    resultados = _inferir(amostra, amostra_path, args.pasta / f"resultados{sufixo}.json", modelo)
+    resultados = _inferir(amostra, amostra_path, pasta / f"resultados{sufixo}.json", modelo)
     relatorio = _relatorio(amostra, resultados)
-    _gravar(args.pasta / f"metricas{sufixo}.json", relatorio)
+    _gravar(pasta / f"metricas{sufixo}.json", relatorio)
     print(json.dumps(relatorio, ensure_ascii=False, indent=2))
 
 

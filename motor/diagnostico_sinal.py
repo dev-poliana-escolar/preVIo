@@ -16,7 +16,7 @@ from conectores.fontes import FonteArquivos
 from motor.features import consolidar_clientes
 
 RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "benchmarks" / "diagnostico_sinal_v3"
+SAIDA = RAIZ / "docs/benchmarks/diagnostico_sinal"
 JANELA = pd.Timedelta(days=177)
 SEED = 20260302
 
@@ -41,7 +41,7 @@ def perfil(teste, colunas):
 
 
 def main():
-    amostra = json.loads((RAIZ / "benchmarks/laya_base/amostra.json").read_text())
+    amostra = json.loads((RAIZ / "docs/benchmarks/baseline/amostra.json").read_text())
     corte = pd.Timestamp(amostra["data_corte"])
     teste = pd.DataFrame(amostra["clientes"]).set_index("cliente_id")
     colunas = [c for c in teste if not c.startswith("alvo_")]

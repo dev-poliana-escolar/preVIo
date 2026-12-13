@@ -7,7 +7,7 @@ import pandas as pd
 from conectores.fontes import FonteArquivos
 from motor.benchmark_laya import PASTA_PADRAO, SEED
 from motor.features import consolidar_clientes
-from motor.laya_engine import OPCOES, QUESTIONS, montar_state
+from motor.laya_engine_v1 import OPCOES, QUESTIONS, montar_state
 from motor.preve_risco import PASTA_DADOS
 
 SAIDA = PASTA_DADOS.parent / "dados_treino"

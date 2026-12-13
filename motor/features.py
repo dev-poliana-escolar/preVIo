@@ -51,6 +51,16 @@ def _indicadores_zabbix(eventos: pd.DataFrame, corte: pd.Timestamp) -> pd.DataFr
             f"pontos_afetados_{dias}d": ("ponto_id", "nunique"),
         })
         base = base.join(agregado.reindex(base.index, fill_value=0))
+    # A tendência conta aberturas em janelas disjuntas; uma queda longa não conta duas vezes.
+    ultimos_30 = eventos[eventos["inicio"].gt(corte - pd.Timedelta(days=30))]
+    recentes = ultimos_30["inicio"].gt(corte - pd.Timedelta(days=7))
+    inicios = ultimos_30.assign(recente=recentes).groupby("cliente_id")["recente"]
+    base["tendencia_quedas_7d_vs_23d"] = (
+        inicios.sum() / 7 - (inicios.size() - inicios.sum()) / 23
+    ).reindex(base.index, fill_value=0)
+    base["severidade_media_zabbix_30d"] = pd.to_numeric(
+        ultimos_30.get("severidade", pd.Series(index=ultimos_30.index, dtype=float)), errors="coerce"
+    ).groupby(ultimos_30["cliente_id"]).mean()
     return base
 
 
@@ -67,6 +77,12 @@ def _indicadores_suporte(chamados: pd.DataFrame, corte: pd.Timestamp) -> pd.Data
         chamados_semelhantes=("repetido", "sum"),
     )
     indicadores["violacoes_sla"] = por_cliente["violou_sla"].sum(min_count=1)
+    # A violação torna-se observável ao ultrapassar o prazo, mesmo em chamado ainda aberto.
+    recente = chamados["prazo_sla"].gt(corte - pd.Timedelta(days=30))
+    violacoes = chamados["violou_sla"] & recente
+    indicadores["violacoes_sla_30d"] = violacoes.where(chamados["prazo_sla"].notna()).groupby(
+        chamados["cliente_id"]
+    ).sum(min_count=1)
     return indicadores
 
 
@@ -171,6 +187,7 @@ def consolidar_clientes(dados: Mapping[str, pd.DataFrame], data_corte: pd.Timest
         _indicadores_omie(titulos, corte),
     ):
         final = final.join(indicadores, how="left", validate="one_to_one")
+    final["quedas_por_ponto_ativo_30d"] = final["quedas_30d"] / final["pontos_ativos"].where(final["pontos_ativos"].gt(0))
     final.loc[~cadastro_disponivel, final.columns.difference(["data_corte"])] = pd.NA
 
     alvos = _alvos_pos_corte(dados["cancelamentos"], corte)

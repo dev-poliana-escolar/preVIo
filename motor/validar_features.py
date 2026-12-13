@@ -91,9 +91,12 @@ def _validar_limites() -> None:
             (1, "Contrato completo", None, 500),
         ], ["data_efetiva"]),
     }
+    dados["eventos"]["severidade"] = [2, 3, 4, 5, 5]
     resultado = consolidar_clientes(dados, corte).set_index("cliente_id")
     esperado = {
         "dias_desde_ativacao": 60, "pontos_ativos": 1, "pontos_ativos_perdidos_30d": 1,
+        "quedas_por_ponto_ativo_30d": 4, "tendencia_quedas_7d_vs_23d": 3 / 7 - 1 / 23,
+        "violacoes_sla_30d": 1, "severidade_media_zabbix_30d": 3.5,
         "quedas_7d": 4, "quedas_30d": 4, "minutos_queda_7d": 1590,
         "minutos_queda_30d": 3030, "pontos_afetados_7d": 2,
         "chamados_abertos": 2, "chamados_semelhantes": 1, "violacoes_sla": 1,

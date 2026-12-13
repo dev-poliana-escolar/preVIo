@@ -8,3 +8,7 @@ dados/.cache_*.pkl
 dados_treino/
 modelos/*.gguf
 /laya-interjato-v2.gguf
+
+/dados_treino_v3/
+*.gguf
+*.jsonl

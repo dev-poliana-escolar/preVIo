@@ -1,15 +1,19 @@
-"""Contrato v1 do Laya para indicadores de churn por cliente."""
+"""Contrato v2 do Laya para indicadores de churn por cliente."""
 import os
 from time import perf_counter
 
 import pandas as pd
 from typesafe_sdk import Choice, TypeSafeClient
 
-CONTRATO = "churn-v1"
-MODELO = "laya:latest"
+CONTRATO = "churn-v2"
+MODELO = "laya-interjato-v3:latest"
 OPCOES = ("baixo", "medio", "alto", "dados_insuficientes")
 CAMPOS = {
     "early_churn": {
+        "outages_per_active_point_30d": "quedas_por_ponto_ativo_30d",
+        "outage_rate_change_7d_vs_prior_23d": "tendencia_quedas_7d_vs_23d",
+        "sla_breaches_30d": "violacoes_sla_30d",
+        "mean_opening_severity_30d": "severidade_media_zabbix_30d",
         "days_since_activation": "dias_desde_ativacao",
         "active_points": "pontos_ativos",
         "outages_7d": "quedas_7d",
@@ -36,28 +40,21 @@ CAMPOS = {
 }
 QUESTIONS = {
     "early_churn_risk": Choice(
-        instructions=(
-            "Assess churn in the first 90 days after activation. Apply the first matching "
-            "criterion in this order: dados_insuficientes, alto, medio, baixo. Unknown is missing."
-        ),
+        instructions="Predict effective deactivation within the first 90 days of activation. Unknown/missing differs from zero.",
         criteria={
-            "baixo": "More than 90 days since activation, or none of the medium or high signals.",
-            "medio": "Within 90 days: at least 1 outage in 7 days, 1 open ticket, 1 similar ticket or 1 SLA breach.",
-            "alto": "Within 90 days: at least 3 outages or 120 outage minutes in 7 days, 3 open tickets or 2 SLA breaches.",
-            "dados_insuficientes": "Activation age is missing, or within 90 days both outage count and open ticket count are missing.",
+            "baixo": "No early deactivation, including clients already past 90 days.",
+            "medio": "Partial point deactivation within the first 90 days.",
+            "alto": "Full contract deactivation within the first 90 days.",
+            "dados_insuficientes": "Activation age unavailable.",
         },
     ),
     "revenue_churn_risk": Choice(
-        instructions=(
-            "Assess risk of losing recurring revenue. Apply the first matching criterion in this "
-            "order: alto, medio, dados_insuficientes, baixo. Unknown is missing. Negative days "
-            "until contract end mean the recorded term has already expired."
-        ),
+        instructions="Predict recurring revenue lost in the next 177 days. Consider service disruptions and arrears.",
         criteria={
-            "baixo": "Revenue change and overdue days are known and no higher risk criterion applies.",
-            "medio": "Revenue fell by at least 5 percent, 1 point was lost, term ends in at most 30 days including expired, or arrears are at least 15 days.",
-            "alto": "Revenue fell by at least 20 percent, at least 2 billed or active points were lost, or arrears are at least 45 days with positive overdue balance.",
-            "dados_insuficientes": "No known high or medium signal and either revenue change percent or overdue days is missing.",
+            "baixo": "No recurring revenue loss.",
+            "medio": "Positive loss below 20 percent of current recurring revenue.",
+            "alto": "Positive loss of at least 20 percent of current recurring revenue.",
+            "dados_insuficientes": "A loss cannot be quantified relative to current recurring revenue.",
         },
     ),
 }
@@ -127,6 +124,6 @@ def avaliar_cliente(linha, cliente: TypeSafeClient) -> dict:
         "score_risco": round(max(scores, default=0.0), 2),
         "motivos": motivos,
         "acao_sugerida": ". ".join(acoes) if acoes else "Manter acompanhamento de rotina",
-        "origem": "laya_base",
+        "origem": MODELO,
         "latencia_ms": round(latencia, 2),
     }
