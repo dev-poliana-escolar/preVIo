@@ -25,7 +25,7 @@ OLLAMA_LOCAL = "http://127.0.0.1:11434"
 PASTA_PADRAO = Path(__file__).resolve().parents[1] / "docs/benchmarks"
 
 
-def _gravar(caminho: Path, dados: dict) -> None:
+def _gravar(caminho: Path, dados: dict | list[dict]) -> None:
     # A troca atômica preserva o último checkpoint completo se a execução parar.
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=caminho.parent, delete=False) as arquivo:
         temporario = Path(arquivo.name)

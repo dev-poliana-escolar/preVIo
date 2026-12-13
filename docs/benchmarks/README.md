@@ -12,3 +12,5 @@ A [amostra congelada](baseline/amostra.json) reúne 34 clientes com desativaçã
 O alerta Laya exige alto em pelo menos uma dimensão. O modelo base alertou 62 dos 100 controles. O V2 concentrou 97 scores em zero. O V3 atribuiu baixo nas duas dimensões a todos os 134 clientes. Com probabilidade de corte 0,50, a regressão logística encontrou mais cancelamentos e menos falsos positivos que o Laya base. Sua PR-AUC foi 0,4250, ante 0,2448 do V3.
 
 A arquitetura híbrida usa a regressão para ordenar clientes e explicar os fatores do score. A triagem por regras ou Laya escolhe uma ação interna a partir desses fatos. A qualidade das ações e dos futuros rascunhos do Qwen requer avaliação própria. A amostra é enriquecida e já orientou decisões de desenvolvimento.
+
+O [comparativo final do motor híbrido](COMPARATIVO_FINAL.md) reúne as métricas, os tempos de triagem e os [três exemplos de saída para o Qwen](hibrido/exemplos.json).
