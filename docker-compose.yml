@@ -1,15 +1,42 @@
 services:
-  web:
+  app:
     build: .
+    volumes:
+      - ./dados:/app/dados
     ports:
       - "5000:5000"
-    volumes:
-      - .:/app                 
-      - ./dados:/app/dados:ro  # planilhas (somente leitura)
     environment:
-      PREVIO_DADOS: /app/dados
-      
-      OLLAMA_URL: http://host.docker.internal:11434/api/generate
-      OLLAMA_MODELO: qwen2.5:1.5b
-    extra_hosts:
-      - "host.docker.internal:host-gateway"   # necessário no Linux
+      MODO_ACAO: ${MODO_ACAO:-regras}
+      TYPESAFE_BASE_URL: http://ollama:11434
+      DATA_CORTE: ${DATA_CORTE:-2026-03-02 12:00:00}
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+        required: false
+
+  ollama:
+    image: ollama/ollama
+    profiles: ["laya"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ollama-init:
+    image: ollama/ollama
+    profiles: ["laya"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama show laya:latest >/dev/null 2>&1 || ollama pull laya:latest || echo 'Laya indisponível. O motor usará o fallback.'"]
+
+volumes:
+  ollama_data:
