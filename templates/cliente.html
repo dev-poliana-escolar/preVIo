@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>{{ c.nome_cliente }}</title></head>
+<body><main>
+<a href="/">Voltar ao painel</a>
+<h1>{{ c.nome_cliente }} ({{ c.cliente_id }})</h1>
+<p>Score: {{ c.score_risco }} · Faixa: {{ c.faixa_risco }} · Área: {{ c.area_responsavel }}</p>
+<h2>Indicadores</h2><dl>
+{% for nome, valor in c.indicadores_resumo.items() %}<dt>{{ nome }}</dt><dd>{{ 'Indisponível' if valor is none else valor }}</dd>{% endfor %}
+</dl>
+<h2>Motivos</h2><ul>{% for motivo in c.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul>
+<h2>Ação sugerida</h2><p>{{ c.acao_sugerida }}</p>
+<h2>Diretriz proposta</h2><p>{{ c.diretriz_proposta if c.diretriz_proposta is not none else 'Indisponível' }}</p>
+<a href="{{ url_for('api_cliente', cliente_id=c.cliente_id) }}">Consultar JSON</a>
+</main></body></html>

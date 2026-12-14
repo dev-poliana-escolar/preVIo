@@ -1,32 +1,41 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Monitor de Risco</title>
-</head>
-<body>
-    <h1>Painel Preventivo de Cancelamento</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Cliente</th>
-                <th>Nota de Risco</th>
-                <th>Nível</th>
-                <th>Motivo Identificado</th>
-                <th>Ação Sugerida</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for c in clientes %}
-            <tr>
-                <td><strong>{{ c.empresa }}</strong></td>
-                <td>{{ c.score }} / 100</td>
-                <td><span class="badge {{ c.nivel }}">{{ c.nivel }}</span></td>
-                <td>{{ c.motivo }}</td>
-                <td>{{ c.acao }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</body>
-</html>
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Risco de cancelamento</title></head>
+<body><main>
+<h1>Risco de cancelamento</h1>
+<p>Corte: {{ corte }} · Modo: {{ modo }}</p>
+<p>Total de clientes avaliados: {{ total }} · Alto (≥ 50): {{ contagem.alto }} · Médio (30 a &lt; 50): {{ contagem.medio }} · Baixo (&lt; 30): {{ contagem.baixo }}</p>
+<form method="post" action="/api/recarregar">
+<label>Data de corte <input name="data_corte" list="cortes" value="{{ corte }}" required></label>
+<datalist id="cortes"><option value="agora"><option value="ultima_data"></datalist>
+<input type="hidden" name="voltar" value="1"><button>Reprocessar corte</button>
+</form>
+<form method="post" action="/api/upload" enctype="multipart/form-data">
+<label>Planilhas atualizadas <input type="file" name="arquivos" accept=".xlsx" multiple required></label>
+<label>Corte do upload <input name="data_corte" list="cortes" value="{{ corte }}" required></label>
+<input type="hidden" name="voltar" value="1"><button>Enviar e reprocessar</button>
+</form>
+<form method="get">
+{% for chave, rotulo, opcoes in [('faixa', 'Faixa', ['alto','medio','baixo']), ('area', 'Área', ['Suporte','Comercial','Financeiro','Monitoramento']), ('segmento', 'Segmento', ['B2B','B2G']), ('area_atuacao', 'Setor', setores)] %}
+<label>{{ rotulo }}
+<select name="{{ chave }}"><option value="">Todas</option>
+{% for valor in opcoes %}<option value="{{ valor }}"{% if request.args.get(chave) == valor %} selected{% endif %}>{{ valor }}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<label>Nome ou ID <input name="busca" value="{{ request.args.get('busca',request.args.get('q','')) }}"></label>
+{% for nome, rotulo in [('score_min','Score mínimo'),('score_max','Score máximo')] %}
+<label>{{ rotulo }} <input type="number" min="0" max="100" step="any" name="{{ nome }}" value="{{ request.args.get(nome,'') }}"></label>
+{% endfor %}
+{% for nome, rotulo in [('somente_qwen','Com diretriz proposta'),('somente_com_sinal','Com sinal observado')] %}
+<label><input type="checkbox" name="{{ nome }}" value="1"{% if request.args.get(nome)=='1' %} checked{% endif %}>{{ rotulo }}</label>
+{% endfor %}
+<button>Filtrar</button> <a href="/">Limpar</a>
+</form>
+<table><caption>Clientes encontrados: {{ clientes|length }}</caption>
+<thead><tr><th>ID</th><th>Nome</th><th>Segmento</th><th>Score</th><th>Faixa</th><th>Área</th><th>Motivos</th><th>Origem</th><th>Detalhe</th></tr></thead>
+<tbody>
+{% for c in clientes %}
+<tr><td>{{ c.cliente_id }}</td><td>{{ c.nome_cliente }}</td><td>{{ c.segmento }}</td><td>{{ '%.2f'|format(c.score_risco) }}</td><td>{{ c.faixa_risco }}</td><td>{{ c.area_responsavel }}</td><td><ul>{% for motivo in c.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul></td><td>{{ c.origem }}</td><td><a href="{{ url_for('detalhe', cliente_id=c.cliente_id) }}">Ver cliente {{ c.cliente_id }}</a></td></tr>
+{% endfor %}
+</tbody></table>
+</main></body></html>
