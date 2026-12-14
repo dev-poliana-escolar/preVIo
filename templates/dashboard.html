@@ -4,7 +4,8 @@
 <body><main>
 <h1>Risco de cancelamento</h1>
 <p>Corte: {{ corte }} · Modo: {{ modo }}</p>
-<p>Total de clientes avaliados: {{ total }} · Alto (≥ 50): {{ contagem.alto }} · Médio (30 a &lt; 50): {{ contagem.medio }} · Baixo (&lt; 30): {{ contagem.baixo }}</p>
+<p>Clientes ativos avaliados: {{ total }} · Clientes inativos descartados antes da pontuação: {{ total_inativos_filtrados }}</p>
+<p>Alto (≥ 50): {{ contagem.alto }} · Médio (30 a &lt; 50): {{ contagem.medio }} · Baixo (&lt; 30): {{ contagem.baixo }}</p>
 <form method="post" action="/api/recarregar">
 <label>Data de corte <input name="data_corte" list="cortes" value="{{ corte }}" required></label>
 <datalist id="cortes"><option value="agora"><option value="ultima_data"></datalist>
