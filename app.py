@@ -47,11 +47,16 @@ def carregar(pasta, escolha, pipeline, modo):
     cadastro = dados["empresas"].set_index("cliente_id", drop=False)
     base = consolidar_clientes(dados, corte)
     linhas = base[base.cliente_id.isin(cadastro.index[cadastro.criado_em.le(corte)])]
+    ativos = linhas["pontos_ativos"].fillna(0).gt(0)
+    total_inativos_filtrados = int((~ativos).sum())
+    linhas = linhas.loc[ativos]
     clientes = [avaliar_cliente(linha, cadastro.loc[linha["cliente_id"]], pipeline, modo)
                 for linha in linhas.to_dict("records")]
     clientes.sort(key=lambda c: c["score_risco"], reverse=True)
-    print(f"Carga: {len(clientes)} clientes em {perf_counter() - inicio:.2f} s", flush=True)
+    print(f"Carga: {len(clientes)} clientes ativos, {total_inativos_filtrados} inativos descartados "
+          f"em {perf_counter() - inicio:.2f} s", flush=True)
     return dict(corte=str(corte), clientes=clientes, total=len(clientes), modo=modo,
+                total_inativos_filtrados=total_inativos_filtrados,
                 por_id={c["cliente_id"]: c for c in clientes},
                 setores=sorted({c["area_atuacao"] for c in clientes if isinstance(c["area_atuacao"], str)}),
                 contagem=Counter(c["faixa_risco"] for c in clientes))
@@ -114,6 +119,8 @@ def criar_app():
 
     def status(atual):
         return dict(status="ok", modelo_carregado=pipeline is not None, total_clientes=atual["total"],
+                    clientes_ativos_avaliados=atual["total"],
+                    clientes_inativos_descartados=atual["total_inativos_filtrados"],
                     data_corte=atual["corte"], modo_acao=modo)
 
     @app.get("/health")
