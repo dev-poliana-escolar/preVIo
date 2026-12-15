@@ -1,0 +1,3547 @@
+{
+  "metadados": {
+    "amostra_sha256": "f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6",
+    "pipeline_sha256": "36ffe3721bc711c53de564bead1182a6f8bc742bf71bc2f43d33c45e9ccb0118",
+    "data_corte": "2026-03-02 12:00:00",
+    "clientes": 134
+  },
+  "clientes": [
+    {
+      "cliente_id": 1002,
+      "nome_cliente": "Secretaria de Educação Sol Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 48.2036080733214,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 6",
+        "Pontos afetados por quedas em 30 dias: 5",
+        "Minutos de indisponibilidade em 30 dias: 228,2833"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 228.2833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 6,
+        "pontos_afetados_30d": 5
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 33.837
+    },
+    {
+      "cliente_id": 1043,
+      "nome_cliente": "Secretaria de Educação Estrela Leve",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 33.25234902350047,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.115
+    },
+    {
+      "cliente_id": 1106,
+      "nome_cliente": "Consórcio Intermunicipal Céu Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 69.18989825916825,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 16",
+        "Quedas nos últimos 7 dias: 3",
+        "Pontos afetados por quedas em 30 dias: 8"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 11,
+        "minutos_queda_30d": 337.3,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 16,
+        "quedas_7d": 3,
+        "pontos_afetados_30d": 8
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.54
+    },
+    {
+      "cliente_id": 1163,
+      "nome_cliente": "Colégio Mar Forte",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 47.628618530504895,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Minutos de indisponibilidade em 7 dias: 6,8833",
+        "Chamados repetidos até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 65.35,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4,
+        "minutos_queda_7d": 6.8833
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.494
+    },
+    {
+      "cliente_id": 1179,
+      "nome_cliente": "Secretaria de Saúde Céu Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 60.5769135791212,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Minutos de indisponibilidade em 30 dias: 370,2833",
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 370.2833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.628
+    },
+    {
+      "cliente_id": 1282,
+      "nome_cliente": "Parque Eólico Ventos Azul",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 9.011593745877395,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 135.9833,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 2.003
+    },
+    {
+      "cliente_id": 1317,
+      "nome_cliente": "Subestação Estrela Forte",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 24.921751838193885,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 130.0667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 1.979
+    },
+    {
+      "cliente_id": 1362,
+      "nome_cliente": "Fundação de Cultura Estrela Verde",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 49.132303117225824,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 73.9,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.448
+    },
+    {
+      "cliente_id": 1365,
+      "nome_cliente": "Fórum Regional Brisa Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 35.425927762341736,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 120.5,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.794
+    },
+    {
+      "cliente_id": 1473,
+      "nome_cliente": "Agência Reguladora Aurora Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 96.17218170044893,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 102",
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 5"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 13,
+        "minutos_queda_30d": 321.5667,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 102,
+        "saldo_vencido": 70085.83,
+        "quedas_7d": 3,
+        "violacoes_sla": 5
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.341
+    },
+    {
+      "cliente_id": 1508,
+      "nome_cliente": "Instituto de Previdência Estrela Leve",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 43.3105998462821,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Pontos afetados por quedas em 30 dias: 5",
+        "Violações de SLA até o corte: 3",
+        "Minutos de indisponibilidade em 30 dias: 250,6333"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 9,
+        "minutos_queda_30d": 250.6333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "pontos_afetados_30d": 5,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.517
+    },
+    {
+      "cliente_id": 1555,
+      "nome_cliente": "Autarquia de Águas Rio Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 44.367776421449285,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 20.5333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.012
+    },
+    {
+      "cliente_id": 1606,
+      "nome_cliente": "Parque Eólico Vale Dourada",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 67.11353977236115,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 4",
+        "Pontos afetados por quedas em 30 dias: 4"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 9,
+        "minutos_queda_30d": 252.4333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 3,
+        "violacoes_sla": 4,
+        "pontos_afetados_30d": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.053
+    },
+    {
+      "cliente_id": 1633,
+      "nome_cliente": "Instituto de Previdência Estrela Dourada",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 35.92086917136509,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Violações de SLA até o corte: 4",
+        "Pontos afetados por quedas em 30 dias: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 139.55,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 4,
+        "pontos_afetados_30d": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.801
+    },
+    {
+      "cliente_id": 1649,
+      "nome_cliente": "Secretaria de Educação Estrela Forte",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 59.93239955269322,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Minutos de indisponibilidade em 30 dias: 234,8",
+        "Chamados repetidos até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 6,
+        "minutos_queda_30d": 234.8,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.954
+    },
+    {
+      "cliente_id": 1679,
+      "nome_cliente": "Secretaria de Saúde Pedra Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 24.441353501325793,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 57.25,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.319
+    },
+    {
+      "cliente_id": 1760,
+      "nome_cliente": "Autarquia de Águas Sol Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 83.28812663822899,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 15",
+        "Quedas nos últimos 7 dias: 3",
+        "Pontos afetados por quedas em 30 dias: 13"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 22,
+        "minutos_queda_30d": 983.3833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 5,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 51347.86,
+        "violacoes_sla": 15,
+        "quedas_7d": 3,
+        "pontos_afetados_30d": 13
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.743
+    },
+    {
+      "cliente_id": 1777,
+      "nome_cliente": "Fórum Regional Campo Leve",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 40.797168191739495,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 37.3,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.994
+    },
+    {
+      "cliente_id": 1840,
+      "nome_cliente": "Secretaria de Educação Flor Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 47.03683079002405,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.948
+    },
+    {
+      "cliente_id": 1946,
+      "nome_cliente": "Colégio Sol Serena",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 30.828924347963465,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 156.1167,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.899
+    },
+    {
+      "cliente_id": 1982,
+      "nome_cliente": "Instituto de Previdência Ventos Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 96.9579125184482,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 107",
+        "Violações de SLA até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 108.5,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 107,
+        "saldo_vencido": 3305.8,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.107
+    },
+    {
+      "cliente_id": 2065,
+      "nome_cliente": "Indústria Campo Bela",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 53.35309015940207,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 4"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 68.0167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 4,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.027
+    },
+    {
+      "cliente_id": 2076,
+      "nome_cliente": "Indústria Sol Leve",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 12.849886032667484,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 17.95,
+        "violacoes_sla_30d": null,
+        "chamados_repetidos": null,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.443
+    },
+    {
+      "cliente_id": 2080,
+      "nome_cliente": "Departamento de Trânsito Estrela Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 42.885803087795274,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.889
+    },
+    {
+      "cliente_id": 2090,
+      "nome_cliente": "Instituto de Previdência Aurora Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 61.18802492669019,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 6",
+        "Pontos afetados por quedas em 30 dias: 6",
+        "Minutos de indisponibilidade em 30 dias: 250,0667"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 9,
+        "minutos_queda_30d": 250.0667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 6,
+        "pontos_afetados_30d": 6
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.971
+    },
+    {
+      "cliente_id": 2160,
+      "nome_cliente": "Departamento de Trânsito Pedra Dourada",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 76.3394667136311,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 9",
+        "Minutos de indisponibilidade em 30 dias: 611,7833",
+        "Pontos afetados por quedas em 30 dias: 4"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 13,
+        "minutos_queda_30d": 611.7833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 9,
+        "pontos_afetados_30d": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.94
+    },
+    {
+      "cliente_id": 2197,
+      "nome_cliente": "Secretaria de Educação Flor Serena",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 0.611007783881763,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": null,
+        "minutos_queda_30d": null,
+        "violacoes_sla_30d": null,
+        "chamados_repetidos": null,
+        "dias_atraso_maximo": null,
+        "saldo_vencido": null
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.937
+    },
+    {
+      "cliente_id": 2216,
+      "nome_cliente": "Secretaria de Saúde Campo Firme",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 50.03455416355421,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.064
+    },
+    {
+      "cliente_id": 2227,
+      "nome_cliente": "Fundação de Cultura Aurora Firme",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 61.385910900474784,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 5",
+        "Maior atraso no Omie (dias): 10",
+        "Minutos de indisponibilidade em 7 dias: 28,9167"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 38.3333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 3897.44,
+        "violacoes_sla": 5,
+        "minutos_queda_7d": 28.9167
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 7.325
+    },
+    {
+      "cliente_id": 2263,
+      "nome_cliente": "Secretaria de Educação Aurora Firme",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 20.05730971525833,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 300,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 24791.28
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.582
+    },
+    {
+      "cliente_id": 2313,
+      "nome_cliente": "Secretaria de Educação Serra Serena",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 52.394028268368146,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.958
+    },
+    {
+      "cliente_id": 2480,
+      "nome_cliente": "Rede de Supermercados Terra Azul",
+      "segmento": "B2B",
+      "area_atuacao": "Varejo",
+      "score_risco": 54.28197763555982,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 4",
+        "Violações de SLA até o corte: 5",
+        "Minutos de indisponibilidade em 30 dias: 510,4667"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 7,
+        "minutos_queda_30d": 510.4667,
+        "violacoes_sla_30d": 2,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 4,
+        "violacoes_sla": 5
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.163
+    },
+    {
+      "cliente_id": 2516,
+      "nome_cliente": "Logística Serra Verde",
+      "segmento": "B2B",
+      "area_atuacao": "Logística",
+      "score_risco": 58.64556684429959,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Violações de SLA até o corte: 4",
+        "Minutos de indisponibilidade em 30 dias: 472,1333"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 472.1333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.973
+    },
+    {
+      "cliente_id": 2631,
+      "nome_cliente": "Secretaria de Educação Mar Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 56.58593322497808,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Violações de SLA até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 140.5,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.114
+    },
+    {
+      "cliente_id": 2697,
+      "nome_cliente": "Agência Reguladora Serra Azul",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 46.84224622433123,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 145.55,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.905
+    },
+    {
+      "cliente_id": 2713,
+      "nome_cliente": "Fórum Regional Pedra Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 34.298364731362575,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Maior atraso no Omie (dias): 10",
+        "Minutos de indisponibilidade em 7 dias: 9,5333",
+        "Violações de SLA até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 9.5333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 10342.97,
+        "minutos_queda_7d": 9.5333,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.168
+    },
+    {
+      "cliente_id": 2864,
+      "nome_cliente": "Logística Terra Viva",
+      "segmento": "B2B",
+      "area_atuacao": "Logística",
+      "score_risco": 36.538886619104154,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Violações de SLA até o corte: 3",
+        "Quedas nos últimos 30 dias: 5"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 175.5667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.96
+    },
+    {
+      "cliente_id": 2967,
+      "nome_cliente": "Logística Aurora Mansa",
+      "segmento": "B2B",
+      "area_atuacao": "Logística",
+      "score_risco": 70.13291191969391,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Minutos de indisponibilidade em 30 dias: 550,9667",
+        "Minutos de indisponibilidade em 7 dias: 28,0667"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 8,
+        "minutos_queda_30d": 550.9667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "minutos_queda_7d": 28.0667
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.091
+    },
+    {
+      "cliente_id": 2985,
+      "nome_cliente": "Departamento de Trânsito Vale Forte",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 68.74615085319279,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 15",
+        "Violações de SLA até o corte: 3",
+        "Pontos afetados por quedas em 30 dias: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 72.05,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 15,
+        "saldo_vencido": 9536.26,
+        "violacoes_sla": 3,
+        "pontos_afetados_30d": 3
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.976
+    },
+    {
+      "cliente_id": 3030,
+      "nome_cliente": "Subestação Brisa Alta",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 74.19131581509168,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Maior atraso no Omie (dias): 10",
+        "Minutos de indisponibilidade em 30 dias: 270,5667"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 270.5667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 4858.7,
+        "violacoes_sla": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.961
+    },
+    {
+      "cliente_id": 3069,
+      "nome_cliente": "Instituto de Previdência Rio Verde",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 47.74452292934218,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 15.8667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.918
+    },
+    {
+      "cliente_id": 3109,
+      "nome_cliente": "Hospital Vale Branca",
+      "segmento": "B2B",
+      "area_atuacao": "Saúde",
+      "score_risco": 38.7659128937201,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Minutos de indisponibilidade em 30 dias: 284,8333",
+        "Pontos afetados por quedas em 30 dias: 3",
+        "Violações de SLA até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 284.8333,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "pontos_afetados_30d": 3,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.884
+    },
+    {
+      "cliente_id": 3131,
+      "nome_cliente": "Agência Reguladora Sol Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 78.36198100292313,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 5",
+        "Violações de SLA até o corte: 9",
+        "Minutos de indisponibilidade em 30 dias: 991,8167"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 18,
+        "minutos_queda_30d": 991.8167,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 15,
+        "saldo_vencido": 28806.42,
+        "quedas_7d": 5,
+        "violacoes_sla": 9
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.982
+    },
+    {
+      "cliente_id": 3301,
+      "nome_cliente": "Instituto de Previdência Pedra Serena",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 21.352319484620402,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 190.2,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.419
+    },
+    {
+      "cliente_id": 3334,
+      "nome_cliente": "Secretaria de Saúde Sol Serena",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 68.12801703082775,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 7",
+        "Minutos de indisponibilidade em 30 dias: 685,45"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 9,
+        "minutos_queda_30d": 685.45,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 15,
+        "saldo_vencido": 32825.56,
+        "quedas_7d": 3,
+        "violacoes_sla": 7
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.969
+    },
+    {
+      "cliente_id": 3405,
+      "nome_cliente": "Instituto de Previdência Flor Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 49.29766706902253,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 6",
+        "Maior atraso no Omie (dias): 15"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 101.4333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 15,
+        "saldo_vencido": 12490.84,
+        "quedas_7d": 3,
+        "violacoes_sla": 6
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.912
+    },
+    {
+      "cliente_id": 3453,
+      "nome_cliente": "Departamento de Trânsito Terra Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 50.83170745485134,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.938
+    },
+    {
+      "cliente_id": 3509,
+      "nome_cliente": "Secretaria de Saúde Serra Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 57.318250502903666,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 9",
+        "Quedas nos últimos 7 dias: 2",
+        "Pontos afetados por quedas em 30 dias: 7"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 13,
+        "minutos_queda_30d": 370.7833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 9,
+        "quedas_7d": 2,
+        "pontos_afetados_30d": 7
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.017
+    },
+    {
+      "cliente_id": 3553,
+      "nome_cliente": "Secretaria de Educação Campo Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 27.354318579661186,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 11.6,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.475
+    },
+    {
+      "cliente_id": 3602,
+      "nome_cliente": "Colégio Céu Azul",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 31.664903891929498,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 130.2333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.916
+    },
+    {
+      "cliente_id": 3612,
+      "nome_cliente": "Departamento de Trânsito Vale Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 32.08952098612652,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Pontos afetados por quedas em 30 dias: 7",
+        "Violações de SLA até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 11,
+        "minutos_queda_30d": 266.1667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 3,
+        "pontos_afetados_30d": 7,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.949
+    },
+    {
+      "cliente_id": 3629,
+      "nome_cliente": "Delegacia Regional Duna Leve",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 82.63723596014444,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 41",
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 19.95,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 41,
+        "saldo_vencido": 7638.38,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.951
+    },
+    {
+      "cliente_id": 3874,
+      "nome_cliente": "Secretaria de Saúde Terra Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 46.753840335838895,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.661
+    },
+    {
+      "cliente_id": 3933,
+      "nome_cliente": "Fundação de Cultura Ventos Verde",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 78.5452939390252,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 20",
+        "Violações de SLA até o corte: 5",
+        "Pontos afetados por quedas em 30 dias: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 154.2667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 20,
+        "saldo_vencido": 15486.61,
+        "violacoes_sla": 5,
+        "pontos_afetados_30d": 3
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 7.219
+    },
+    {
+      "cliente_id": 3944,
+      "nome_cliente": "Subestação Lagoa Leve",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 30.63610194842536,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.799
+    },
+    {
+      "cliente_id": 3959,
+      "nome_cliente": "Instituto de Previdência Campo Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 28.615446829522927,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 598.45,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 20,
+        "saldo_vencido": 30955.08
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.489
+    },
+    {
+      "cliente_id": 3969,
+      "nome_cliente": "Fundação de Cultura Lagoa Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 35.616945214892745,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 25.25,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.859
+    },
+    {
+      "cliente_id": 3989,
+      "nome_cliente": "Departamento de Trânsito Aurora Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 94.92664063574078,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 72",
+        "Quedas nos últimos 7 dias: 5",
+        "Violações de SLA até o corte: 9"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 8,
+        "minutos_queda_30d": 172.6333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 72,
+        "saldo_vencido": 16316.95,
+        "quedas_7d": 5,
+        "violacoes_sla": 9
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.977
+    },
+    {
+      "cliente_id": 4006,
+      "nome_cliente": "Colégio Rio Clara",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 55.68987948977817,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 6",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 6
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.886
+    },
+    {
+      "cliente_id": 4075,
+      "nome_cliente": "Rede de Supermercados Rio Alta",
+      "segmento": "B2B",
+      "area_atuacao": "Varejo",
+      "score_risco": 41.49449354320344,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Pontos afetados por quedas em 30 dias: 3",
+        "Minutos de indisponibilidade em 7 dias: 22,75"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 63.2,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 3,
+        "pontos_afetados_30d": 3,
+        "minutos_queda_7d": 22.75
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.998
+    },
+    {
+      "cliente_id": 4125,
+      "nome_cliente": "Parque Eólico Brisa Leve",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 51.999640382101376,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.872
+    },
+    {
+      "cliente_id": 4229,
+      "nome_cliente": "Colégio Serra Viva",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 66.89438387818132,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 6",
+        "Pontos afetados por quedas em 30 dias: 3",
+        "Chamados repetidos até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 89.6333,
+        "violacoes_sla_30d": 2,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 6,
+        "pontos_afetados_30d": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.142
+    },
+    {
+      "cliente_id": 4249,
+      "nome_cliente": "Agência Reguladora Vale Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 32.26490030261806,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Maior atraso no Omie (dias): 10",
+        "Saldo vencido no Omie (R$): 839,6"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 839.6
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.907
+    },
+    {
+      "cliente_id": 4281,
+      "nome_cliente": "Departamento de Trânsito Sol Dourada",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 41.371626442068134,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.871
+    },
+    {
+      "cliente_id": 4283,
+      "nome_cliente": "Agência Reguladora Aurora Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 30.012457461381075,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": null,
+        "minutos_queda_30d": null,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.032
+    },
+    {
+      "cliente_id": 4360,
+      "nome_cliente": "Autarquia de Águas Brisa Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 60.6148236446177,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 5",
+        "Maior atraso no Omie (dias): 15",
+        "Pontos afetados por quedas em 30 dias: 4"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 218.2333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 15,
+        "saldo_vencido": 11719.78,
+        "violacoes_sla": 5,
+        "pontos_afetados_30d": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.006
+    },
+    {
+      "cliente_id": 4402,
+      "nome_cliente": "Instituto de Previdência Pedra Leve",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 26.141573261072093,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 67.9667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.482
+    },
+    {
+      "cliente_id": 4412,
+      "nome_cliente": "Instituto de Previdência Estrela Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 47.752557289907635,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Minutos de indisponibilidade em 7 dias: 10,8",
+        "Dias até o fim da vigência: 25"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 49.6667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4,
+        "minutos_queda_7d": 10.8,
+        "dias_ate_fim_vigencia": 25
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.005
+    },
+    {
+      "cliente_id": 4417,
+      "nome_cliente": "Instituto de Previdência Mar Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 36.73449508546868,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.859
+    },
+    {
+      "cliente_id": 4524,
+      "nome_cliente": "Agência Reguladora Mar Azul",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 49.249536661817615,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Minutos de indisponibilidade em 7 dias: 36,45"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 145.4667,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4,
+        "minutos_queda_7d": 36.45
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.976
+    },
+    {
+      "cliente_id": 4546,
+      "nome_cliente": "Agência Reguladora Campo Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 42.65333130818901,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 152.3,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.966
+    },
+    {
+      "cliente_id": 4561,
+      "nome_cliente": "Subestação Estrela Serena",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 18.25334511719769,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 7,
+        "minutos_queda_30d": 404.55,
+        "violacoes_sla_30d": null,
+        "chamados_repetidos": null,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.449
+    },
+    {
+      "cliente_id": 4658,
+      "nome_cliente": "Indústria Estrela Larga",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 63.851256079257425,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Minutos de indisponibilidade em 30 dias: 543,2",
+        "Violações de SLA até o corte: 3",
+        "Pontos afetados por quedas em 30 dias: 4"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 9,
+        "minutos_queda_30d": 543.2,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3,
+        "pontos_afetados_30d": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.896
+    },
+    {
+      "cliente_id": 4726,
+      "nome_cliente": "Delegacia Regional Duna Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 55.566973672574285,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Maior atraso no Omie (dias): 10",
+        "Violações de SLA até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 153.2,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 4987.02,
+        "quedas_7d": 2,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.032
+    },
+    {
+      "cliente_id": 4762,
+      "nome_cliente": "Delegacia Regional Brisa Larga",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 49.04168170124181,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 5",
+        "Minutos de indisponibilidade em 30 dias: 544,6333"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 544.6333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 15,
+        "saldo_vencido": 26091.59,
+        "quedas_7d": 3,
+        "violacoes_sla": 5
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.871
+    },
+    {
+      "cliente_id": 4774,
+      "nome_cliente": "Fórum Regional Rio Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 31.419308434898042,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Minutos de indisponibilidade em 7 dias: 26,9833",
+        "Quedas nos últimos 30 dias: 6"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 6,
+        "minutos_queda_30d": 133.7167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3,
+        "minutos_queda_7d": 26.9833
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.852
+    },
+    {
+      "cliente_id": 4953,
+      "nome_cliente": "Indústria Estrela Firme",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 48.56378939144384,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 19.65,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.244
+    },
+    {
+      "cliente_id": 4976,
+      "nome_cliente": "Hospital Rio Mansa",
+      "segmento": "B2B",
+      "area_atuacao": "Saúde",
+      "score_risco": 37.41514612662243,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.747
+    },
+    {
+      "cliente_id": 5022,
+      "nome_cliente": "Colégio Estrela Azul",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 52.66488938773423,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.157
+    },
+    {
+      "cliente_id": 5222,
+      "nome_cliente": "Consórcio Intermunicipal Aurora Firme",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 65.29641479570971,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 20",
+        "Violações de SLA até o corte: 3",
+        "Saldo vencido no Omie (R$): 1630,31"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 115.7167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 20,
+        "saldo_vencido": 1630.31,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.042
+    },
+    {
+      "cliente_id": 5228,
+      "nome_cliente": "Autarquia de Águas Sol Serena",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 52.74193972870934,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 10",
+        "Minutos de indisponibilidade em 7 dias: 16,3167"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 32.1,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 9431.9,
+        "minutos_queda_7d": 16.3167
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.998
+    },
+    {
+      "cliente_id": 5242,
+      "nome_cliente": "Departamento de Trânsito Flor Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 48.47273795254073,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 7",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 7
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.876
+    },
+    {
+      "cliente_id": 5320,
+      "nome_cliente": "Parque Eólico Vale Clara",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 39.35207895788388,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Minutos de indisponibilidade em 7 dias: 2",
+        "Violações de SLA até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 26.7333,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "minutos_queda_7d": 2,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.865
+    },
+    {
+      "cliente_id": 5355,
+      "nome_cliente": "Departamento de Trânsito Estrela Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 42.69305463987736,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Minutos de indisponibilidade em 7 dias: 14,0667",
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 61,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "minutos_queda_7d": 14.0667,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.858
+    },
+    {
+      "cliente_id": 5414,
+      "nome_cliente": "Fundação de Cultura Brisa Verde",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 45.866212993690844,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Minutos de indisponibilidade em 7 dias: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 45.3667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3,
+        "minutos_queda_7d": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.888
+    },
+    {
+      "cliente_id": 5461,
+      "nome_cliente": "Fundação de Cultura Mar Firme",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 46.11367609938513,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 43.6167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.827
+    },
+    {
+      "cliente_id": 5510,
+      "nome_cliente": "Colégio Ventos Leve",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 30.375448244907506,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 102.85,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.138
+    },
+    {
+      "cliente_id": 5533,
+      "nome_cliente": "Secretaria de Saúde Lagoa Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 95.74033374512469,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 15",
+        "Minutos de indisponibilidade em 30 dias: 1685,45",
+        "Quedas nos últimos 7 dias: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 18,
+        "minutos_queda_30d": 1685.45,
+        "violacoes_sla_30d": 2,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 15,
+        "quedas_7d": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.917
+    },
+    {
+      "cliente_id": 5656,
+      "nome_cliente": "Departamento de Trânsito Lagoa Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 54.354644439137424,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 6",
+        "Pontos afetados por quedas em 30 dias: 8"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 14,
+        "minutos_queda_30d": 465.7333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 3,
+        "violacoes_sla": 6,
+        "pontos_afetados_30d": 8
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.903
+    },
+    {
+      "cliente_id": 5685,
+      "nome_cliente": "Fundação de Cultura Estrela Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 69.41347022020267,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 8",
+        "Maior atraso no Omie (dias): 20"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 15,
+        "minutos_queda_30d": 430.6833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 20,
+        "saldo_vencido": 17874.72,
+        "quedas_7d": 3,
+        "violacoes_sla": 8
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.97
+    },
+    {
+      "cliente_id": 5716,
+      "nome_cliente": "Departamento de Trânsito Campo Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 54.655274002737286,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 20",
+        "Minutos de indisponibilidade em 30 dias: 218,5667",
+        "Saldo vencido no Omie (R$): 1258,28"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 218.5667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 20,
+        "saldo_vencido": 1258.28
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.057
+    },
+    {
+      "cliente_id": 5727,
+      "nome_cliente": "Fórum Regional Duna Forte",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 64.1334008192089,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 5",
+        "Violações de SLA até o corte: 9",
+        "Pontos afetados por quedas em 30 dias: 5"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 285.9,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 5,
+        "violacoes_sla": 9,
+        "pontos_afetados_30d": 5
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.896
+    },
+    {
+      "cliente_id": 5754,
+      "nome_cliente": "Fórum Regional Céu Dourada",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 48.60392938640586,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Pontos afetados por quedas em 30 dias: 4",
+        "Minutos de indisponibilidade em 7 dias: 16,5333",
+        "Violações de SLA até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 135.4667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "pontos_afetados_30d": 4,
+        "minutos_queda_7d": 16.5333,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.97
+    },
+    {
+      "cliente_id": 5832,
+      "nome_cliente": "Logística Mar Mansa",
+      "segmento": "B2B",
+      "area_atuacao": "Logística",
+      "score_risco": 32.94953835613937,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 226.8833,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.879
+    },
+    {
+      "cliente_id": 5874,
+      "nome_cliente": "Fórum Regional Duna Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 31.16513569306513,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Maior atraso no Omie (dias): 10",
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 95.4333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 3864.74,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.927
+    },
+    {
+      "cliente_id": 5883,
+      "nome_cliente": "Agência Reguladora Vale Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 62.5436991366779,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 117.7833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.398
+    },
+    {
+      "cliente_id": 5904,
+      "nome_cliente": "Rede de Supermercados Brisa Mansa",
+      "segmento": "B2B",
+      "area_atuacao": "Varejo",
+      "score_risco": 41.15039057563056,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Minutos de indisponibilidade em 30 dias: 326,1333",
+        "Minutos de indisponibilidade em 7 dias: 11,4"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 6,
+        "minutos_queda_30d": 326.1333,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "minutos_queda_7d": 11.4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.936
+    },
+    {
+      "cliente_id": 5995,
+      "nome_cliente": "Logística Vale Firme",
+      "segmento": "B2B",
+      "area_atuacao": "Logística",
+      "score_risco": 57.39147561340411,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 5",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 39.3833,
+        "violacoes_sla_30d": 2,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 5
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.876
+    },
+    {
+      "cliente_id": 6062,
+      "nome_cliente": "Rede de Supermercados Terra Mansa",
+      "segmento": "B2B",
+      "area_atuacao": "Varejo",
+      "score_risco": 53.21036674570075,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 2",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 4.2833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.819
+    },
+    {
+      "cliente_id": 6126,
+      "nome_cliente": "Fórum Regional Terra Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 50.867586099380745,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 5.55,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.73
+    },
+    {
+      "cliente_id": 6226,
+      "nome_cliente": "Indústria Lagoa Azul",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 52.55349501475971,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Minutos de indisponibilidade em 7 dias: 20,5333"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 59.7833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4,
+        "minutos_queda_7d": 20.5333
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.795
+    },
+    {
+      "cliente_id": 6433,
+      "nome_cliente": "Colégio Estrela Forte",
+      "segmento": "B2B",
+      "area_atuacao": "Educação",
+      "score_risco": 69.74624239265526,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 8",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 24.1167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 8
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.987
+    },
+    {
+      "cliente_id": 6440,
+      "nome_cliente": "Fórum Regional Mar Azul",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 68.61266377241905,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 7",
+        "Minutos de indisponibilidade em 30 dias: 649,9333",
+        "Pontos afetados por quedas em 30 dias: 6"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 17,
+        "minutos_queda_30d": 649.9333,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 7,
+        "pontos_afetados_30d": 6
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.234
+    },
+    {
+      "cliente_id": 6514,
+      "nome_cliente": "Indústria Estrela Serena",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 59.56612200469096,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 6",
+        "Minutos de indisponibilidade em 30 dias: 357,75",
+        "Quedas nos últimos 30 dias: 5"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 357.75,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 6
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.893
+    },
+    {
+      "cliente_id": 6628,
+      "nome_cliente": "Instituto de Previdência Ventos Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 33.86700999465003,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 7",
+        "Violações de SLA até o corte: 10",
+        "Pontos afetados por quedas em 30 dias: 11"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 19,
+        "minutos_queda_30d": 702.0167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 7,
+        "violacoes_sla": 10,
+        "pontos_afetados_30d": 11
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.649
+    },
+    {
+      "cliente_id": 6653,
+      "nome_cliente": "Departamento de Trânsito Brisa Forte",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 42.164852607374556,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.451
+    },
+    {
+      "cliente_id": 6681,
+      "nome_cliente": "Fundação de Cultura Lagoa Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 41.11105674764827,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 5",
+        "Minutos de indisponibilidade em 7 dias: 19,8"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 19.8,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 5,
+        "minutos_queda_7d": 19.8
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 3.745
+    },
+    {
+      "cliente_id": 6712,
+      "nome_cliente": "Secretaria de Saúde Duna Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 13.801492151204759,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 36.7,
+        "violacoes_sla_30d": null,
+        "chamados_repetidos": null,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 2.002
+    },
+    {
+      "cliente_id": 6750,
+      "nome_cliente": "Fórum Regional Campo Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 47.036193440006166,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Maior atraso no Omie (dias): 10",
+        "Saldo vencido no Omie (R$): 1754,22"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 1754.22
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 4.509
+    },
+    {
+      "cliente_id": 6796,
+      "nome_cliente": "Subestação Ventos Dourada",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 40.57798835251146,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 98.4,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.063
+    },
+    {
+      "cliente_id": 6876,
+      "nome_cliente": "Departamento de Trânsito Ventos Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 39.186439113017926,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 21.7167,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.891
+    },
+    {
+      "cliente_id": 6961,
+      "nome_cliente": "Secretaria de Educação Pedra Bela",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 52.13599752451867,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Pontos afetados por quedas em 30 dias: 3",
+        "Minutos de indisponibilidade em 7 dias: 28,8"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 7,
+        "minutos_queda_30d": 128.2,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3,
+        "pontos_afetados_30d": 3,
+        "minutos_queda_7d": 28.8
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.134
+    },
+    {
+      "cliente_id": 7088,
+      "nome_cliente": "Secretaria de Saúde Mar Dourada",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 38.12470481797607,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 64.3833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.244
+    },
+    {
+      "cliente_id": 7199,
+      "nome_cliente": "Secretaria de Saúde Serra Alta",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 55.07287567561975,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 9",
+        "Quedas nos últimos 7 dias: 2",
+        "Pontos afetados por quedas em 30 dias: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 4,
+        "minutos_queda_30d": 121.9167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 9,
+        "quedas_7d": 2,
+        "pontos_afetados_30d": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.93
+    },
+    {
+      "cliente_id": 7284,
+      "nome_cliente": "Rede de Supermercados Serra Larga",
+      "segmento": "B2B",
+      "area_atuacao": "Varejo",
+      "score_risco": 78.07842321155047,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 9",
+        "Minutos de indisponibilidade em 30 dias: 557,8",
+        "Quedas nos últimos 30 dias: 5"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 5,
+        "minutos_queda_30d": 557.8,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 9
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.909
+    },
+    {
+      "cliente_id": 7351,
+      "nome_cliente": "Hospital Estrela Firme",
+      "segmento": "B2B",
+      "area_atuacao": "Saúde",
+      "score_risco": 73.03579271915574,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 25",
+        "Minutos de indisponibilidade em 30 dias: 212,7"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 212.7,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 25,
+        "saldo_vencido": 3002.17
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.903
+    },
+    {
+      "cliente_id": 7361,
+      "nome_cliente": "Logística Campo Verde",
+      "segmento": "B2B",
+      "area_atuacao": "Logística",
+      "score_risco": 45.86447375022223,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 43.6167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 3,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.919
+    },
+    {
+      "cliente_id": 7445,
+      "nome_cliente": "Secretaria de Saúde Rio Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Saúde",
+      "score_risco": 63.2613137151458,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Minutos de indisponibilidade em 30 dias: 522,45",
+        "Dias até o fim da vigência: 23",
+        "Violações de SLA até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 522.45,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "dias_ate_fim_vigencia": 23,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.939
+    },
+    {
+      "cliente_id": 7475,
+      "nome_cliente": "Agência Reguladora Estrela Viva",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 57.1064131421243,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 37.1833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.902
+    },
+    {
+      "cliente_id": 7483,
+      "nome_cliente": "Delegacia Regional Mar Serena",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 89.9198893531747,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Violações de SLA até o corte: 12",
+        "Quedas nos últimos 7 dias: 2",
+        "Pontos afetados por quedas em 30 dias: 7"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 14,
+        "minutos_queda_30d": 500.15,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 12,
+        "quedas_7d": 2,
+        "pontos_afetados_30d": 7
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.901
+    },
+    {
+      "cliente_id": 7515,
+      "nome_cliente": "Subestação Pedra Verde",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 47.379627540598705,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 4",
+        "Chamados repetidos até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 99.6667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 4
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.936
+    },
+    {
+      "cliente_id": 7552,
+      "nome_cliente": "Delegacia Regional Aurora Dourada",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 47.157223340190754,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 10",
+        "Violações de SLA até o corte: 25",
+        "Pontos afetados por quedas em 30 dias: 30"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 45,
+        "minutos_queda_30d": 1702.3167,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 10,
+        "violacoes_sla": 25,
+        "pontos_afetados_30d": 30
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.87
+    },
+    {
+      "cliente_id": 7567,
+      "nome_cliente": "Instituto de Previdência Sol Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 32.01346891177023,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 33.9167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.866
+    },
+    {
+      "cliente_id": 7599,
+      "nome_cliente": "Fundação de Cultura Serra Mansa",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 41.94923273058084,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.904
+    },
+    {
+      "cliente_id": 7638,
+      "nome_cliente": "Subestação Estrela Viva",
+      "segmento": "B2B",
+      "area_atuacao": "Energia",
+      "score_risco": 67.74356790812878,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 4",
+        "Violações de SLA até o corte: 6",
+        "Pontos afetados por quedas em 30 dias: 7"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 523.9167,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 4,
+        "violacoes_sla": 6,
+        "pontos_afetados_30d": 7
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.877
+    },
+    {
+      "cliente_id": 7669,
+      "nome_cliente": "Secretaria de Educação Aurora Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Educação",
+      "score_risco": 53.917522872347256,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 2,
+        "minutos_queda_30d": 28.9833,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.869
+    },
+    {
+      "cliente_id": 7805,
+      "nome_cliente": "Delegacia Regional Campo Clara",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 55.41692380689823,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Maior atraso no Omie (dias): 10",
+        "Violações de SLA até o corte: 3"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 1,
+        "minutos_queda_30d": 121.35,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 3716.74,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Financeiro",
+      "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.182
+    },
+    {
+      "cliente_id": 7818,
+      "nome_cliente": "Instituto de Previdência Serra Branca",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 26.571155632837538,
+      "faixa_risco": "baixo",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Monitoramento",
+      "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+      "diretriz_proposta": null,
+      "origem": "logistica+monitoramento",
+      "latencia_ms": 3.461
+    },
+    {
+      "cliente_id": 7851,
+      "nome_cliente": "Instituto de Previdência Ventos Azul",
+      "segmento": "B2G",
+      "area_atuacao": "Governo",
+      "score_risco": 43.590862337354935,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Minutos de indisponibilidade em 7 dias: 18,5333",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 3,
+        "minutos_queda_30d": 42.2833,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3,
+        "minutos_queda_7d": 18.5333
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.755
+    },
+    {
+      "cliente_id": 7869,
+      "nome_cliente": "Rede de Supermercados Flor Forte",
+      "segmento": "B2B",
+      "area_atuacao": "Varejo",
+      "score_risco": 65.34029374846904,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 2",
+        "Minutos de indisponibilidade em 30 dias: 251,7667",
+        "Violações de SLA até o corte: 2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 6,
+        "minutos_queda_30d": 251.7667,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 2,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 2,
+        "violacoes_sla": 2
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.673
+    },
+    {
+      "cliente_id": 7924,
+      "nome_cliente": "Fórum Regional Serra Forte",
+      "segmento": "B2G",
+      "area_atuacao": "Justiça",
+      "score_risco": 51.16901024919848,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 4",
+        "Violações de SLA até o corte: 5",
+        "Pontos afetados por quedas em 30 dias: 6"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 10,
+        "minutos_queda_30d": 291.4167,
+        "violacoes_sla_30d": 1,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 10,
+        "saldo_vencido": 20853.64,
+        "quedas_7d": 4,
+        "violacoes_sla": 5,
+        "pontos_afetados_30d": 6
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.382
+    },
+    {
+      "cliente_id": 7944,
+      "nome_cliente": "Indústria Sol Larga",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 33.28301768206025,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Sem sinais críticos de risco no corte"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 0,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0
+      },
+      "area_responsavel": "Comercial",
+      "acao_sugerida": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Confirmar as necessidades do cliente e alinhar os próximos passos do contrato.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.084
+    },
+    {
+      "cliente_id": 7980,
+      "nome_cliente": "Departamento de Trânsito Terra Firme",
+      "segmento": "B2G",
+      "area_atuacao": "Segurança Pública",
+      "score_risco": 39.465275240876494,
+      "faixa_risco": "medio",
+      "motivos": [
+        "Violações de SLA até o corte: 3",
+        "Chamados repetidos até o corte: 1"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 0,
+        "minutos_queda_30d": 0,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "violacoes_sla": 3
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 5.962
+    },
+    {
+      "cliente_id": 7997,
+      "nome_cliente": "Indústria Rio Dourada",
+      "segmento": "B2B",
+      "area_atuacao": "Indústria",
+      "score_risco": 73.36691360170742,
+      "faixa_risco": "alto",
+      "motivos": [
+        "Quedas nos últimos 7 dias: 3",
+        "Violações de SLA até o corte: 7",
+        "Minutos de indisponibilidade em 30 dias: 649,2"
+      ],
+      "indicadores_resumo": {
+        "quedas_30d": 7,
+        "minutos_queda_30d": 649.2,
+        "violacoes_sla_30d": 0,
+        "chamados_repetidos": 1,
+        "dias_atraso_maximo": 0,
+        "saldo_vencido": 0,
+        "quedas_7d": 3,
+        "violacoes_sla": 7
+      },
+      "area_responsavel": "Suporte",
+      "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o responsável pela conta.",
+      "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+      "origem": "logistica+regras",
+      "latencia_ms": 6.155
+    }
+  ]
+}

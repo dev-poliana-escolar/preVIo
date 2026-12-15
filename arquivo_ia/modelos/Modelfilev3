@@ -1,0 +1,2 @@
+FROM ./laya-interjato-v3.gguf
+CAPABILITY decision

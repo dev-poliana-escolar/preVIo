@@ -1,0 +1,13 @@
+.git
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.gguf
+**/*.jsonl
+**/*.ipynb
+**/*.pkl
+**/*.tmp
+**/.env*
+arquivo_ia/
+docs/
+dados/operacao/

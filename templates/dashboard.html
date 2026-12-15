@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block titulo %}Risco de cancelamento · preVio{% endblock %}
+{% block ferramentas %}
+<details class="update"><summary>Atualizar dados</summary><div>
+<form method="post" action="/api/recarregar">
+<label>Data de corte <input name="data_corte" list="cortes" value="{{ corte }}" required></label>
+<datalist id="cortes"><option value="agora"><option value="ultima_data"></datalist>
+<input type="hidden" name="voltar" value="1"><button>Reprocessar corte</button>
+</form>
+<form method="post" action="/api/upload" enctype="multipart/form-data">
+<label>Planilhas atualizadas <input type="file" name="arquivos" accept=".xlsx" multiple required></label>
+<label>Corte do upload <input name="data_corte" list="cortes" value="{{ corte }}" required></label>
+<input type="hidden" name="voltar" value="1"><button>Enviar e reprocessar</button>
+</form>
+</div></details>
+{% endblock %}
+{% block conteudo %}
+<p class="meta">Corte em {{ corte }} · Modo {{ modo }}</p>
+<h1>Risco de cancelamento</h1>
+{% set n = clientes|length %}
+{% set unidade = 100 / n if n else 0 %}
+<div class="grid">
+<section>
+<h2>Distribuição de risco</h2>
+<div class="distribution">
+<div class="ring" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke-width="12.5" transform="rotate(-90)">
+    <circle cx="50" cy="50" r="43.75" stroke="var(--stone)" />
+    <circle cx="50" cy="50" r="43.75" stroke="var(--mid)" pathLength="100"
+            stroke-dasharray="{{ (contagem.alto + contagem.medio) * unidade }} 100" />
+    <circle cx="50" cy="50" r="43.75" stroke="var(--wine)" pathLength="100"
+            stroke-dasharray="{{ contagem.alto * unidade }} 100" />
+</svg>
+<div><strong>{{ n }}</strong>Clientes</div>
+</div>
+<div class="legend">
+{% for key,label,limite in [('alto','Alto','≥ 50'),('medio','Médio','30 a < 50'),('baixo','Baixo','< 30')] %}
+<div><span class="dot {{ key }}"></span><b>{{ label }}</b><small>{{ limite }}</small>
+<strong>{{ contagem[key] }}</strong><span>{{ ('%.1f'|format(contagem[key]*unidade))|replace('.',',') }}%</span></div>
+{% endfor %}
+</div>
+</div>
+</section>
+<section>
+<h2>Clientes por área responsável</h2>
+{% for area in ['Suporte','Comercial','Financeiro','Monitoramento'] %}
+<div class="line">{{ area }}<b>{{ areas[area] }}</b></div>
+<svg class="track" aria-hidden="true"><rect width="{{ areas[area]*unidade }}%" height="100%" rx="4.5" /></svg>
+{% endfor %}
+</section>
+</div>
+<p class="meta">Gráficos e lista mostram {{ n }} de {{ total }} clientes ativos avaliados · {{ total_inativos_filtrados }} inativos excluídos da análise</p>
+<section>
+<h2>Clientes <small>{{ n }}</small></h2>
+<form method="get" class="filters">
+{% for chave, rotulo, opcoes in [('faixa', 'Faixa', ['alto','medio','baixo']), ('area', 'Área', ['Suporte','Comercial','Financeiro','Monitoramento']), ('segmento', 'Segmento', ['B2B','B2G']), ('area_atuacao', 'Setor', setores)] %}
+<label>{{ rotulo }}
+<select name="{{ chave }}"><option value="">{{ 'Todas' if chave in ['area','faixa'] else 'Todos' }}</option>
+{% for valor in opcoes %}<option value="{{ valor }}"{% if request.args.get(chave) == valor %} selected{% endif %}>{{ 'Médio' if valor == 'medio' else valor|capitalize if chave == 'faixa' else valor }}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<label>Nome ou ID <input name="busca" value="{{ request.args.get('busca',request.args.get('q','')) }}"></label>
+{% for nome, rotulo in [('score_min','Score mínimo'),('score_max','Score máximo')] %}
+<label>{{ rotulo }} <input type="number" min="0" max="100" step="any" name="{{ nome }}" value="{{ request.args.get(nome,'') }}"></label>
+{% endfor %}
+{% for nome, rotulo in [('somente_qwen','Com diretriz proposta'),('somente_com_sinal','Com sinal observado')] %}
+<label><input type="checkbox" name="{{ nome }}" value="1"{% if request.args.get(nome)=='1' %} checked{% endif %}>{{ rotulo }}</label>
+{% endfor %}
+<button>Filtrar</button> <a href="/">Limpar</a>
+</form>
+<div class="scroll">
+<table>
+<thead><tr><th>Cliente</th><th>Segmento</th><th>Score</th><th>Risco</th><th>Área</th><th>Motivos</th><th>Origem</th><th></th></tr></thead>
+<tbody>
+{% for c in clientes %}
+{% set link = url_for('detalhe', cliente_id=c.cliente_id, retorno=request.query_string.decode('utf-8','replace')) %}
+<tr>
+<td><a href="{{ link }}">{{ c.nome_cliente }}</a><small>ID {{ c.cliente_id }}</small></td>
+<td>{{ c.segmento }}</td>
+<td><b>{{ ('%.2f'|format(c.score_risco))|replace('.',',') }}</b></td>
+<td><span class="badge {{ c.faixa_risco }}">{{ 'Médio' if c.faixa_risco == 'medio' else c.faixa_risco|capitalize }}</span></td>
+<td>{{ c.area_responsavel }}</td>
+<td><details><summary>{{ c.motivos|length }} registro(s)</summary><ul>{% for motivo in c.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul></details></td>
+<td>{{ c.origem }}</td>
+<td><a href="{{ link }}" aria-label="Ver detalhes de {{ c.nome_cliente }}">Detalhes →</a></td>
+</tr>
+{% else %}
+<tr><td colspan="8">Nenhum cliente encontrado. <a href="{{ url_for('index') }}">Limpar filtros</a></td></tr>
+{% endfor %}
+</tbody></table>
+</div>
+</section>
+{% endblock %}

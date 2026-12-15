@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block titulo %}preVio{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="brand" href="{{ url_for('index') }}">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                    <path stroke="currentColor" stroke-width="5" d="M4 28V17M15 28V4M26 28V11"/>
+                </svg>preVio
+            </a>
+            <span>Retenção de clientes</span>
+            {% block ferramentas %}{% endblock %}
+        </nav>
+    </header>
+    <main>
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+    {% block scripts %}
+    {% endblock %}
+    </body>
+</html>

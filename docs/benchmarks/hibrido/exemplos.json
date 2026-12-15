@@ -1,0 +1,78 @@
+[
+  {
+    "cliente_id": 1982,
+    "nome_cliente": "Instituto de Previdência Ventos Alta",
+    "segmento": "B2G",
+    "area_atuacao": "Governo",
+    "score_risco": 96.9579125184482,
+    "faixa_risco": "alto",
+    "motivos": [
+      "Maior atraso no Omie (dias): 107",
+      "Violações de SLA até o corte: 3"
+    ],
+    "indicadores_resumo": {
+      "quedas_30d": 1,
+      "minutos_queda_30d": 108.5,
+      "violacoes_sla_30d": 0,
+      "chamados_repetidos": 0,
+      "dias_atraso_maximo": 107,
+      "saldo_vencido": 3305.8,
+      "violacoes_sla": 3
+    },
+    "area_responsavel": "Financeiro",
+    "acao_sugerida": "Conferir títulos e faturamento no Omie antes de propor contato. Validar a abordagem com o gestor do contrato público.",
+    "diretriz_proposta": "Oferecer uma conferência do faturamento e esclarecer dúvidas sobre valores e prazos.",
+    "origem": "logistica+regras",
+    "latencia_ms": 6.107
+  },
+  {
+    "cliente_id": 7980,
+    "nome_cliente": "Departamento de Trânsito Terra Firme",
+    "segmento": "B2G",
+    "area_atuacao": "Segurança Pública",
+    "score_risco": 39.465275240876494,
+    "faixa_risco": "medio",
+    "motivos": [
+      "Violações de SLA até o corte: 3",
+      "Chamados repetidos até o corte: 1"
+    ],
+    "indicadores_resumo": {
+      "quedas_30d": 0,
+      "minutos_queda_30d": 0,
+      "violacoes_sla_30d": 0,
+      "chamados_repetidos": 1,
+      "dias_atraso_maximo": 0,
+      "saldo_vencido": 0,
+      "violacoes_sla": 3
+    },
+    "area_responsavel": "Suporte",
+    "acao_sugerida": "Conferir incidentes e chamados antes de propor uma revisão técnica. Validar a abordagem com o gestor do contrato público.",
+    "diretriz_proposta": "Oferecer uma revisão técnica do serviço e combinar o retorno com o cliente.",
+    "origem": "logistica+regras_fallback",
+    "latencia_ms": 7.183
+  },
+  {
+    "cliente_id": 2197,
+    "nome_cliente": "Secretaria de Educação Flor Serena",
+    "segmento": "B2G",
+    "area_atuacao": "Educação",
+    "score_risco": 0.611007783881763,
+    "faixa_risco": "baixo",
+    "motivos": [
+      "Sem sinais críticos de risco no corte"
+    ],
+    "indicadores_resumo": {
+      "quedas_30d": null,
+      "minutos_queda_30d": null,
+      "violacoes_sla_30d": null,
+      "chamados_repetidos": null,
+      "dias_atraso_maximo": null,
+      "saldo_vencido": null
+    },
+    "area_responsavel": "Monitoramento",
+    "acao_sugerida": "Manter acompanhamento de rotina (sem intervenção urgente).",
+    "diretriz_proposta": null,
+    "origem": "logistica+monitoramento",
+    "latencia_ms": 3.937
+  }
+]

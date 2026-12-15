@@ -1,0 +1,62 @@
+{
+  "metadados": {
+    "amostra_sha256": "f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6",
+    "pipeline_sha256": "36ffe3721bc711c53de564bead1182a6f8bc742bf71bc2f43d33c45e9ccb0118",
+    "data_corte": "2026-03-02 12:00:00",
+    "clientes": 134
+  },
+  "regras": {
+    "vp": 20,
+    "fp": 41,
+    "fn": 14,
+    "vn": 59,
+    "recall": 0.5882352941176471,
+    "precisao": 0.32786885245901637,
+    "f1": 0.42105263157894735,
+    "taxa_falsos_positivos": 0.41,
+    "impacto_mensal_capturado_brl": 156750.14,
+    "roc_auc": 0.5944117647058823,
+    "pr_auc": 0.4249711144061481,
+    "latencia_ms": {
+      "media": 5.711216417910448,
+      "p95": 6.6652
+    },
+    "origens": {
+      "logistica+regras": 121,
+      "logistica+monitoramento": 13
+    },
+    "areas": {
+      "Suporte": 77,
+      "Comercial": 29,
+      "Monitoramento": 13,
+      "Financeiro": 15
+    }
+  },
+  "laya": {
+    "vp": 20,
+    "fp": 41,
+    "fn": 14,
+    "vn": 59,
+    "recall": 0.5882352941176471,
+    "precisao": 0.32786885245901637,
+    "f1": 0.42105263157894735,
+    "taxa_falsos_positivos": 0.41,
+    "impacto_mensal_capturado_brl": 156750.14,
+    "roc_auc": 0.5944117647058823,
+    "pr_auc": 0.4249711144061481,
+    "latencia_ms": {
+      "media": 7.435216417910448,
+      "p95": 7.9049499999999995
+    },
+    "origens": {
+      "logistica+regras_fallback": 121,
+      "logistica+monitoramento": 13
+    },
+    "areas": {
+      "Suporte": 77,
+      "Comercial": 29,
+      "Monitoramento": 13,
+      "Financeiro": 15
+    }
+  }
+}

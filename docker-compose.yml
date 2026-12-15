@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    volumes:
+      - ./dados:/app/dados
+    ports:
+      - "5000:5000"
+    environment:
+      MODO_ACAO: ${MODO_ACAO:-regras}
+      TYPESAFE_BASE_URL: ${TYPESAFE_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODELO: ${OLLAMA_MODELO:-qwen2.5:1.5b}
+      DATA_CORTE: ${DATA_CORTE:-2026-03-02 12:00:00}
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+        required: false
+
+  ollama:
+    image: ollama/ollama
+    profiles: ["laya"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ollama-init:
+    image: ollama/ollama
+    profiles: ["laya"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODELO: ${OLLAMA_MODELO:-qwen2.5:1.5b}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        (ollama show laya:latest >/dev/null 2>&1 || ollama pull laya:latest || echo 'Laya indisponível. IA 1 usará fallback por regras.') &&
+        (ollama show "$$OLLAMA_MODELO" >/dev/null 2>&1 || ollama pull "$$OLLAMA_MODELO" || echo 'Modelo de mensagem indisponível. IA 2 usará fallback padrão.')
+
+volumes:
+  ollama_data:
