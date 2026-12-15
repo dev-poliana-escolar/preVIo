@@ -1,15 +1,34 @@
-<!doctype html>
-<html lang="pt-BR">
-<head><meta charset="utf-8"><title>{{ c.nome_cliente }}</title></head>
-<body><main>
-<a href="/">Voltar ao painel</a>
-<h1>{{ c.nome_cliente }} ({{ c.cliente_id }})</h1>
-<p>Score: {{ c.score_risco }} · Faixa: {{ c.faixa_risco }} · Área: {{ c.area_responsavel }}</p>
-<h2>Indicadores</h2><dl>
-{% for nome, valor in c.indicadores_resumo.items() %}<dt>{{ nome }}</dt><dd>{{ 'Indisponível' if valor is none else valor }}</dd>{% endfor %}
+{% extends "base.html" %}
+{% block titulo %}{{ c.nome_cliente }} · preVio{% endblock %}
+{% block conteudo %}
+<a href="{{ url_for('index') }}?{{ request.args.get('retorno','') }}">← Voltar ao painel</a>
+<p class="meta">ID {{ c.cliente_id }} · {{ c.segmento }} · {{ c.area_atuacao or 'Setor indisponível' }}</p>
+<h1>{{ c.nome_cliente }}</h1>
+<div class="grid">
+<section>
+<h2>Score de risco</h2>
+<div class="line"><strong class="score">{{ ('%.2f'|format(c.score_risco))|replace('.',',') }}%</strong>
+<span class="badge {{ c.faixa_risco }}">Risco {{ 'médio' if c.faixa_risco == 'medio' else c.faixa_risco }}</span></div>
+<svg class="track" aria-hidden="true"><rect width="{{ c.score_risco }}%" height="100%" rx="4.5" /></svg>
+<h3>Motivos</h3>
+<ul>{% for motivo in c.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul>
+</section>
+<section class="action">
+<h2>Ação sugerida · {{ c.area_responsavel }}</h2>
+<p>{{ c.acao_sugerida }}</p>
+<h3>Diretriz proposta</h3>
+<p>{{ c.diretriz_proposta or 'Indisponível' }}</p>
+</section>
+</div>
+<section>
+<h2>Indicadores</h2>
+{% set nomes = {'quedas_30d':'Quedas em 30 dias','minutos_queda_30d':'Minutos de queda em 30 dias','violacoes_sla_30d':'Violações de SLA em 30 dias','chamados_repetidos':'Chamados repetidos','dias_atraso_maximo':'Atraso máximo em dias','saldo_vencido':'Saldo vencido'} %}
+<dl>
+{% for nome, valor in c.indicadores_resumo.items() %}
+<div><dt>{{ nomes.get(nome, nome|replace('_',' ')|capitalize) }}</dt>
+<dd>{{ 'Indisponível' if valor is none else valor|string|replace('.',',') }}</dd></div>
+{% endfor %}
 </dl>
-<h2>Motivos</h2><ul>{% for motivo in c.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul>
-<h2>Ação sugerida</h2><p>{{ c.acao_sugerida }}</p>
-<h2>Diretriz proposta</h2><p>{{ c.diretriz_proposta if c.diretriz_proposta is not none else 'Indisponível' }}</p>
+</section>
 <a href="{{ url_for('api_cliente', cliente_id=c.cliente_id) }}">Consultar JSON</a>
-</main></body></html>
+{% endblock %}

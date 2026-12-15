@@ -8,6 +8,7 @@ COPY conectores/ conectores/
 COPY modelos/ modelos/
 COPY dados/*.xlsx dados/
 COPY templates/ templates/
+COPY static/ static/
 COPY app.py .
 EXPOSE 5000
 CMD ["python", "app.py"]

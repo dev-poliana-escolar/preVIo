@@ -131,6 +131,8 @@ def criar_app():
     def index():
         atual = cache.copy()
         atual["clientes"] = filtrados(atual["clientes"], request.args)
+        atual["contagem"] = Counter(c["faixa_risco"] for c in atual["clientes"])
+        atual["areas"] = Counter(c["area_responsavel"] for c in atual["clientes"])
         return render_template("dashboard.html", **atual)
 
     @app.get("/api/clientes")
