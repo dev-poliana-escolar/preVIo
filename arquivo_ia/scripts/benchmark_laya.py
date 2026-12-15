@@ -12,10 +12,10 @@ from urllib.request import urlopen
 import pandas as pd
 from typesafe_sdk import TypeSafeClient
 
-from motor.metricas_benchmark import _gravar, _metricas
-from arquivo_ia.motor import laya_engine, laya_engine_v1
-from arquivo_ia.motor.laya_engine_v1 import CAMPOS, MODELO
-from motor.preve_risco import preparar_base_clientes
+from arquivo_ia.scripts import laya_engine, laya_engine_v1
+from arquivo_ia.scripts.laya_engine_v1 import CAMPOS, MODELO
+from arquivo_ia.scripts.metricas_benchmark import _gravar, _metricas
+from motor.preve_risco import PASTA_DADOS, preparar_base_clientes
 
 CORTE = "2026-03-02 12:00:00"
 SEED = 20260302
@@ -146,7 +146,7 @@ def main() -> None:
     rodada = {"laya-interjato-v2:latest": "v2", "laya-interjato-v3:latest": "v3"}.get(modelo, "baseline")
     pasta = args.pasta or PASTA_PADRAO / rodada
     pasta.mkdir(parents=True, exist_ok=True)
-    amostra_path = args.pasta / "amostra.json" if args.pasta else PASTA_PADRAO.parents[1] / "dados/benchmarks/amostra.json"
+    amostra_path = args.pasta / "amostra.json" if args.pasta else PASTA_DADOS / "benchmarks/amostra.json"
     if modelo != MODELO and not amostra_path.is_file():
         parser.error(f"A amostra congelada precisa existir em {amostra_path}")
     sufixo = "" if modelo == MODELO else f"_{quote(modelo.removesuffix(':latest'), safe='')}"

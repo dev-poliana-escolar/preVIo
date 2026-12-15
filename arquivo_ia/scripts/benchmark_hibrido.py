@@ -1,4 +1,4 @@
-"""Execute na raiz com python -m motor.benchmark_hibrido depois de treinar o motor."""
+"""Execute na raiz com python -m arquivo_ia.scripts.benchmark_hibrido depois de treinar o motor."""
 import hashlib
 import json
 from collections import Counter
@@ -8,8 +8,8 @@ import joblib
 import pandas as pd
 from sklearn.metrics import auc, precision_recall_curve, roc_auc_score
 
+from arquivo_ia.scripts.metricas_benchmark import _gravar, _metricas
 from conectores.fontes import FonteArquivos
-from motor.metricas_benchmark import _gravar, _metricas
 from motor.features import consolidar_clientes
 from motor.hibrido_engine import AMOSTRA, MODELO, RAIZ, avaliar_cliente, cliente_laya
 

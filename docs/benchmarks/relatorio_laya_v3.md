@@ -8,7 +8,7 @@ Corte de 02/03/2026 às 12h (Fortaleza). Os mesmos 134 clientes incluem 34 com d
 
 Inferência local em CPU com Ollama 0.40.22, modelo `laya-interjato-v3:latest`, contrato `churn-v2`. O teste inicial de /v1/systemone retornou HTTP 200 e as duas classificações. Uma chamada sequencial por cliente responde às duas perguntas. O score por dimensão usa 50 × P(medio) + 100 × P(alto). O score salvo é o máximo entre as dimensões com avaliação, arredondado a duas casas decimais, ou zero quando ambas são insuficientes. O motor preserva IDs, alvos e atributos congelados e reconstrói no corte os quatro indicadores adicionais do V3. Early trata desativação nos primeiros 90 dias. Revenue estima perda recorrente em 177 dias e usa 20% da receita como fronteira entre médio e alto. O alerta oficial usa a classe alto. Os arquivos locais de treino (569 linhas) e validação (257 linhas) têm sobreposição zero com os IDs congelados, incluindo origens de sintéticos.
 
-Comando na raiz do projeto: `python -m arquivo_ia.motor.benchmark_laya --model laya-interjato-v3`. SHA-256 da amostra: `f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6`. Digest do modelo: `be3f680feb05f6f5f2b1dc597f524565484be416268283e41786902e5048760d`.
+Comando na raiz do projeto: `python -m arquivo_ia.scripts.benchmark_laya --model laya-interjato-v3`. SHA-256 da amostra: `f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6`. Digest do modelo: `be3f680feb05f6f5f2b1dc597f524565484be416268283e41786902e5048760d`.
 
 ## Desempenho com alerta alto
 
@@ -74,4 +74,4 @@ A primeira linha varre todos os scores distintos e, em empate de F1, escolhe men
 
 A chamada local por cliente levou em média **2.892,93 ms** e teve **p95 de 3.134,10 ms**. A medição exclui a preparação das planilhas e a gravação dos resultados.
 
-[Amostra](../../../dados/benchmarks/amostra.json) · [Respostas individuais](resultados_laya-interjato-v3.json) · [Métricas oficiais](metricas_laya-interjato-v3.json) · [Comparação com os baselines](COMPARATIVO_V3.md)
+[Amostra](../../dados/benchmarks/amostra.json) · [Respostas individuais](../../arquivo_ia/benchmarks/v3/resultados_laya-interjato-v3.json) · [Métricas oficiais](../../arquivo_ia/benchmarks/v3/metricas_laya-interjato-v3.json) · [Comparação com os baselines](comparativo_laya_v3.md)

@@ -2,6 +2,38 @@
 
 Este documento registra as decisões arquiteturais (ADR) da camada de integração entre a **IA 1** ([motor/hibrido_engine.py](../motor/hibrido_engine.py)) e a **IA 2** ([motor/ai_mensagem.py](../motor/ai_mensagem.py)), além do contrato REST exposto por [app.py](../app.py) para consumo pelo frontend.
 
+## Modelo usado pelo `app.py` hoje
+
+Ao iniciar o Flask, `criar_app()` carrega o [pipeline já treinado](../modelos/hibrido_logistica.joblib) uma vez por instância da aplicação. Ao reiniciar o Flask depois de editar `app.py`, ele volta a carregar o artefato salvo. Para refazer o treino, execute `python -m motor.hibrido_engine`, que substitui esse arquivo. O [pipeline tabular](../motor/treino_hibrido.py) usa 20 indicadores de entrada, imputação pela mediana com indicadores de ausência, padronização e regressão logística com pesos de classe balanceados. O alvo é a desativação parcial ou total em até 177 dias após o corte. O score de 0 a 100 serve para priorizar a fila. As faixas são baixa abaixo de 30, média de 30 até abaixo de 50 e alta a partir de 50.
+
+Na carga inicial, o Flask lê as planilhas em `PREVIO_DADOS` (por padrão, `dados/` localmente e `/app/dados` no Compose), usa `DATA_CORTE` para consolidar os indicadores e avalia os clientes cadastrados até o corte com pontos ativos. O painel e `GET /api/clientes` leem a mesma fila em memória. Reprocessar os dados recalcula a fila com o pipeline já carregado.
+
+| Configuração | O que a aplicação executa |
+| --- | --- |
+| `MODO_ACAO=regras` (padrão) | A regressão calcula o risco. Para as faixas média e alta, regras locais escolhem a área e o sistema usa a ação e a diretriz do catálogo. |
+| `MODO_ACAO=laya` | A mesma regressão calcula o risco. Para as faixas média e alta, `laya:latest` recebe score, segmento e motivos e escolhe uma área do mesmo catálogo. O motor usa regras se a chamada falhar ou a resposta for inválida e registra `logistica+regras_fallback` em `origem`. |
+| Ambas as configurações | A faixa baixa segue para Monitoramento sem consulta ao Laya. O Qwen (`qwen2.5:1.5b` por padrão) gera rascunhos sob demanda na rota de mensagens e também funciona com a triagem por regras. |
+
+No Compose, use `docker compose up --build` para regras ou `MODO_ACAO=laya docker compose up --build` para habilitar Laya no lote. A avaliação avulsa em `POST /api/avaliar` tem padrão próprio (`regras`) e permite escolher `modo_acao=laya` por requisição ou por item. [Configuração do Compose](../docker-compose.yml)
+
+## Comparativo do híbrido com e sem Laya
+
+A rodada com Laya online, registrada no commit `6307930`, avaliou os mesmos 134 clientes no corte de 02/03/2026 às 12h, em Fortaleza. O hash do pipeline dessa rodada coincide com o do artefato atual. Foram 34 desativações observadas e 100 controles. A tabela usa a faixa alta como alerta. [Comparativo completo](benchmarks/comparativo_final_motores.md)
+
+| Medida | Híbrido com regras | Híbrido com Laya online |
+| --- | ---: | ---: |
+| Desativações detectadas | 20 de 34 | 20 de 34 |
+| Falsos positivos | 41 | 41 |
+| Recall / precisão | 58,82% / 32,79% | 58,82% / 32,79% |
+| Latência média por cliente | 4,92 ms | 440,24 ms |
+| Latência p95 por cliente | 6,79 ms | 552,28 ms |
+| Soma dos tempos das 134 avaliações | 0,66 s | 58,99 s |
+| Encaminhamentos para Suporte / Comercial / Financeiro | 77 / 29 / 15 | 52 / 65 / 4 |
+
+Os tempos medem a avaliação com o pipeline e os indicadores já em memória. A rodada online teve 121 chamadas ao Laya e 13 casos de Monitoramento. Já os [JSONs atuais do benchmark](benchmarks/hibrido/metricas.json) registram outra rodada, em que os 121 casos elegíveis usaram fallback. Seus tempos medem a execução com fallback.
+
+**Vale usar Laya?** Para detectar desativações e ordenar a fila, os modos são equivalentes. A rodada confirmou score, faixa, motivos e indicadores idênticos para os 134 clientes. O efeito do Laya apareceu no encaminhamento: área e diretriz mudaram em 83 dos 121 casos elegíveis, com uma latência média cerca de 89 vezes maior. Como a amostra tem rótulos de desativação e não tem rótulos sobre a melhor área ou abordagem, essa mudança por si só não demonstra vantagem operacional. Mantenha `regras` como padrão para a carga do painel. Se quiser avaliar a vantagem da triagem Laya, compare os casos divergentes com revisão humana e meça a adequação da área, a necessidade de reencaminhamento e a aceitação da diretriz.
+
 ## Arquitetura da Integração
 
 ```mermaid
@@ -43,7 +75,7 @@ Era necessário integrar as duas IAs sem alterar as regras de decisão internas 
 
 1. **Arquitetura Híbrida (*Tabular ML + LLM*) com Acionamento Sob Demanda**
    - **Decisão:** Manter a IA 1 responsável pela pontuação e priorização na carga do lote (~5 ms/cliente em regras) e acionar a IA 2 apenas sob demanda via `POST /api/clientes/<id>/mensagem` para clientes com `diretriz_proposta != null` (faixas `medio` e `alto`).
-   - **Motivação:** Na literatura de previsão de churn, modelos tabulares superam LLMs em precisão numérica e auditabilidade, enquanto LLMs são ideais para síntese textual. Acionar a LLM generativa apenas no clique evita latência excessiva na abertura do dashboard e economiza processamento.
+   - **Motivação:** O pipeline tabular mantém a pontuação reproduzível nos dois modos. Gerar o rascunho apenas quando o operador solicitar mantém o custo do Qwen fora da carga do painel.
 
 2. **Camada Anticorrupção (*Anti-Corruption Layer — ACL*) em `motor/ai_mensagem.py`**
    - **Decisão:** Isolar a tradução de contratos dentro de `montar_contexto(cliente)`.

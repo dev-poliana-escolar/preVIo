@@ -1,4 +1,4 @@
-"""Execute com python -m arquivo_ia.motor.diagnostico_sinal para reproduzir as tabelas."""
+"""Execute com python -m arquivo_ia.scripts.diagnostico_sinal para reproduzir as tabelas."""
 import json
 from pathlib import Path
 
@@ -11,8 +11,9 @@ from sklearn.metrics import (auc, f1_score, precision_recall_curve, precision_sc
 from conectores.fontes import FonteArquivos
 from motor.treino_hibrido import preparar_particoes, pipeline_tabular, regressao_logistica
 
-RAIZ = Path(__file__).resolve().parents[2]
-SAIDA = RAIZ / "arquivo_ia/benchmarks/diagnostico_sinal"
+PASTA_ARQUIVO = Path(__file__).resolve().parents[1]
+RAIZ = PASTA_ARQUIVO.parent
+SAIDA = PASTA_ARQUIVO / "benchmarks/diagnostico_sinal"
 SEED = 20260302
 
 

@@ -1,4 +1,4 @@
-"""Verifica a consolidação com as planilhas reais: python -m motor.validar_features."""
+"""Verifica a consolidação com as planilhas reais: python -m arquivo_ia.scripts.validar_features."""
 import logging
 
 import pandas as pd

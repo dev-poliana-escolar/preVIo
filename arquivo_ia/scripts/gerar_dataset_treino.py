@@ -1,16 +1,17 @@
 """Gera train.jsonl e val.jsonl para o contrato churn-v1."""
 import json
+from pathlib import Path
 from random import Random
 
 import pandas as pd
 
+from arquivo_ia.scripts.benchmark_laya import SEED
+from arquivo_ia.scripts.laya_engine_v1 import OPCOES, QUESTIONS, montar_state
 from conectores.fontes import FonteArquivos
-from arquivo_ia.motor.benchmark_laya import SEED
 from motor.features import consolidar_clientes
-from arquivo_ia.motor.laya_engine_v1 import OPCOES, QUESTIONS, montar_state
 from motor.preve_risco import PASTA_DADOS
 
-SAIDA = PASTA_DADOS.parent / "arquivo_ia/dados_treino"
+SAIDA = Path(__file__).resolve().parents[1] / "dados_treino"
 HORIZONTE = pd.Timedelta(days=27)
 EARLY, REVENUE = QUESTIONS
 PERGUNTAS = {nome: pergunta.model_dump(mode="json", exclude_none=True)

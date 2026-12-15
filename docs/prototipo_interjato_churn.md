@@ -1,4 +1,4 @@
-# Protótipo Interjato — setup local de Laya
+# Protótipo Interjato para testar Laya localmente
 
 Instale Ollama 0.40 ou superior no Linux:
 
@@ -17,14 +17,14 @@ export PATH="$HOME/.local/ollama/bin:$PATH"
 
 O Laya está no catálogo oficial do Ollama; não precisa de GGUF ou Modelfile.
 
+Execute da raiz do repositório, com o ambiente Python do [guia principal](../README.md) ativo.
+
 ```bash
 ollama pull laya
 curl http://localhost:11434/api/version
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-cp .env.example .env
-python src/test_laya.py
+python -m pip install -r arquivo_ia/interjato-churn/requirements.txt
+cp -n arquivo_ia/interjato-churn/.env.example arquivo_ia/interjato-churn/.env
+python arquivo_ia/interjato-churn/src/test_laya.py
 ```
 
 `TYPESAFE_API_KEY=ollama` é um valor fictício aceito pelo servidor local.

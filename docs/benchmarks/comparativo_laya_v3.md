@@ -98,4 +98,4 @@ O maior F1 entre as seis regras foi 0,00%. Houve empate entre alto, medio ou alt
 
 Os tempos do Laya incluem a chamada HTTP local com as duas perguntas, em rodadas distintas. A medição da regressão logística cronometrou predict_proba individual em memória, incluindo a transformação dos atributos já consolidados. A leitura das planilhas e o treino foram excluídos.
 
-[Benchmark V3 e limiares detalhados](RELATORIO_V3.md) · [Diagnóstico tabular](../diagnostico_sinal/RELATORIO.md) · [Resultados base](../baseline/resultados.json) · [Resultados V2](../v2/resultados_laya-interjato-v2.json) · [Resultados V3](resultados_laya-interjato-v3.json)
+[Benchmark V3 e limiares detalhados](relatorio_laya_v3.md) · [Diagnóstico tabular](diagnostico_sinal_tabular.md) · [Resultados base](../../arquivo_ia/benchmarks/baseline/resultados.json) · [Resultados V2](../../arquivo_ia/benchmarks/v2/resultados_laya-interjato-v2.json) · [Resultados V3](../../arquivo_ia/benchmarks/v3/resultados_laya-interjato-v3.json)

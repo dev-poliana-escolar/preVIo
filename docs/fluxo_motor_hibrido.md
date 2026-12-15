@@ -1,6 +1,6 @@
 # Das planilhas ao JSON de retenção
 
-Na branch `feat/laya`, a regressão logística calcula o risco de churn. As regras locais ou o `laya:latest` escolhem o encaminhamento. A implementação atual termina no dicionário devolvido por `avaliar_cliente` e nos JSONs gravados pelo benchmark. A integração com Qwen, a aprovação e o uso do híbrido no dashboard são etapas futuras. [Guia de execução](MOTOR_HIBRIDO.md) · [Comparativo dos motores](benchmarks/COMPARATIVO_FINAL.md)
+A regressão logística calcula o risco de churn. As regras locais ou o `laya:latest` escolhem o encaminhamento. O painel e a API usam o resultado de `avaliar_cliente`. O benchmark grava o mesmo contrato em JSON. O Qwen gera rascunhos sob demanda e o Flask registra a revisão. O envio fica a cargo do consumidor do payload aprovado. [Guia de execução](guia_motor_hibrido.md) · [Comparativo dos motores](benchmarks/comparativo_final_motores.md) · [Contrato da integração](contrato_integracao_ias.md)
 
 ## Fluxo de dados
 
@@ -32,19 +32,19 @@ flowchart TD
     T --> K["area_responsavel → ACOES e PROPOSTAS<br/>acao_sugerida e diretriz_proposta"]
     V --> K
     U --> K
-    K --> J["Dicionário do cliente → JSON<br/>motor/benchmark_hibrido.py · main"]
+    K --> J["Dicionário do cliente · avaliar_cliente"]
+    J --> BJ["JSON do benchmark · arquivo_ia/scripts/benchmark_hibrido.py"]
     Bx --> J
+    J --> Dash["Dashboard e API Flask usam o contrato em memória"]
   end
-  subgraph futuro["Consumo previsto · integração futura"]
+  subgraph futuro["Redação e revisão no Flask"]
     P{"diretriz_proposta != null"}
     P -->|sim · medio ou alto| Q["Qwen redige o rascunho<br/>motivos · indicadores_resumo<br/>segmento · diretriz_proposta"]
     P -->|não · baixo| W["Acompanhamento de rotina"]
     Q --> Hm["Administrador revisa, edita e aprova"]
-    Hm -->|após aprovação| N["Envio ao cliente"]
-    Dash["Dashboard Flask · exibição do resultado do híbrido"]
+    Hm -->|após aprovação| N["Payload para integração de envio"]
   end
   J -.-> P
-  J -.-> Dash
   style atual fill:#f2f7ff,stroke:#42668a
   style futuro fill:#fff8e8,stroke:#976f22,stroke-dasharray:5 4
 ```
@@ -53,12 +53,12 @@ flowchart TD
 
 1. **Ler e identificar o cliente.** Em `conectores/fontes.py`, `Fonte.carregar_tudo()` reúne as sete tabelas produzidas por `FonteArquivos`. Os métodos `empresas()`, `pontos()`, `chamados()`, `cancelamentos()` e `faturamento()` leem os cinco arquivos Bitrix24. `titulos()` liga as duas planilhas Omie ao Bitrix por código de cliente e CNPJ. `eventos()` pareia abertura e recuperação do Zabbix e identifica o ponto por etiqueta. A leitura bruta passa por `_ler()`, que usa o Excel ou o cache local válido. [Leitores de planilhas](../conectores/fontes.py)
 2. **Reconstruir o corte.** `consolidar_clientes(dados, data_corte)` gera uma linha por empresa. Limita as quedas ao período observável, considera em aberto chamados fechados após o corte e só usa títulos com emissão e registro conhecidos. O faturamento mensal exige correspondência por `cliente_id` e `numero_fiscal`. Os cancelamentos posteriores alimentam `alvo_*` para validação. O modelo seleciona suas entradas por `pipeline.feature_names_in_`, excluindo esses desfechos. [Consolidação temporal](../motor/features.py) · [Treino e seleção de colunas](../motor/treino_hibrido.py)
-3. **Montar os argumentos.** Para uso direto, `linha` vem da base consolidada e `empresa` vem de `empresas()` para o mesmo ID. No benchmark, `main()` verifica o SHA-256 de `amostra.json`, usa as 134 linhas congeladas no corte de 02/03/2026 às 12h em Fortaleza e acrescenta `violacoes_sla_30d` da consolidação. O cadastro fornece `nome`, `segmento` e `area`. [Amostra](../dados/benchmarks/amostra.json) · [Montagem da entrada](../motor/benchmark_hibrido.py)
+3. **Montar os argumentos.** Para uso direto, `linha` vem da base consolidada e `empresa` vem de `empresas()` para o mesmo ID. No benchmark, `main()` verifica o SHA-256 de `amostra.json`, usa as 134 linhas congeladas no corte de 02/03/2026 às 12h em Fortaleza e acrescenta `violacoes_sla_30d` da consolidação. O cadastro fornece `nome`, `segmento` e `area`. [Amostra](../dados/benchmarks/amostra.json) · [Montagem da entrada](../arquivo_ia/scripts/benchmark_hibrido.py)
 4. **Carregar e pontuar.** `main()` executa `joblib.load(MODELO)` uma vez antes do laço. Em `avaliar_cliente`, o pipeline aplica `SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True)`, `StandardScaler()` e `LogisticRegression(class_weight="balanced", max_iter=2000)`. O cálculo é `float(pipeline.predict_proba(entrada)[0, 1]) * 100`. A faixa usa o score antes de arredondar. Ele serve para priorização e requer calibração para representar frequência de cancelamento. [Pipeline salvo](../modelos/hibrido_logistica.joblib) · [Avaliação](../motor/hibrido_engine.py)
 5. **Explicar.** `fatores()` multiplica valores transformados por coeficientes, soma a contribuição da flag de ausência ao respectivo atributo e ordena as contribuições positivas. `sinal_de_risco()` exige direção compatível, como redução de receita ou vigência terminando em até 30 dias. Com dois ou mais sinais elegíveis, saem até três motivos com valores observados. Na faixa baixa ou com menos de dois sinais, sai “Sem sinais críticos de risco no corte”. `indicadores_resumo` contém os seis indicadores fixos e os adicionais citados. [Fatores, rótulos e resumo](../motor/hibrido_engine.py)
 6. **Escolher a ação.** O ramo baixo retorna `Monitoramento` e `ACAO_ROTINA`. Para médio e alto, `modo_acao="regras"` usa o primeiro motivo aplicável em `area_por_regras()`, com `Comercial` como última opção. Em `modo_acao="laya"`, `system_one` envia score, motivos e segmento ao Ollama. A escolha válida define a área. `ACOES` e `PROPOSTAS` fornecem os textos. `TypeSafeError`, `KeyError` ou `ValueError` acionam o retorno automático às regras. [Triagem e catálogo](../motor/hibrido_engine.py)
-7. **Entregar o contrato.** `avaliar_cliente` retorna um dicionário por cliente. `main()` confere a igualdade de score, faixa, motivos e indicadores entre os modos e usa `_gravar` para escrever `resultados_regras.json` e `resultados_laya.json` com `metadados` e a lista `clientes`. Cada item dessa lista é o contrato descrito abaixo. `exemplos.json` contém uma lista direta de três itens. [Benchmark](../motor/benchmark_hibrido.py) · [Exemplos de JSON](benchmarks/hibrido/exemplos.json)
-8. **Consumir após a integração.** O fluxo previsto filtra pela diretriz, passa os fatos ao Qwen e apresenta o rascunho ao administrador para revisão e aprovação antes do envio. Hoje a rota Flask `/` chama `gerar_analise_risco()` em `motor/preve_risco.py`. Exibir a saída de `avaliar_cliente` nessa rota é uma integração futura. [Rota Flask](../app.py) · [Cálculo atual do painel](../motor/preve_risco.py)
+7. **Entregar o contrato.** `avaliar_cliente` retorna um dicionário por cliente. `main()` confere a igualdade de score, faixa, motivos e indicadores entre os modos e usa `_gravar` para escrever `resultados_regras.json` e `resultados_laya.json` com `metadados` e a lista `clientes`. Cada item dessa lista é o contrato descrito abaixo. `exemplos.json` contém uma lista direta de três itens. [Benchmark](../arquivo_ia/scripts/benchmark_hibrido.py) · [Exemplos de JSON](benchmarks/hibrido/exemplos.json)
+8. **Consumir a avaliação.** A aplicação consolida e avalia o lote no corte e usa a lista em memória no painel e na API. O Flask gera rascunhos sob demanda para clientes com diretriz, usando Qwen ou o texto de fallback. A aprovação produz o payload de integração. [Contrato da integração](contrato_integracao_ias.md)
 
 ### Os 20 indicadores de entrada da regressão
 
@@ -72,7 +72,7 @@ flowchart TD
 
 ## Tempos do ciclo
 
-A rodada **online** do commit `6307930` contém 134 avaliações por modo, com 13 clientes de risco baixo e 121 médios ou altos. Os tempos individuais começam dentro de `avaliar_cliente`, com o cadastro, os indicadores e o pipeline em memória. O p95 é o percentil 95 das latências individuais. [Comparativo da rodada online](benchmarks/COMPARATIVO_FINAL.md)
+A rodada **online** do commit `6307930` contém 134 avaliações por modo, com 13 clientes de risco baixo e 121 médios ou altos. Os tempos individuais começam dentro de `avaliar_cliente`, com o cadastro, os indicadores e o pipeline em memória. O p95 é o percentil 95 das latências individuais. [Comparativo da rodada online](benchmarks/comparativo_final_motores.md)
 
 | Etapa e unidade | Média ou tempo observado | p95 | Origem e escopo |
 |---|---:|---:|---|
@@ -94,7 +94,7 @@ A rodada **online** do commit `6307930` contém 134 avaliações por modo, com 1
 
 Para 134 clientes, as duas primeiras colunas somam as latências observadas. Para 1.000, multiplicam a média pela carteira, assumindo hardware, execução sequencial e proporção de risco semelhantes à amostra. A última coluna é uma estimativa que acrescenta uma preparação de cerca de 1,15 s por lote. Indexação, controle do laço, escrita em disco e consumo posterior ficam fora desse subtotal.
 
-As regras permitem recalcular a carteira em segundos com os dados em cache. A chamada HTTP por caso elegível domina o tempo no modo Laya. Para o fluxo futuro, faz sentido executar a triagem Laya quando solicitada e acionar o Qwen apenas quando houver diretriz e demanda por um rascunho.
+As regras permitem recalcular a carteira em segundos com os dados em cache. A chamada HTTP por caso elegível domina o tempo no modo Laya. O Flask aciona o Qwen quando o operador pede um rascunho para um cliente com diretriz.
 
 ## Mapa do JSON para Qwen e administrador
 
@@ -114,4 +114,4 @@ As regras permitem recalcular a carteira em segundos com os dados em cache. A ch
 | `origem` | Rastreia o encaminhamento: `logistica+monitoramento` para risco baixo, `logistica+regras` para regras, `logistica+laya:latest` para resposta válida e `logistica+regras_fallback` para recuperação de falha. Todos usam a mesma regressão. |
 | `latencia_ms` | Tempo da avaliação individual em milissegundos. Serve à auditoria de desempenho. |
 
-Para revisar um caso concreto, compare os valores em `motivos` e `indicadores_resumo` com a abordagem sugerida em `diretriz_proposta`. A diretriz orienta uma proposta sujeita à aprovação. [Três exemplos reais do benchmark](benchmarks/hibrido/exemplos.json) · [Dicionário dos campos e métricas](../dados/benchmarks/DICIONARIO.md)
+Para revisar um caso concreto, compare os valores em `motivos` e `indicadores_resumo` com a abordagem sugerida em `diretriz_proposta`. A diretriz orienta uma proposta sujeita à aprovação. [Três exemplos reais do benchmark](benchmarks/hibrido/exemplos.json) · [Dicionário dos campos e métricas](benchmarks/dicionario_benchmarks.md)

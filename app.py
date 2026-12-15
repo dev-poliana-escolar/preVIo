@@ -42,9 +42,9 @@ def resolver_corte(valor, dados):
         raise BadRequest("Use YYYY-MM-DD HH:MM:SS, agora ou ultima_data.") from None
 
 
-def carregar(pasta, escolha, pipeline, modo):
+def carregar(pasta, escolha, pipeline, modo, *, usar_cache=False):
     inicio = perf_counter()
-    dados = FonteArquivos(pasta, usar_cache=False).carregar_tudo()
+    dados = FonteArquivos(pasta, usar_cache=usar_cache).carregar_tudo()
     corte = resolver_corte(escolha, dados)
     cadastro = dados["empresas"].set_index("cliente_id", drop=False)
     base = consolidar_clientes(dados, corte)
@@ -143,11 +143,12 @@ def montar_payload_integracao(cliente, texto_aprovado, aprovado_em):
 
 def criar_app(gerador_mensagem=None):
     app = Flask(__name__)
+    pasta_dados = Path(os.getenv("PREVIO_DADOS") or PASTA_DADOS)
     pipeline = joblib.load(MODELO)
     campos = set(pipeline.feature_names_in_) | RESUMO.keys()
-    modo = os.getenv("MODO_ACAO", "regras")
-    escolha = os.getenv("DATA_CORTE", "2026-03-02 12:00:00")
-    cache = carregar(PASTA_DADOS, escolha, pipeline, modo)
+    modo = os.getenv("MODO_ACAO") or "regras"
+    escolha = os.getenv("DATA_CORTE") or "2026-03-02 12:00:00"
+    cache = carregar(pasta_dados, escolha, pipeline, modo, usar_cache=True)
     revisoes = {}
     gerar = gerador_mensagem or gerar_mensagem
     lock = Lock()
@@ -351,7 +352,7 @@ def criar_app(gerador_mensagem=None):
             raise BadRequest("Informe um objeto com data_corte.")
         with lock:
             corte = corpo.get("data_corte", escolha)
-            novo = carregar(PASTA_DADOS, corte, pipeline, modo)
+            novo = carregar(pasta_dados, corte, pipeline, modo)
             cache, escolha = novo, corte
             revisoes.clear()
         return resposta(novo)
@@ -363,10 +364,10 @@ def criar_app(gerador_mensagem=None):
         nomes = [f.filename for f in arquivos]
         if not nomes or set(nomes) - PLANILHAS or len(nomes) != len(set(nomes)):
             raise BadRequest("Envie planilhas .xlsx esperadas, com nomes distintos, no campo arquivos.")
-        with lock, TemporaryDirectory(dir=PASTA_DADOS) as tmp:
+        with lock, TemporaryDirectory(dir=pasta_dados) as tmp:
             pasta = Path(tmp)
             for nome in PLANILHAS - set(nomes):
-                shutil.copyfile(PASTA_DADOS / nome, pasta / nome)
+                shutil.copyfile(pasta_dados / nome, pasta / nome)
             for arquivo in arquivos:
                 arquivo.save(pasta / arquivo.filename)
             corte = request.form.get("data_corte", escolha)
@@ -380,7 +381,7 @@ def criar_app(gerador_mensagem=None):
             publicados = []
             try:
                 for nome in nomes:
-                    destino = PASTA_DADOS / nome
+                    destino = pasta_dados / nome
                     if destino.exists():
                         os.link(destino, pasta / (nome + ".bak"))
                         shutil.copymode(destino, pasta / nome)
@@ -393,9 +394,9 @@ def criar_app(gerador_mensagem=None):
                 for nome in publicados:
                     backup = pasta / (nome + ".bak")
                     if backup.exists():
-                        backup.replace(PASTA_DADOS / nome)
+                        backup.replace(pasta_dados / nome)
                     else:
-                        (PASTA_DADOS / nome).unlink()
+                        (pasta_dados / nome).unlink()
                 raise
             cache, escolha = novo, corte
             revisoes.clear()

@@ -28,13 +28,13 @@ Nos casos de risco baixo, a área é Monitoramento e a diretriz é nula. O consu
 
 ## Exemplos e reprodução
 
-[Três payloads completos de clientes da amostra](hibrido/exemplos.json) cobrem o maior score (regras), o score médio mais próximo de 40 (Laya) e o menor score (regras). [Resultados por regras](hibrido/resultados_regras.json) · [Resultados com Laya](hibrido/resultados_laya.json) · [Métricas e hashes](hibrido/metricas.json) · [Diagnóstico tabular](../../arquivo_ia/benchmarks/diagnostico_sinal/RELATORIO.md).
+[Três payloads completos de clientes da amostra](hibrido/exemplos.json) cobrem o maior score (regras), o score médio mais próximo de 40 (Laya) e o menor score (regras). [Resultados por regras](hibrido/resultados_regras.json) · [Resultados com Laya](hibrido/resultados_laya.json) · [Métricas e hashes](hibrido/metricas.json) · [Diagnóstico tabular](diagnostico_sinal_tabular.md).
 
 Na raiz do projeto, com as dependências de requirements.txt instaladas e laya:latest no Ollama local, execute:
 
 ```sh
 python -m motor.hibrido_engine
-python -m motor.benchmark_hibrido
+python -m arquivo_ia.scripts.benchmark_hibrido
 ```
 
 O primeiro comando treina e grava o [pipeline](../../modelos/hibrido_logistica.joblib). O segundo carrega esse arquivo e mede os dois modos na mesma amostra. Para uso pelo consumidor Python, carregue o pipeline com joblib.load e invoque motor.hibrido_engine.avaliar_cliente com a linha consolidada, o cadastro correspondente de empresas(), o pipeline e o modo de ação.
@@ -43,7 +43,7 @@ O primeiro comando treina e grava o [pipeline](../../modelos/hibrido_logistica.j
 
 O JSON é a saída da avaliação, não a entrada bruta do modelo. O fluxo é `FonteArquivos → preparar_base_clientes → avaliar_cliente → JSON → dashboard / Qwen`. O score vem da regressão logística; Laya escolhe o encaminhamento e Qwen redige a proposta. Nenhum dos dois precisa recalcular o score.
 
-**Estado atual:** o motor e a exportação de benchmark existem. O [app.py](../../app.py) ainda chama `gerar_analise_risco`, que usa a fórmula legada e limites de 40/70. A leitura do JSON pelo painel, os endpoints e o cliente Qwen descritos abaixo são propostas de integração. Os limites do híbrido são 30/50; misturar os dois cálculos faria o painel mostrar resultados diferentes deste comparativo.
+O [painel Flask](../../app.py) já usa o motor híbrido e mantém a fila do corte em memória. O snapshot abaixo é um exemplo de exportação para consumo por outro processo, como um futuro cliente Qwen.
 
 Treine uma vez com `python -m motor.hibrido_engine`. Depois, execute o exemplo abaixo na raiz do projeto para avaliar os clientes disponíveis no corte e salvar um snapshot. Não é necessário retreinar a cada consulta. Use o mesmo pipeline versionado durante a operação e reavalie o treinamento quando houver dados e validação suficientes.
 
@@ -123,37 +123,9 @@ print(cliente["score_risco"], cliente["faixa_risco"], cliente["motivos"])
 
 Se precisar de uma avaliação atualizada após um incidente ou pagamento, gere novamente a base com as fontes atualizadas e chame `avaliar_cliente` somente para a linha e o cadastro daquele ID. Carregue o pipeline uma vez por processo. O cálculo individual reduz a inferência, mas `preparar_base_clientes` ainda carrega e consolida a base completa. Uma consulta por ID ao snapshot mostra o resultado salvo no corte; ela não dispara uma atualização das fontes.
 
-## Como conectar o JSON ao dashboard
+## Consultar a avaliação no painel e na API
 
-Uma primeira implementação pode manter o template existente: substitua a chamada a `gerar_analise_risco()` na rota `/` pela leitura do snapshot e adapte seus campos para os nomes esperados pelo HTML. Exemplo de corpo da rota em `app.py`, adicionando os imports de `json` e `Path`:
-
-```python
-snapshot = json.loads(
-    (Path(__file__).resolve().parent / "dados/operacao/latest.json")
-    .read_text(encoding="utf-8")
-)
-niveis = {"baixo": "Baixo", "medio": "Médio", "alto": "Alto"}
-clientes = [{
-    "cliente_id": c["cliente_id"],
-    "empresa": c["nome_cliente"],
-    "score": round(c["score_risco"], 1),
-    "nivel": niveis[c["faixa_risco"]],
-    "motivo": "; ".join(c["motivos"]),
-    "acao": c["acao_sugerida"],
-} for c in sorted(snapshot["clientes"], key=lambda c: c["score_risco"], reverse=True)]
-return render_template(
-    "dashboard.html", clientes=clientes, data_corte=snapshot["data_corte"],
-)
-```
-
-Acrescente ao template a exibição de `data_corte`, busca por ID/nome e filtros de faixa, segmento e área. No detalhe do cliente, mostre `indicadores_resumo`, `origem`, `diretriz_proposta` e a evolução do score nos snapshots. Preserve o valor completo no JSON e arredonde somente na apresentação. Uma proposta de API para esse mesmo contrato é:
-
-| Endpoint proposto | Resposta |
-| --- | --- |
-| `GET /api/avaliacoes` | Envelope do último snapshot, com metadados e lista de clientes. |
-| `GET /api/clientes/<int:cliente_id>/avaliacao` | Metadados do corte e payload daquele cliente; HTTP 404 se ausente. |
-
-Essas rotas ainda precisam ser implementadas. Se não houver snapshot, a tela deve indicar “Avaliação ainda não gerada”; se estiver antigo, deve exibir a data e o estado de atualização. Evite gerar o lote e chamar os modelos a cada abertura da página: um processo diário publica o snapshot e as consultas leem o resultado concluído.
+O Flask carrega as planilhas e o pipeline e apresenta os resultados do corte na rota `/`. A API publica a fila em `GET /api/clientes`, o detalhe em `GET /api/clientes/<id>` e avaliações avulsas em `POST /api/avaliar`. Para atualizar o corte da fila, use `POST /api/recarregar` conforme o [guia de execução](../../README.md).
 
 ## Como enviar a avaliação para o Qwen
 

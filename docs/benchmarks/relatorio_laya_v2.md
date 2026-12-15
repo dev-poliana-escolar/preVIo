@@ -2,7 +2,7 @@
 
 **Ajustar apenas o limiar do score salvo não recupera a cobertura do modelo base.** O V2 atribuiu score zero a 97 dos 134 clientes, incluindo 25 dos 34 cancelamentos. Qualquer limiar positivo deixa esses 25 casos fora da fila. Para alcançar os 19 cancelamentos detectados pelo alerta original do modelo base, seria preciso incluir o zero e alertar todos os 134 clientes.
 
-A análise usa o corte de **2 de março de 2026 às 12h**, no fuso de Fortaleza. Os mesmos 34 clientes com desativação total ou parcial posterior ao corte e os mesmos 100 controles entram nas duas dimensões. Em Early Churn, portanto, o recall abaixo mede a detecção desse alvo comum. [Amostra congelada](../../../dados/benchmarks/amostra.json) · [Predições do V2](resultados_laya-interjato-v2.json) · [Predições do modelo base](../baseline/resultados.json)
+A análise usa o corte de **2 de março de 2026 às 12h**, no fuso de Fortaleza. Os mesmos 34 clientes com desativação total ou parcial posterior ao corte e os mesmos 100 controles entram nas duas dimensões. Em Early Churn, portanto, o recall abaixo mede a detecção desse alvo comum. [Amostra congelada](../../dados/benchmarks/amostra.json) · [Predições do V2](../../arquivo_ia/benchmarks/v2/resultados_laya-interjato-v2.json) · [Predições do modelo base](../../arquivo_ia/benchmarks/baseline/resultados.json)
 
 ## Classes atribuídas pelo V2
 
@@ -13,7 +13,7 @@ A análise usa o corte de **2 de março de 2026 às 12h**, no fuso de Fortaleza.
 | Revenue Churn | Cancelamento (34) | 31 | 2 | 0 | 1 |
 | Revenue Churn | Controle (100) | 97 | 2 | 0 | 1 |
 
-O V2 eliminou os alertas de Early Churn em `alto` nos 128 clientes com mais de 90 dias de ativação (34 no modelo base). Os casos com `dados_insuficientes` em pelo menos uma dimensão caíram de 101 para 2. Ao mesmo tempo, a classe `baixo` passou a concentrar tanto os controles quanto os cancelamentos. [Comparativo por dimensão e latência](COMPARATIVO.md)
+O V2 eliminou os alertas de Early Churn em `alto` nos 128 clientes com mais de 90 dias de ativação (34 no modelo base). Os casos com `dados_insuficientes` em pelo menos uma dimensão caíram de 101 para 2. Ao mesmo tempo, a classe `baixo` passou a concentrar tanto os controles quanto os cancelamentos. [Comparativo por dimensão e latência](comparativo_laya_v2.md)
 
 ## Capacidade de ordenar clientes por risco
 
