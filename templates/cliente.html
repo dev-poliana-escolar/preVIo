@@ -18,6 +18,41 @@
 <p>{{ c.acao_sugerida }}</p>
 <h3>Diretriz proposta</h3>
 <p>{{ c.diretriz_proposta or 'Indisponível' }}</p>
+{% if c.diretriz_proposta %}
+<button id="abrir-revisao" type="button" aria-haspopup="dialog" aria-controls="revisao">
+    {{ 'Ver mensagem' if c.status_avaliacao in ['aprovado','rejeitado'] else 'Revisar mensagem' }}
+</button>
+<dialog id="revisao" aria-labelledby="titulo-revisao"
+        data-gerar="{{ url_for('api_gerar_mensagem', cliente_id=c.cliente_id, reutilizar=1) }}"
+        data-avaliar="{{ url_for('api_avaliar_mensagem', cliente_id=c.cliente_id) }}">
+    <form method="dialog" class="line">
+        <h2 id="titulo-revisao">Revisão da mensagem</h2>
+        <button class="secondary" autofocus>Fechar</button>
+    </form>
+    <b>{{ c.nome_cliente }} · ID {{ c.cliente_id }}</b>
+    <p id="situacao" role="status"></p>
+    <div id="conteudo-revisao" hidden>
+        <p id="origem" class="meta"></p>
+        <label>Mensagem para o cliente
+            <textarea id="mensagem" rows="7"></textarea>
+        </label>
+        <label>Observação interna (opcional)
+            <textarea id="observacao" rows="2"></textarea>
+        </label>
+        <div id="decisao">
+            <p class="meta">Confira o texto antes de aprovar. A aprovação registra a versão editada sem enviar a mensagem.</p>
+            <div class="line">
+                <button type="button" class="secondary" id="rejeitar">Rejeitar</button>
+                <button type="button" id="aprovar">Aprovar mensagem</button>
+            </div>
+        </div>
+    </div>
+    <button type="button" id="regenerar" hidden>Gerar nova mensagem</button>
+    <button type="button" id="recarregar" hidden>Recarregar mensagem</button>
+</dialog>
+{% else %}
+<p class="routine">Monitoramento de rotina. Não há mensagem para revisar.</p>
+{% endif %}
 </section>
 </div>
 <section>
@@ -31,4 +66,9 @@
 </dl>
 </section>
 <a href="{{ url_for('api_cliente', cliente_id=c.cliente_id) }}">Consultar JSON</a>
+{% endblock %}
+{% block scripts %}
+{% if c.diretriz_proposta %}
+<script src="{{ url_for('static', filename='js/revisao.js') }}"></script>
+{% endif %}
 {% endblock %}

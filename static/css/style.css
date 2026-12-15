@@ -64,6 +64,34 @@ input:not([type=checkbox]),select { display:block; width:100%; background:var(--
 input[type=checkbox] { min-height:auto; vertical-align:middle }
 button { padding-inline:22px; cursor:pointer; font-weight:600 }
 button:hover { background:var(--ink) }
+#abrir-revisao,.routine { margin-top:22px }
+#abrir-revisao,.secondary { background:var(--paper); color:var(--wine) }
+#abrir-revisao:hover,.secondary:hover { background:var(--stone) }
+#revisao {
+  width:min(92vw,640px);
+  max-height:90dvh;
+  border:0;
+  border-radius:18px;
+  padding:clamp(16px,4vw,30px);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+#revisao::backdrop { background:#221515aa }
+#revisao .line { margin:0 0 12px; flex-wrap:wrap }
+#revisao h2 { margin:0 }
+#situacao { margin:16px 0; color:var(--wine); font-weight:600 }
+#revisao textarea {
+  display:block;
+  width:100%;
+  margin:6px 0 14px;
+  resize:vertical;
+  padding:12px;
+  border:1px solid var(--stone);
+  border-radius:10px;
+  font:400 16px/1.5 "Segoe UI",sans-serif;
+  color:var(--ink);
+}
+#revisao textarea:read-only { background:var(--paper) }
 .filters a,.filters label:has([type=checkbox]) { line-height:42px }
 .scroll { overflow:auto }
 table { width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap }

@@ -11,6 +11,7 @@ from time import perf_counter
 import joblib
 import pandas as pd
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
+from uuid import uuid4
 from werkzeug.exceptions import BadRequest
 
 from conectores.fontes import FUSO, FonteArquivos
@@ -213,17 +214,30 @@ def criar_app(gerador_mensagem=None):
 
     @app.post("/api/clientes/<int:cliente_id>/mensagem")
     def api_gerar_mensagem(cliente_id):
+        reutilizar = request.args.get("reutilizar") == "1"
+        regenerar = request.args.get("regenerar")
         with lock:
             cliente = cache["por_id"].get(cliente_id)
-            corte_atual = cache["corte"]
+            anterior = revisoes.get(cliente_id)
+            if regenerar is not None:
+                if (not anterior or anterior["status_avaliacao"] != "rejeitado"
+                        or anterior.get("rascunho_id") != regenerar):
+                    return jsonify(erro="A rejeição não está mais vigente. Recarregue a mensagem."), 409
+            elif reutilizar and anterior:
+                return jsonify(anterior)
         if cliente is None:
             return jsonify(erro="Cliente não encontrado"), 404
         if cliente["diretriz_proposta"] is None:
             raise BadRequest("Cliente de risco baixo segue para Monitoramento e não gera mensagem ativa.")
         resultado = gerar(cliente)
         with lock:
-            if cache["corte"] == corte_atual:
+            if cache["por_id"].get(cliente_id) is not cliente:
+                return jsonify(erro="Os dados mudaram. Atualize a página."), 409
+            if regenerar is not None and revisoes.get(cliente_id) is not anterior:
+                return jsonify(erro="A revisão mudou. Recarregue a mensagem."), 409
+            if regenerar is not None or not reutilizar or cliente_id not in revisoes:
                 revisoes[cliente_id] = {
+                    "rascunho_id": uuid4().hex,
                     "status_avaliacao": "rascunho",
                     "mensagem_rascunho": resultado["mensagem"],
                     "mensagem_final": None,
@@ -233,6 +247,8 @@ def criar_app(gerador_mensagem=None):
                     "observacao_revisor": None,
                     "avaliado_em": None,
                 }
+            if reutilizar or regenerar is not None:
+                return jsonify(revisoes[cliente_id])
         return jsonify({
             "cliente_id": cliente["cliente_id"],
             "nome_cliente": cliente["nome_cliente"],
@@ -270,6 +286,11 @@ def criar_app(gerador_mensagem=None):
         agora = pd.Timestamp.now(tz=FUSO).tz_localize(None).isoformat(timespec="seconds")
         with lock:
             anterior = revisoes.get(cliente_id) or estado_inicial_revisao(cliente)
+            if "rascunho_id" in corpo and (
+                anterior["status_avaliacao"] != "rascunho"
+                or corpo["rascunho_id"] != anterior.get("rascunho_id")
+            ):
+                return jsonify(erro="A revisão mudou. Recarregue a mensagem antes de continuar."), 409
             if acao == "aprovar":
                 texto_final = (texto_informado if texto_informado is not None else anterior["mensagem_rascunho"]) or ""
                 texto_final = texto_final.strip()
@@ -281,6 +302,7 @@ def criar_app(gerador_mensagem=None):
                 novo_status = "rejeitado"
 
             estado = {
+                "rascunho_id": anterior.get("rascunho_id") or uuid4().hex,
                 "status_avaliacao": novo_status,
                 "mensagem_rascunho": anterior["mensagem_rascunho"],
                 "mensagem_final": texto_final,
