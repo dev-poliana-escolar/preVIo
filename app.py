@@ -49,7 +49,8 @@ def carregar(pasta, escolha, pipeline, modo):
     cadastro = dados["empresas"].set_index("cliente_id", drop=False)
     base = consolidar_clientes(dados, corte)
     linhas = base[base.cliente_id.isin(cadastro.index[cadastro.criado_em.le(corte)])]
-    ativos = linhas["pontos_ativos"].fillna(0).gt(0)
+    status = cadastro["status_contrato"].astype("string").str.strip().str.casefold()
+    ativos = linhas["cliente_id"].isin(cadastro.index[status.eq("ativa").fillna(False)])
     total_inativos_filtrados = int((~ativos).sum())
     linhas = linhas.loc[ativos]
     clientes = [avaliar_cliente(linha, cadastro.loc[linha["cliente_id"]], pipeline, modo)
