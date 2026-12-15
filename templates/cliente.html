@@ -20,7 +20,7 @@
 <p>{{ c.diretriz_proposta or 'Indisponível' }}</p>
 {% if c.diretriz_proposta %}
 <button id="abrir-revisao" type="button" aria-haspopup="dialog" aria-controls="revisao">
-    {{ 'Ver mensagem' if c.status_avaliacao in ['aprovado','rejeitado'] else 'Revisar mensagem' }}
+    {{ 'Ver mensagem' if c.status_avaliacao in ['aprovado','rejeitado'] else 'Gerar mensagem' }}
 </button>
 <dialog id="revisao" aria-labelledby="titulo-revisao"
         data-gerar="{{ url_for('api_gerar_mensagem', cliente_id=c.cliente_id, reutilizar=1) }}"

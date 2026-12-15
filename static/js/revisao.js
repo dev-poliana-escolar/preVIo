@@ -22,7 +22,7 @@ function exibir(estado) {
     decisao.hidden = !pendente;
     regenerar.hidden = estado.status_avaliacao !== 'rejeitado';
     conteudo.hidden = false;
-    abrir.textContent = pendente ? 'Revisar mensagem' : 'Ver mensagem';
+    abrir.textContent = pendente ? 'Gerar mensagem' : 'Ver mensagem';
 }
 
 async function solicitar(acao) {
