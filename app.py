@@ -14,6 +14,7 @@ from flask import Flask, abort, jsonify, redirect, render_template, request, url
 from werkzeug.exceptions import BadRequest
 
 from conectores.fontes import FUSO, FonteArquivos
+from motor.ai_mensagem import OLLAMA_MODELO, gerar_mensagem
 from motor.features import consolidar_clientes
 from motor.hibrido_engine import MODELO, RESUMO, avaliar_cliente
 from motor.preve_risco import PASTA_DADOS
@@ -72,7 +73,8 @@ def filtrados(clientes, args):
         raise BadRequest("Intervalo de score inválido. Use valores de 0 a 100.") from None
     busca = args.get("busca", args.get("q", "")).strip().casefold()
     campos = {"faixa": "faixa_risco", "area": "area_responsavel",
-              "segmento": "segmento", "area_atuacao": "area_atuacao"}
+              "segmento": "segmento", "area_atuacao": "area_atuacao",
+              "status_avaliacao": "status_avaliacao"}
     sinais = ("quedas_30d", "dias_atraso_maximo", "violacoes_sla_30d")
     return [c for c in clientes
             if minimo <= c["score_risco"] <= maximo
@@ -104,14 +106,58 @@ def entrada(item, campos):
     return linha, empresa
 
 
-def criar_app():
+def estado_inicial_revisao(cliente):
+    return {
+        "status_avaliacao": "rotina" if cliente["diretriz_proposta"] is None else "pendente",
+        "mensagem_rascunho": None,
+        "mensagem_final": None,
+        "origem_mensagem": None,
+        "modelo_mensagem": None,
+        "aviso_mensagem": None,
+        "observacao_revisor": None,
+        "avaliado_em": None,
+    }
+
+
+def enriquecer_cliente(cliente, revisoes):
+    estado = revisoes.get(cliente["cliente_id"]) or estado_inicial_revisao(cliente)
+    return {**cliente, "status_avaliacao": estado["status_avaliacao"], "revisao_mensagem": dict(estado)}
+
+
+def montar_payload_integracao(cliente, texto_aprovado, aprovado_em):
+    return {
+        "destino": "bitrix24_comunicacao",
+        "cliente_id": cliente["cliente_id"],
+        "nome_cliente": cliente["nome_cliente"],
+        "segmento": cliente["segmento"],
+        "area_responsavel": cliente["area_responsavel"],
+        "score_risco": cliente["score_risco"],
+        "faixa_risco": cliente["faixa_risco"],
+        "motivos": cliente["motivos"],
+        "diretriz_proposta": cliente["diretriz_proposta"],
+        "mensagem_aprovada": texto_aprovado,
+        "aprovado_em": aprovado_em,
+    }
+
+
+def criar_app(gerador_mensagem=None):
     app = Flask(__name__)
     pipeline = joblib.load(MODELO)
     campos = set(pipeline.feature_names_in_) | RESUMO.keys()
     modo = os.getenv("MODO_ACAO", "regras")
     escolha = os.getenv("DATA_CORTE", "2026-03-02 12:00:00")
     cache = carregar(PASTA_DADOS, escolha, pipeline, modo)
+    revisoes = {}
+    gerar = gerador_mensagem or gerar_mensagem
     lock = Lock()
+
+    @app.after_request
+    def adicionar_cors(resposta):
+        if request.path.startswith("/api/"):
+            resposta.headers.setdefault("Access-Control-Allow-Origin", os.getenv("CORS_ALLOW_ORIGIN", "*"))
+            resposta.headers.setdefault("Access-Control-Allow-Headers", "Content-Type")
+            resposta.headers.setdefault("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        return resposta
 
     @app.errorhandler(BadRequest)
     def invalido(erro):
@@ -121,7 +167,13 @@ def criar_app():
         return dict(status="ok", modelo_carregado=pipeline is not None, total_clientes=atual["total"],
                     clientes_ativos_avaliados=atual["total"],
                     clientes_inativos_descartados=atual["total_inativos_filtrados"],
-                    data_corte=atual["corte"], modo_acao=modo)
+                    data_corte=atual["corte"], modo_acao=modo, ia_mensagem_modelo=OLLAMA_MODELO)
+
+    def lista_enriquecida():
+        with lock:
+            atual = cache
+            copia_revisoes = dict(revisoes)
+        return atual, [enriquecer_cliente(c, copia_revisoes) for c in atual["clientes"]]
 
     @app.get("/health")
     def health():
@@ -129,29 +181,123 @@ def criar_app():
 
     @app.get("/")
     def index():
-        atual = cache.copy()
-        atual["clientes"] = filtrados(atual["clientes"], request.args)
+        atual, lista = lista_enriquecida()
+        atual = atual.copy()
+        atual["clientes"] = filtrados(lista, request.args)
         atual["contagem"] = Counter(c["faixa_risco"] for c in atual["clientes"])
         atual["areas"] = Counter(c["area_responsavel"] for c in atual["clientes"])
         return render_template("dashboard.html", **atual)
 
     @app.get("/api/clientes")
     def api_clientes():
-        return jsonify(filtrados(cache["clientes"], request.args))
+        _, lista = lista_enriquecida()
+        return jsonify(filtrados(lista, request.args))
 
     @app.get("/api/clientes/<int:cliente_id>")
     def api_cliente(cliente_id):
-        cliente = cache["por_id"].get(cliente_id)
+        with lock:
+            cliente = cache["por_id"].get(cliente_id)
+            copia_revisoes = dict(revisoes)
         if cliente is None:
             return jsonify(erro="Cliente não encontrado"), 404
-        return jsonify(cliente)
+        return jsonify(enriquecer_cliente(cliente, copia_revisoes))
 
     @app.get("/cliente/<int:cliente_id>")
     def detalhe(cliente_id):
-        cliente = cache["por_id"].get(cliente_id)
+        with lock:
+            cliente = cache["por_id"].get(cliente_id)
+            copia_revisoes = dict(revisoes)
         if cliente is None:
             abort(404)
-        return render_template("cliente.html", c=cliente)
+        return render_template("cliente.html", c=enriquecer_cliente(cliente, copia_revisoes))
+
+    @app.post("/api/clientes/<int:cliente_id>/mensagem")
+    def api_gerar_mensagem(cliente_id):
+        with lock:
+            cliente = cache["por_id"].get(cliente_id)
+            corte_atual = cache["corte"]
+        if cliente is None:
+            return jsonify(erro="Cliente não encontrado"), 404
+        if cliente["diretriz_proposta"] is None:
+            raise BadRequest("Cliente de risco baixo segue para Monitoramento e não gera mensagem ativa.")
+        resultado = gerar(cliente)
+        with lock:
+            if cache["corte"] == corte_atual:
+                revisoes[cliente_id] = {
+                    "status_avaliacao": "rascunho",
+                    "mensagem_rascunho": resultado["mensagem"],
+                    "mensagem_final": None,
+                    "origem_mensagem": resultado["origem"],
+                    "modelo_mensagem": resultado["modelo"],
+                    "aviso_mensagem": resultado["aviso"],
+                    "observacao_revisor": None,
+                    "avaliado_em": None,
+                }
+        return jsonify({
+            "cliente_id": cliente["cliente_id"],
+            "nome_cliente": cliente["nome_cliente"],
+            "segmento": cliente["segmento"],
+            "area_responsavel": cliente["area_responsavel"],
+            "diretriz_proposta": cliente["diretriz_proposta"],
+            "mensagem": resultado["mensagem"],
+            "origem": resultado["origem"],
+            "modelo": resultado["modelo"],
+            "aviso": resultado["aviso"],
+            "status_avaliacao": "rascunho",
+        })
+
+    @app.post("/api/clientes/<int:cliente_id>/avaliar-mensagem")
+    def api_avaliar_mensagem(cliente_id):
+        with lock:
+            cliente = cache["por_id"].get(cliente_id)
+        if cliente is None:
+            return jsonify(erro="Cliente não encontrado"), 404
+        if cliente["diretriz_proposta"] is None:
+            raise BadRequest("Cliente de risco baixo não possui fluxo de aprovação de mensagem.")
+        corpo = request.get_json(silent=True)
+        if not isinstance(corpo, dict):
+            raise BadRequest("Envie um JSON válido.")
+        acao = corpo.get("acao")
+        if acao not in ("aprovar", "rejeitar"):
+            raise BadRequest("Use acao igual a 'aprovar' ou 'rejeitar'.")
+        observacao = corpo.get("observacao")
+        if observacao is not None and not isinstance(observacao, str):
+            raise BadRequest("observacao deve ser texto.")
+        texto_informado = corpo.get("texto_final")
+        if texto_informado is not None and not isinstance(texto_informado, str):
+            raise BadRequest("texto_final deve ser texto.")
+
+        agora = pd.Timestamp.now(tz=FUSO).tz_localize(None).isoformat(timespec="seconds")
+        with lock:
+            anterior = revisoes.get(cliente_id) or estado_inicial_revisao(cliente)
+            if acao == "aprovar":
+                texto_final = (texto_informado if texto_informado is not None else anterior["mensagem_rascunho"]) or ""
+                texto_final = texto_final.strip()
+                if not texto_final:
+                    raise BadRequest("Informe texto_final ou gere um rascunho antes de aprovar.")
+                novo_status = "aprovado"
+            else:
+                texto_final = None
+                novo_status = "rejeitado"
+
+            estado = {
+                "status_avaliacao": novo_status,
+                "mensagem_rascunho": anterior["mensagem_rascunho"],
+                "mensagem_final": texto_final,
+                "origem_mensagem": anterior["origem_mensagem"],
+                "modelo_mensagem": anterior["modelo_mensagem"],
+                "aviso_mensagem": anterior["aviso_mensagem"],
+                "observacao_revisor": observacao.strip() if isinstance(observacao, str) and observacao.strip() else None,
+                "avaliado_em": agora,
+            }
+            revisoes[cliente_id] = estado
+
+        payload_integracao = montar_payload_integracao(cliente, texto_final, agora) if novo_status == "aprovado" else None
+        return jsonify({
+            "cliente_id": cliente_id,
+            **estado,
+            "payload_integracao": payload_integracao,
+        })
 
     @app.post("/api/avaliar")
     def avaliar():
@@ -185,6 +331,7 @@ def criar_app():
             corte = corpo.get("data_corte", escolha)
             novo = carregar(PASTA_DADOS, corte, pipeline, modo)
             cache, escolha = novo, corte
+            revisoes.clear()
         return resposta(novo)
 
     @app.post("/api/upload")
@@ -229,6 +376,7 @@ def criar_app():
                         (PASTA_DADOS / nome).unlink()
                 raise
             cache, escolha = novo, corte
+            revisoes.clear()
         return resposta(novo)
 
     return app

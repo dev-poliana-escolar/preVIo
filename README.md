@@ -84,7 +84,7 @@ docker compose --profile laya down
 
 ## Mapa do repositório
 
-- [Servidor e rotas](app.py) · [Conectores](conectores/fontes.py) · [Indicadores por corte](motor/features.py) · [Avaliação e triagem](motor/hibrido_engine.py)
-- [Fluxo do motor híbrido](docs/FLUXO_MOTOR_HIBRIDO.md) · [Guia de avaliação individual](docs/MOTOR_HIBRIDO.md)
+- [Servidor e rotas](app.py) · [Conectores](conectores/fontes.py) · [Indicadores por corte](motor/features.py) · [Avaliação e triagem](motor/hibrido_engine.py) · [Gerador de mensagem (IA 2)](motor/ai_mensagem.py)
+- [Fluxo do motor híbrido](docs/FLUXO_MOTOR_HIBRIDO.md) · [Guia de avaliação individual](docs/MOTOR_HIBRIDO.md) · [Integração IA 1 + IA 2 e contrato para o frontend](docs/CONTRATO_INTEGRACAO_IAS.md)
 - [Índice dos benchmarks](docs/benchmarks/README.md) · [Comparativo final](docs/benchmarks/COMPARATIVO_FINAL.md) · [Dicionário de métricas](dados/benchmarks/DICIONARIO.md) · [Código do benchmark](motor/benchmark_hibrido.py)
 - [Repositório no GitHub](https://github.com/dev-poliana-escolar/preVIo) · [Docker Compose](https://docs.docker.com/compose/) · [Ollama em Docker](https://docs.ollama.com/docker) · [Laya no catálogo do Ollama](https://ollama.com/library/laya)
