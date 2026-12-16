@@ -1,6 +1,7 @@
 import os
 import shutil
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from sys import float_info
 from pathlib import Path
@@ -151,6 +152,7 @@ def criar_app(gerador_mensagem=None):
     cache = carregar(PASTA_DADOS, escolha, pipeline, modo)
     revisoes = {}
     gerar = gerador_mensagem or gerar_mensagem
+    fila = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mensagens")
     lock = Lock()
 
     @app.after_request
@@ -213,53 +215,75 @@ def criar_app(gerador_mensagem=None):
             abort(404)
         return render_template("cliente.html", c=enriquecer_cliente(cliente, copia_revisoes))
 
+    def concluir_geracao(cliente, tarefa, anterior):
+        cliente_id = cliente["cliente_id"]
+        with lock:
+            if revisoes.get(cliente_id) is not tarefa:
+                return None
+        try:
+            resultado = gerar(cliente)
+            estado = {
+                **estado_inicial_revisao(cliente),
+                "rascunho_id": uuid4().hex,
+                "status_avaliacao": "rascunho",
+                "mensagem_rascunho": resultado["mensagem"],
+                "origem_mensagem": resultado["origem"],
+                "modelo_mensagem": resultado["modelo"],
+                "aviso_mensagem": resultado["aviso"],
+            }
+        except Exception:
+            app.logger.exception("Erro na geração para cliente %s", cliente_id)
+            estado = dict(anterior or estado_inicial_revisao(cliente),
+                          erro_geracao="Falha ao gerar a mensagem. Tente novamente.")
+        with lock:
+            # Uma nova carga invalida inclusive as tarefas ainda em execução.
+            if revisoes.get(cliente_id) is not tarefa:
+                return None
+            revisoes[cliente_id] = estado
+            return estado
+
     @app.post("/api/clientes/<int:cliente_id>/mensagem")
     def api_gerar_mensagem(cliente_id):
-        reutilizar = request.args.get("reutilizar") == "1"
+        assincrono = request.args.get("assincrono") == "1"
+        reutilizar = assincrono or request.args.get("reutilizar") == "1"
         regenerar = request.args.get("regenerar")
         with lock:
             cliente = cache["por_id"].get(cliente_id)
+            if cliente is None:
+                return jsonify(erro="Cliente não encontrado"), 404
+            if cliente["diretriz_proposta"] is None:
+                raise BadRequest("Cliente de risco baixo segue para Monitoramento e não gera mensagem ativa.")
             anterior = revisoes.get(cliente_id)
+            if anterior and anterior["status_avaliacao"] == "gerando":
+                return jsonify(anterior), 202
             if regenerar is not None:
                 if (not anterior or anterior["status_avaliacao"] != "rejeitado"
                         or anterior.get("rascunho_id") != regenerar):
                     return jsonify(erro="A rejeição não está mais vigente. Recarregue a mensagem."), 409
-            elif reutilizar and anterior:
+            elif reutilizar and anterior and anterior["status_avaliacao"] != "pendente":
                 return jsonify(anterior)
-        if cliente is None:
-            return jsonify(erro="Cliente não encontrado"), 404
-        if cliente["diretriz_proposta"] is None:
-            raise BadRequest("Cliente de risco baixo segue para Monitoramento e não gera mensagem ativa.")
-        resultado = gerar(cliente)
-        with lock:
-            if cache["por_id"].get(cliente_id) is not cliente:
-                return jsonify(erro="Os dados mudaram. Atualize a página."), 409
-            if regenerar is not None and revisoes.get(cliente_id) is not anterior:
-                return jsonify(erro="A revisão mudou. Recarregue a mensagem."), 409
-            if regenerar is not None or not reutilizar or cliente_id not in revisoes:
-                revisoes[cliente_id] = {
-                    "rascunho_id": uuid4().hex,
-                    "status_avaliacao": "rascunho",
-                    "mensagem_rascunho": resultado["mensagem"],
-                    "mensagem_final": None,
-                    "origem_mensagem": resultado["origem"],
-                    "modelo_mensagem": resultado["modelo"],
-                    "aviso_mensagem": resultado["aviso"],
-                    "observacao_revisor": None,
-                    "avaliado_em": None,
-                }
-            if reutilizar or regenerar is not None:
-                return jsonify(revisoes[cliente_id])
+            tarefa = dict(estado_inicial_revisao(cliente), status_avaliacao="gerando")
+            revisoes[cliente_id] = tarefa
+            if assincrono:
+                fila.submit(concluir_geracao, cliente, tarefa, anterior)
+                return jsonify(tarefa), 202
+        estado = concluir_geracao(cliente, tarefa, anterior)
+        if estado is None:
+            return jsonify(erro="Os dados mudaram. Atualize a página."), 409
+        if estado.get("erro_geracao"):
+            return jsonify(erro=estado["erro_geracao"]), 502
+        if reutilizar or regenerar is not None:
+            return jsonify(estado)
         return jsonify({
             "cliente_id": cliente["cliente_id"],
             "nome_cliente": cliente["nome_cliente"],
             "segmento": cliente["segmento"],
             "area_responsavel": cliente["area_responsavel"],
             "diretriz_proposta": cliente["diretriz_proposta"],
-            "mensagem": resultado["mensagem"],
-            "origem": resultado["origem"],
-            "modelo": resultado["modelo"],
-            "aviso": resultado["aviso"],
+            "mensagem": estado["mensagem_rascunho"],
+            "origem": estado["origem_mensagem"],
+            "modelo": estado["modelo_mensagem"],
+            "aviso": estado["aviso_mensagem"],
             "status_avaliacao": "rascunho",
         })
 
@@ -287,6 +311,8 @@ def criar_app(gerador_mensagem=None):
         agora = pd.Timestamp.now(tz=FUSO).tz_localize(None).isoformat(timespec="seconds")
         with lock:
             anterior = revisoes.get(cliente_id) or estado_inicial_revisao(cliente)
+            if anterior["status_avaliacao"] == "gerando":
+                return jsonify(erro="A mensagem ainda está sendo gerada."), 409
             if "rascunho_id" in corpo and (
                 anterior["status_avaliacao"] != "rascunho"
                 or corpo["rascunho_id"] != anterior.get("rascunho_id")

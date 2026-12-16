@@ -92,6 +92,23 @@ button:hover { background:var(--ink) }
   color:var(--ink);
 }
 #revisao textarea:read-only { background:var(--paper) }
+#copiar { display:block; margin-bottom:14px }
+.gerando::before {
+  content:"";
+  display:inline-block;
+  width:.9em;
+  height:.9em;
+  margin-right:.55em;
+  vertical-align:-.15em;
+  border:2px solid var(--stone);
+  border-top-color:currentColor;
+  border-radius:50%;
+  animation:girar .85s linear infinite;
+}
+@keyframes girar { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion:reduce) {
+  .gerando::before { animation:none }
+}
 .filters a,.filters label:has([type=checkbox]) { line-height:42px }
 .scroll { overflow:auto }
 table { width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap }

@@ -19,11 +19,13 @@
 <h3>Diretriz proposta</h3>
 <p>{{ c.diretriz_proposta or 'Indisponível' }}</p>
 {% if c.diretriz_proposta %}
-<button id="abrir-revisao" type="button" aria-haspopup="dialog" aria-controls="revisao">
-    {{ 'Ver mensagem' if c.status_avaliacao in ['aprovado','rejeitado'] else 'Gerar mensagem' }}
+<button id="abrir-revisao" type="button" aria-haspopup="dialog" aria-controls="revisao" aria-live="polite">
+    {{ 'Gerar mensagem' if c.status_avaliacao == 'pendente' else 'Gerando mensagem…' if c.status_avaliacao == 'gerando' else 'Ver mensagem' }}
 </button>
 <dialog id="revisao" aria-labelledby="titulo-revisao"
-        data-gerar="{{ url_for('api_gerar_mensagem', cliente_id=c.cliente_id, reutilizar=1) }}"
+        data-estado="{{ c.status_avaliacao }}"
+        data-consultar="{{ url_for('api_cliente', cliente_id=c.cliente_id) }}"
+        data-gerar="{{ url_for('api_gerar_mensagem', cliente_id=c.cliente_id, assincrono=1) }}"
         data-avaliar="{{ url_for('api_avaliar_mensagem', cliente_id=c.cliente_id) }}">
     <form method="dialog" class="line">
         <h2 id="titulo-revisao">Revisão da mensagem</h2>
@@ -31,11 +33,13 @@
     </form>
     <b>{{ c.nome_cliente }} · ID {{ c.cliente_id }}</b>
     <p id="situacao" role="status"></p>
+    <p id="andamento" hidden>Isso pode levar alguns segundos. Você pode fechar esta janela e navegar pelo painel. A mensagem ficará disponível aqui para revisão.</p>
     <div id="conteudo-revisao" hidden>
         <p id="origem" class="meta"></p>
         <label>Mensagem para o cliente
             <textarea id="mensagem" rows="7"></textarea>
         </label>
+        <button type="button" class="secondary" id="copiar">Copiar</button>
         <label>Observação interna (opcional)
             <textarea id="observacao" rows="2"></textarea>
         </label>
@@ -61,7 +65,12 @@
 <dl>
 {% for nome, valor in c.indicadores_resumo.items() %}
 <div><dt>{{ nomes.get(nome, nome|replace('_',' ')|capitalize) }}</dt>
-<dd>{{ 'Indisponível' if valor is none else valor|string|replace('.',',') }}</dd></div>
+{% if nome == 'minutos_queda_30d' and valor is not none %}
+<dd>{{ ('%.2f'|format(valor))|replace('.',',') }}</dd>
+{% else %}
+<dd>{{ 'Indisponível' if valor is none else valor|string|replace('.',',') }}</dd>
+{% endif %}
+</div>
 {% endfor %}
 </dl>
 </section>
