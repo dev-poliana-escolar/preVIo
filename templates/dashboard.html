@@ -75,7 +75,15 @@
 {% for c in clientes %}
 {% set link = url_for('detalhe', cliente_id=c.cliente_id, retorno=request.query_string.decode('utf-8','replace')) %}
 <tr>
-<td><a href="{{ link }}">{{ c.nome_cliente }}</a><small>ID {{ c.cliente_id }}</small></td>
+<td><a href="{{ link }}">{{ c.nome_cliente }}</a><small>ID {{ c.cliente_id }}</small>
+{% if c.status_avaliacao == 'gerando' %}
+<small class="gerando" role="status" data-consultar="{{ url_for('api_cliente', cliente_id=c.cliente_id) }}">Gerando mensagem…</small>
+{% elif c.revisao_mensagem.erro_geracao %}
+<small>Falha na geração</small>
+{% elif c.status_avaliacao == 'rascunho' %}
+<small>Mensagem pronta para revisão</small>
+{% endif %}
+</td>
 <td>{{ c.segmento }}</td>
 <td><b>{{ ('%.2f'|format(c.score_risco))|replace('.',',') }}</b></td>
 <td><span class="badge {{ c.faixa_risco }}">{{ 'Médio' if c.faixa_risco == 'medio' else c.faixa_risco|capitalize }}</span></td>
@@ -90,4 +98,7 @@
 </tbody></table>
 </div>
 </section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/andamento.js') }}"></script>
 {% endblock %}

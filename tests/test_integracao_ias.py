@@ -1,4 +1,7 @@
 import unittest
+from threading import Event
+from time import monotonic, sleep
+from unittest.mock import patch
 
 from app import criar_app
 from motor.ai_mensagem import gerar_mensagem, montar_contexto
@@ -76,6 +79,45 @@ class AiMensagemTests(unittest.TestCase):
 
 
 class IntegracaoApiTests(unittest.TestCase):
+    def test_geracao_em_segundo_plano_durante_navegacao(self):
+        cliente = _cliente_exemplo()
+        cid = cliente["cliente_id"]
+        base = f"/api/clientes/{cid}"
+        url = base + "/mensagem?assincrono=1"
+        liberar = Event()
+        chamadas = []
+
+        def gerar(alvo):
+            chamadas.append(alvo["cliente_id"])
+            if not liberar.wait(5):
+                raise TimeoutError()
+            return dict(mensagem="Texto pronto", aviso="Teste", modelo="mock", origem="ia")
+
+        cache = dict(clientes=[cliente], por_id={cid: cliente}, setores=[], total=1)
+        with patch("app.carregar", return_value=cache):
+            navegador = criar_app(gerar).test_client()
+        self.assertEqual(navegador.get(f"/cliente/{cid}").status_code, 200)
+        self.assertEqual(chamadas, [])
+        try:
+            self.assertEqual(navegador.post(url).status_code, 202)
+            self.assertIn(b"Gerando mensagem", navegador.get("/").data)
+            self.assertIn(b'data-estado="gerando"', navegador.get(f"/cliente/{cid}").data)
+            self.assertEqual(navegador.post(url).status_code, 202)
+            self.assertEqual(navegador.post(base + "/avaliar-mensagem",
+                                           json={"acao": "rejeitar"}).status_code, 409)
+        finally:
+            liberar.set()
+        limite = monotonic() + 3
+        while monotonic() < limite:
+            estado = navegador.get(base).get_json()["revisao_mensagem"]
+            if estado["status_avaliacao"] != "gerando":
+                break
+            sleep(.01)
+        self.assertEqual(estado["mensagem_rascunho"], "Texto pronto")
+        self.assertIn(b"Ver mensagem", navegador.get(f"/cliente/{cid}").data)
+        self.assertEqual(navegador.post(url).get_json(), estado)
+        self.assertEqual(chamadas, [cid])
+
     @classmethod
     def setUpClass(cls):
         def gerador_mock(cliente):
