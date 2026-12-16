@@ -25,7 +25,7 @@ Era necessário integrar as duas IAs sem alterar as regras de decisão internas 
    - **Decisão:** Isolar a tradução de contratos dentro de `montar_contexto(cliente)`.
    - **Motivação:** Evita acoplamento (*Model Leak*) entre as duas IAs. A IA 2 consome apenas um contexto sanitizado (`nome_cliente`, `segmento`, `area_responsavel`, `diretriz_proposta` e frases derivadas de `indicadores_resumo`), **sem receber `score_risco` ou termos internos**. Se qualquer uma das IAs evoluir o modelo ou o prompt, apenas o adaptador precisa ser ajustado.
 
-3. ***Backend for Frontend (BFF)* em `app.py` com CORS habilitado em `/api/*`**
+3. ***Backend for Frontend (BFF)* em `previo/rotas.py` com CORS habilitado em `/api/*`**
    - **Decisão:** Centralizar no Flask a orquestração entre cache da IA 1, chamadas ao Ollama, fallback e estado de aprovação humana, liberando headers CORS nas rotas `/api/*`.
    - **Motivação:** O frontend (seja via templates Jinja ou SPA separada em React/Next/Vite) consome JSONs padronizados sem precisar se comunicar diretamente com o Ollama nem implementar lógica de prompt ou retry.
 

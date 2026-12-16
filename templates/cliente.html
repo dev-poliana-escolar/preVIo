@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}{{ c.nome_cliente }} · preVio{% endblock %}
 {% block conteudo %}
-<a href="{{ url_for('index') }}?{{ request.args.get('retorno','') }}">← Voltar ao painel</a>
+<a href="{{ url_for('painel.index') }}?{{ request.args.get('retorno','') }}">← Voltar ao painel</a>
 <p class="meta">ID {{ c.cliente_id }} · {{ c.segmento }} · {{ c.area_atuacao or 'Setor indisponível' }}</p>
 <h1>{{ c.nome_cliente }}</h1>
 <div class="grid">
@@ -23,8 +23,8 @@
     {{ 'Ver mensagem' if c.status_avaliacao in ['aprovado','rejeitado'] else 'Revisar mensagem' }}
 </button>
 <dialog id="revisao" aria-labelledby="titulo-revisao"
-        data-gerar="{{ url_for('api_gerar_mensagem', cliente_id=c.cliente_id, reutilizar=1) }}"
-        data-avaliar="{{ url_for('api_avaliar_mensagem', cliente_id=c.cliente_id) }}">
+        data-gerar="{{ url_for('api.api_gerar_mensagem', cliente_id=c.cliente_id, reutilizar=1) }}"
+        data-avaliar="{{ url_for('api.api_avaliar_mensagem', cliente_id=c.cliente_id) }}">
     <form method="dialog" class="line">
         <h2 id="titulo-revisao">Revisão da mensagem</h2>
         <button class="secondary" autofocus>Fechar</button>
@@ -65,7 +65,7 @@
 {% endfor %}
 </dl>
 </section>
-<a href="{{ url_for('api_cliente', cliente_id=c.cliente_id) }}">Consultar JSON</a>
+<a href="{{ url_for('api.api_cliente', cliente_id=c.cliente_id) }}">Consultar JSON</a>
 {% endblock %}
 {% block scripts %}
 {% if c.diretriz_proposta %}

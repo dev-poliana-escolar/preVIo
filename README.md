@@ -30,6 +30,8 @@ O Prévio ajuda o Grupo Interjato a identificar clientes ativos com risco de can
 
 #### Scaffolding
 
+`app.py` inicia o servidor. A fábrica `criar_app()`, em `previo/__init__.py`, configura o Flask e registra os Blueprints do painel e da API. O pacote `previo/` também concentra a carga das planilhas e o fluxo de revisão de mensagens. O motor de risco fica em `motor/`.
+
 ```text
 .
 ├── .dockerignore
@@ -122,6 +124,11 @@ O Prévio ajuda o Grupo Interjato a identificar clientes ativos com risco de can
 │   ├── hibrido_engine.py
 │   ├── preve_risco.py
 │   └── treino_hibrido.py
+├── previo/
+│   ├── __init__.py
+│   ├── dados.py
+│   ├── mensagens.py
+│   └── rotas.py
 ├── static/
 │   ├── css/
 │   │   └── style.css

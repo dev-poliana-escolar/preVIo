@@ -73,7 +73,7 @@
 <thead><tr><th>Cliente</th><th>Segmento</th><th>Score</th><th>Risco</th><th>Área</th><th>Motivos</th><th>Origem</th><th></th></tr></thead>
 <tbody>
 {% for c in clientes %}
-{% set link = url_for('detalhe', cliente_id=c.cliente_id, retorno=request.query_string.decode('utf-8','replace')) %}
+{% set link = url_for('painel.detalhe', cliente_id=c.cliente_id, retorno=request.query_string.decode('utf-8','replace')) %}
 <tr>
 <td><a href="{{ link }}">{{ c.nome_cliente }}</a><small>ID {{ c.cliente_id }}</small></td>
 <td>{{ c.segmento }}</td>
@@ -85,7 +85,7 @@
 <td><a href="{{ link }}" aria-label="Ver detalhes de {{ c.nome_cliente }}">Detalhes →</a></td>
 </tr>
 {% else %}
-<tr><td colspan="8">Nenhum cliente encontrado. <a href="{{ url_for('index') }}">Limpar filtros</a></td></tr>
+<tr><td colspan="8">Nenhum cliente encontrado. <a href="{{ url_for('painel.index') }}">Limpar filtros</a></td></tr>
 {% endfor %}
 </tbody></table>
 </div>
