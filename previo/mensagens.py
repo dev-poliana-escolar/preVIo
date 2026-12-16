@@ -109,6 +109,8 @@ def avaliar_rascunho(base, cliente_id, corpo):
 
     agora = pd.Timestamp.now(tz=FUSO).tz_localize(None).isoformat(timespec="seconds")
     with base.lock:
+        if base.cache["por_id"].get(cliente_id) is not cliente:
+            raise Conflict("Os dados mudaram. Atualize a página.")
         anterior = base.revisoes.get(cliente_id) or estado_inicial_revisao(cliente)
         if "rascunho_id" in corpo and (
             anterior["status_avaliacao"] != "rascunho"
