@@ -137,13 +137,16 @@ O Prévio ajuda o Grupo Interjato a identificar clientes ativos com risco de can
 
 # Como executar o sistema?
 
-Use **Docker (recomendado)** para executar o Flask com as dependências da imagem. A execução **local** é útil para desenvolver e depurar com seu ambiente Python.
+### Pré-requisitos para executar com Docker
 
-## Opção 1 - Executando com Docker (recomendado)
+- Docker em execução e Docker Compose v2 disponível. Confira no terminal com `docker info` e `docker compose version`. A imagem do projeto inclui o Python 3.12 e as dependências do Flask.
+- Porta `5000` livre na máquina para acessar o painel.
+- Repositório com as planilhas `.xlsx` em `dados/`, o modelo `modelos/hibrido_logistica.joblib` e permissão de escrita em `dados/` para o cache.
+- Acesso à internet na primeira construção para baixar a imagem base e os pacotes Python, caso ainda não estejam em cache.
 
 ### Passo 1 — Prepare o Ollama no host para rascunhos com Qwen
 
-Tenha Docker com Compose. Para gerar rascunhos com IA, instale e inicie o Ollama na máquina que executa o Docker e baixe o modelo:
+Este passo é opcional para usar o painel e a API. Para gerar rascunhos com Qwen, instale e inicie o Ollama na máquina que executa o Docker e baixe o modelo:
 
 ```sh
 ollama pull qwen2.5:1.5b
@@ -177,7 +180,7 @@ Quando o painel estiver pronto, o log mostrará uma linha `Carga:` com as contag
 - [Painel](http://localhost:5000)
 - [API de clientes (JSON)](http://localhost:5000/api/clientes)
 
-Para parar:
+Para parar, execute em outro terminal na raiz do repositório:
 
 ```sh
 docker compose down
@@ -188,44 +191,6 @@ Para subir novamente:
 ```sh
 docker compose up
 ```
-
-## Opção 2 - Executando localmente
-
-### Passo 1 — Crie e ative o ambiente virtual
-
-Use Python 3.12. No Linux:
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-```
-
-No Windows, pelo PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### Passo 2 — Instale as dependências
-
-```sh
-pip install -r requirements.txt
-```
-
-### Passo 3 — Confira as planilhas e o Ollama
-
-Mantenha as planilhas em `dados/` ou defina `PREVIO_DADOS` com o caminho da pasta. Use `DATA_CORTE` para escolher outro corte. Localmente, `OLLAMA_URL` aponta por padrão para `http://127.0.0.1:11434/api/generate`, e `OLLAMA_MODELO` usa `qwen2.5:1.5b`.
-
-Para usar o Qwen, inicie o Ollama e execute `ollama pull qwen2.5:1.5b`. Se o Ollama estiver desligado, o Flask continua avaliando a carteira e devolve um texto de fallback ao solicitar um rascunho.
-
-### Passo 4 — Execute a aplicação
-
-```sh
-python app.py
-```
-
-Acesse o [painel em localhost:5000](http://localhost:5000).
 
 # Testes e Qualidade de Software
 
