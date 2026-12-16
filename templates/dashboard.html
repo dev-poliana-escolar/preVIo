@@ -15,7 +15,7 @@
 </div></details>
 {% endblock %}
 {% block conteudo %}
-<p class="meta">Corte em {{ corte }} · Modo {{ modo }}</p>
+<p class="meta">Corte em {{ corte }} · Triagem por regras</p>
 <h1>Risco de cancelamento</h1>
 {% set n = clientes|length %}
 {% set unidade = 100 / n if n else 0 %}

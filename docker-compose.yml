@@ -9,7 +9,5 @@ services:
     environment:
       PREVIO_DADOS: ${PREVIO_DADOS:-/app/dados}
       DATA_CORTE: ${DATA_CORTE:-2026-03-02 12:00:00}
-      MODO_ACAO: ${MODO_ACAO:-regras}
-      TYPESAFE_BASE_URL: ${TYPESAFE_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/api/generate}
       OLLAMA_MODELO: ${OLLAMA_MODELO:-qwen2.5:1.5b}

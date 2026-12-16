@@ -42,7 +42,7 @@ def resolver_corte(valor, dados):
         raise BadRequest("Use YYYY-MM-DD HH:MM:SS, agora ou ultima_data.") from None
 
 
-def carregar(pasta, escolha, pipeline, modo, *, usar_cache=False):
+def carregar(pasta, escolha, pipeline, *, usar_cache=False):
     inicio = perf_counter()
     dados = FonteArquivos(pasta, usar_cache=usar_cache).carregar_tudo()
     corte = resolver_corte(escolha, dados)
@@ -52,12 +52,12 @@ def carregar(pasta, escolha, pipeline, modo, *, usar_cache=False):
     ativos = linhas["pontos_ativos"].fillna(0).gt(0)
     total_inativos_filtrados = int((~ativos).sum())
     linhas = linhas.loc[ativos]
-    clientes = [avaliar_cliente(linha, cadastro.loc[linha["cliente_id"]], pipeline, modo)
+    clientes = [avaliar_cliente(linha, cadastro.loc[linha["cliente_id"]], pipeline)
                 for linha in linhas.to_dict("records")]
     clientes.sort(key=lambda c: c["score_risco"], reverse=True)
     print(f"Carga: {len(clientes)} clientes ativos, {total_inativos_filtrados} inativos descartados "
           f"em {perf_counter() - inicio:.2f} s", flush=True)
-    return dict(corte=str(corte), clientes=clientes, total=len(clientes), modo=modo,
+    return dict(corte=str(corte), clientes=clientes, total=len(clientes),
                 total_inativos_filtrados=total_inativos_filtrados,
                 por_id={c["cliente_id"]: c for c in clientes},
                 setores=sorted({c["area_atuacao"] for c in clientes if isinstance(c["area_atuacao"], str)}),
@@ -94,7 +94,7 @@ def entrada(item, campos):
     for k in ("nome_cliente", "area_atuacao"):
         if not isinstance(item.get(k), str) or not item[k].strip():
             raise BadRequest(f"Informe {k}.")
-    extras = item.keys() - campos - {"cliente_id", "nome_cliente", "segmento", "area_atuacao", "modo_acao"}
+    extras = item.keys() - campos - {"cliente_id", "nome_cliente", "segmento", "area_atuacao"}
     if extras:
         raise BadRequest("Campos desconhecidos: " + ", ".join(sorted(extras)))
     linha = {k: item.get(k) for k in campos}
@@ -146,9 +146,8 @@ def criar_app(gerador_mensagem=None):
     pasta_dados = Path(os.getenv("PREVIO_DADOS") or PASTA_DADOS)
     pipeline = joblib.load(MODELO)
     campos = set(pipeline.feature_names_in_) | RESUMO.keys()
-    modo = os.getenv("MODO_ACAO") or "regras"
     escolha = os.getenv("DATA_CORTE") or "2026-03-02 12:00:00"
-    cache = carregar(pasta_dados, escolha, pipeline, modo, usar_cache=True)
+    cache = carregar(pasta_dados, escolha, pipeline, usar_cache=True)
     revisoes = {}
     gerar = gerador_mensagem or gerar_mensagem
     lock = Lock()
@@ -169,7 +168,7 @@ def criar_app(gerador_mensagem=None):
         return dict(status="ok", modelo_carregado=pipeline is not None, total_clientes=atual["total"],
                     clientes_ativos_avaliados=atual["total"],
                     clientes_inativos_descartados=atual["total_inativos_filtrados"],
-                    data_corte=atual["corte"], modo_acao=modo, ia_mensagem_modelo=OLLAMA_MODELO)
+                    data_corte=atual["corte"], modo_acao="regras", ia_mensagem_modelo=OLLAMA_MODELO)
 
     def lista_enriquecida():
         with lock:
@@ -324,19 +323,15 @@ def criar_app(gerador_mensagem=None):
 
     @app.post("/api/avaliar")
     def avaliar():
+        if "modo_acao" in request.args:
+            raise BadRequest("A avaliação usa triagem por regras e não aceita modo_acao.")
         corpo = request.get_json()
         lote = isinstance(corpo, list)
         itens = corpo if lote else [corpo]
         if not itens:
             raise BadRequest("Informe ao menos um cliente.")
-        entradas = []
-        for item in itens:
-            linha, empresa = entrada(item, campos)
-            acao = item.get("modo_acao", request.args.get("modo_acao", "regras"))
-            if acao not in ("regras", "laya"):
-                raise BadRequest("Use modo_acao regras ou laya.")
-            entradas.append((linha, empresa, acao))
-        resultados = [avaliar_cliente(linha, empresa, pipeline, acao) for linha, empresa, acao in entradas]
+        entradas = [entrada(item, campos) for item in itens]
+        resultados = [avaliar_cliente(linha, empresa, pipeline) for linha, empresa in entradas]
         return jsonify(resultados if lote else resultados[0])
 
     def resposta(atual):
@@ -352,7 +347,7 @@ def criar_app(gerador_mensagem=None):
             raise BadRequest("Informe um objeto com data_corte.")
         with lock:
             corte = corpo.get("data_corte", escolha)
-            novo = carregar(pasta_dados, corte, pipeline, modo)
+            novo = carregar(pasta_dados, corte, pipeline)
             cache, escolha = novo, corte
             revisoes.clear()
         return resposta(novo)
@@ -372,7 +367,7 @@ def criar_app(gerador_mensagem=None):
                 arquivo.save(pasta / arquivo.filename)
             corte = request.form.get("data_corte", escolha)
             try:
-                novo = carregar(pasta, corte, pipeline, modo)
+                novo = carregar(pasta, corte, pipeline)
             except BadRequest:
                 raise
             except Exception:

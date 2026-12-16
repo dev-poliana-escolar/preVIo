@@ -1,25 +1,38 @@
-# Reprodução de experimentos e benchmarks de IA
+# Laboratório de IA
 
-O [README principal](../README.md) cobre a execução do sistema. Esta pasta reúne ferramentas executadas à parte e os artefatos históricos. Os relatórios e a leitura das métricas estão no [índice de benchmarks](../docs/benchmarks/README.md).
+O [sistema oficial](../docs/arquitetura_sistema.md) usa regressão logística, regras determinísticas e Qwen sob demanda. Este guia reúne experimentos, artefatos históricos e os comandos para reprodução.
+
+| Documento | O que contém |
+| --- | --- |
+| [Decisões e benchmarks de IA](decisoes_e_benchmarks_ia.md) | Treino, métricas comparativas, custos de latência e proposta de usar Laya como segunda opinião. |
+| [Experimentos com Laya](relatorios/experimentos_laya.md) | Resultados detalhados do base, V2 e V3, além do protótipo local. |
+| [Diagnóstico do sinal tabular](relatorios/diagnostico_sinal_tabular.md) | Cortes históricos e comparação entre regressão logística e floresta aleatória. |
+| [Dicionário dos benchmarks](relatorios/dicionario_benchmarks.md) | Campos, métricas, unidades e arquivos brutos. |
+
+## Ferramentas e artefatos
+
 
 | Caminho | Uso |
 | --- | --- |
 | [`scripts/validar_features.py`](scripts/validar_features.py) | Valida os indicadores do híbrido e o corte temporal. |
 | [`scripts/diagnostico_sinal.py`](scripts/diagnostico_sinal.py) | Compara regressão logística e floresta aleatória em cortes históricos. |
+| [`hibrido_laya_online.py`](hibrido_laya_online.py) | Reaproveita o score oficial e consulta Laya para escolher o encaminhamento nos experimentos. |
 | [`scripts/benchmark_hibrido.py`](scripts/benchmark_hibrido.py) | Mede o híbrido com regras e com Laya na mesma amostra. |
 | [`scripts/benchmark_laya.py`](scripts/benchmark_laya.py) e [`metricas_benchmark.py`](scripts/metricas_benchmark.py) | Avaliam Laya base, V2 e V3. O módulo de métricas também serve ao híbrido. |
 | [`scripts/gerar_dataset_treino.py`](scripts/gerar_dataset_treino.py) e [`gerar_dataset_treino_v3.py`](scripts/gerar_dataset_treino_v3.py) | Geram os conjuntos de treino e validação históricos de V2 e V3. |
 | [`scripts/laya_engine_v1.py`](scripts/laya_engine_v1.py) e [`laya_engine.py`](scripts/laya_engine.py) | Guardam os contratos históricos usados pelo base/V2 e pelo V3, respectivamente. |
-| [`notebooks/`](notebooks/) e [`modelfiles/`](modelfiles/) | Guardam o treino em Colab, a exportação GGUF e a configuração para importar V2 e V3 no Ollama. |
-| [`benchmarks/`](benchmarks/) | Guarda JSONs de Laya base, V2 e V3 e CSVs do diagnóstico tabular. Os JSONs do híbrido ficam em [docs/benchmarks/hibrido/](../docs/benchmarks/hibrido/). |
-| [`interjato-churn/`](interjato-churn/) | Guarda o [protótipo de teste local](../docs/prototipo_interjato_churn.md) com um cliente fictício. |
+| [`notebooks/`](notebooks) e [`modelfiles/`](modelfiles) | Guardam o treino em Colab, a exportação GGUF e a configuração para importar V2 e V3 no Ollama. |
+| [`benchmarks/`](benchmarks) | Guarda JSONs de Laya base, V2 e V3 e CSVs do diagnóstico tabular. Os JSONs do híbrido ficam em [docs/benchmarks/hibrido/](../docs/benchmarks/hibrido). |
+| [`interjato-churn/`](interjato-churn) | Guarda o [protótipo de teste local](relatorios/experimentos_laya.md#prototipo-local) com um cliente fictício. |
 
 ## Validar os indicadores e reproduzir o híbrido
 
-Execute os comandos na raiz do repositório em um ambiente Python 3.12 com as dependências instaladas.
+Execute na raiz do repositório com Python 3.12. Use o ambiente abaixo para instalar as dependências oficiais e experimentais:
 
 ```sh
-python -m pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r arquivo_ia/requirements.txt
 python -m arquivo_ia.scripts.validar_features
 ```
 

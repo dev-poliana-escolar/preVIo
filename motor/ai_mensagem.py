@@ -16,8 +16,7 @@ import os
 import re
 import urllib.request
 
-_BASE_OLLAMA = os.getenv("TYPESAFE_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
-OLLAMA_URL = os.getenv("OLLAMA_URL", f"{_BASE_OLLAMA}/api/generate")
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
 OLLAMA_MODELO = os.getenv("OLLAMA_MODELO", "qwen2.5:1.5b")
 OLLAMA_TIMEOUT = int(os.getenv("OLLAMA_TIMEOUT", "90"))
 

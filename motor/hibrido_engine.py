@@ -7,7 +7,6 @@ from time import perf_counter
 
 import joblib
 import pandas as pd
-from typesafe_sdk import Choice, RetryPolicy, TypeSafeClient, TypeSafeError
 
 from conectores.fontes import FonteArquivos
 from motor.treino_hibrido import preparar_particoes, pipeline_tabular, regressao_logistica
@@ -50,10 +49,6 @@ ACOES = {
     "Comercial": "Revisar vigência e escopo do contrato antes de sugerir acompanhamento.",
     "Financeiro": "Conferir títulos e faturamento no Omie antes de propor contato.",
 }
-PERGUNTA = {"abordagem": Choice(instructions="Select the retention approach supported by the observed reasons.",
-    criteria={"Suporte": "Review service quality, incidents or support tickets.",
-              "Comercial": "Review contract scope, renewal or account needs.",
-              "Financeiro": "Review billing, overdue amounts or payment timing."})}
 
 
 def treinar(caminho=MODELO):
@@ -70,12 +65,6 @@ def treinar(caminho=MODELO):
     finally:
         temporario.unlink(missing_ok=True)
     return pipeline
-
-
-def cliente_laya():
-    return TypeSafeClient(base_url=os.getenv("TYPESAFE_BASE_URL", "http://127.0.0.1:11434"),
-                          api_key=os.getenv("TYPESAFE_API_KEY", "ollama"), model="laya:latest",
-                          timeout=30, retry=RetryPolicy(max_retries=0))
 
 
 def numero(valor):
@@ -122,11 +111,19 @@ def area_por_regras(top, linha):
     return "Comercial"
 
 
-def avaliar_cliente(linha, empresa, pipeline, modo_acao="regras", cliente=None):
+def encaminhamento(area, segmento):
+    if area == "Monitoramento":
+        acao = ACAO_ROTINA
+    else:
+        contato = "o gestor do contrato público" if segmento == "B2G" else "o responsável pela conta"
+        acao = f"{ACOES[area]} Validar a abordagem com {contato}."
+    return {"area_responsavel": area, "acao_sugerida": acao,
+            "diretriz_proposta": PROPOSTAS.get(area)}
+
+
+def avaliar_cliente(linha, empresa, pipeline):
     """Recebe indicadores consolidados no corte e um cadastro de empresas() com o mesmo ID."""
     inicio = perf_counter()
-    if modo_acao not in ("regras", "laya"):
-        raise ValueError("modo_acao deve ser regras ou laya")
     if int(linha["cliente_id"]) != int(empresa["cliente_id"]) or empresa["segmento"] not in ("B2B", "B2G"):
         raise ValueError("Cadastro incompatível com o cliente ou segmento inválido")
     entrada = pd.DataFrame([{c: linha[c] for c in pipeline.feature_names_in_}], dtype=float)
@@ -140,35 +137,17 @@ def avaliar_cliente(linha, empresa, pipeline, modo_acao="regras", cliente=None):
         resumo[RESUMO.get(col, col)] = valor
         texto = str(valor).replace(".", ",")
         motivos.append(f"{ROTULOS[col]}: {texto}")
-    area = area_por_regras(top, linha)
-    origem = "logistica+regras"
-    if not motivos:
-        motivos = [SEM_SINAIS]
     if faixa == "baixo":
         area = "Monitoramento"
         origem = "logistica+monitoramento"
-    elif modo_acao == "laya":
-        state = {"score_risco": score, "motivos": motivos, "segmento": empresa["segmento"]}
-        try:
-            if cliente is None:
-                with cliente_laya() as local:
-                    resposta = local.system_one(state=state, questions=PERGUNTA)
-            else:
-                resposta = cliente.system_one(state=state, questions=PERGUNTA)
-            area = resposta.choices["abordagem"].choice
-            if area not in PROPOSTAS:
-                raise ValueError("Abordagem fora do catálogo")
-            origem = "logistica+laya:latest"
-        except (TypeSafeError, KeyError, ValueError):
-            area = area_por_regras(top, linha)
-            origem = "logistica+regras_fallback"
-    contato = "o gestor do contrato público" if empresa["segmento"] == "B2G" else "o responsável pela conta"
+    else:
+        area = area_por_regras(top, linha)
+        origem = "logistica+regras"
     return {"cliente_id": int(linha["cliente_id"]), "nome_cliente": empresa["nome"],
             "segmento": empresa["segmento"], "area_atuacao": empresa["area"],
             "score_risco": score, "faixa_risco": faixa,
-            "motivos": motivos, "indicadores_resumo": resumo, "area_responsavel": area,
-            "acao_sugerida": ACAO_ROTINA if faixa == "baixo" else f"{ACOES[area]} Validar a abordagem com {contato}.",
-            "diretriz_proposta": PROPOSTAS.get(area), "origem": origem,
+            "motivos": motivos or [SEM_SINAIS], "indicadores_resumo": resumo,
+            **encaminhamento(area, empresa["segmento"]), "origem": origem,
             "latencia_ms": round((perf_counter() - inicio) * 1000, 3)}
 
 

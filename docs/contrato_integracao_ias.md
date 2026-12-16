@@ -1,81 +1,25 @@
-# Integração IA 1 + IA 2 e Contrato da API para o Frontend
+# Contrato de integração das IAs e da API
 
-Este documento registra as decisões arquiteturais (ADR) da camada de integração entre a **IA 1** ([motor/hibrido_engine.py](../motor/hibrido_engine.py)) e a **IA 2** ([motor/ai_mensagem.py](../motor/ai_mensagem.py)), além do contrato REST exposto por [app.py](../app.py) para consumo pelo frontend.
+O [Flask](../app.py) entrega à API e ao painel as avaliações produzidas por [regressão logística e regras determinísticas](motor_risco_e_regras.md). O [adaptador de mensagens](../motor/ai_mensagem.py) usa Qwen sob demanda para clientes de risco médio ou alto com diretriz. O Compose aponta para o Ollama do host por `OLLAMA_URL` (endpoint de geração) e `OLLAMA_MODELO` (`qwen2.5:1.5b` por padrão). Se o serviço falhar ou a resposta não passar na validação, o Flask devolve o texto de contingência. O operador pode editar, aprovar ou rejeitar o rascunho. A aprovação monta o payload de integração.
 
-## Modelo usado pelo `app.py` hoje
+O híbrido com Laya permaneceu no laboratório: mudou 83 dos 121 encaminhamentos elegíveis, manteve a mesma capacidade de detectar desativações e foi mais lento. A amostra não aponta a equipe correta, então a mudança não comprova melhora. Veja a [comparação detalhada e a proposta de segunda opinião](../arquivo_ia/decisoes_e_benchmarks_ia.md#hibrido-com-regras-e-laya-online).
 
-Ao iniciar o Flask, `criar_app()` carrega o [pipeline já treinado](../modelos/hibrido_logistica.joblib) uma vez por instância da aplicação. Ao reiniciar o Flask depois de editar `app.py`, ele volta a carregar o artefato salvo. Para refazer o treino, execute `python -m motor.hibrido_engine`, que substitui esse arquivo. O [pipeline tabular](../motor/treino_hibrido.py) usa 20 indicadores de entrada, imputação pela mediana com indicadores de ausência, padronização e regressão logística com pesos de classe balanceados. O alvo é a desativação parcial ou total em até 177 dias após o corte. O score de 0 a 100 serve para priorizar a fila. As faixas são baixa abaixo de 30, média de 30 até abaixo de 50 e alta a partir de 50.
-
-Na carga inicial, o Flask lê as planilhas em `PREVIO_DADOS` (por padrão, `dados/` localmente e `/app/dados` no Compose), usa `DATA_CORTE` para consolidar os indicadores e avalia os clientes cadastrados até o corte com pontos ativos. O painel e `GET /api/clientes` leem a mesma fila em memória. Reprocessar os dados recalcula a fila com o pipeline já carregado.
-
-| Configuração | O que a aplicação executa |
-| --- | --- |
-| `MODO_ACAO=regras` (padrão) | A regressão calcula o risco. Para as faixas média e alta, regras locais escolhem a área e o sistema usa a ação e a diretriz do catálogo. |
-| `MODO_ACAO=laya` | A mesma regressão calcula o risco. Para as faixas média e alta, `laya:latest` recebe score, segmento e motivos e escolhe uma área do mesmo catálogo. O motor usa regras se a chamada falhar ou a resposta for inválida e registra `logistica+regras_fallback` em `origem`. |
-| Ambas as configurações | A faixa baixa segue para Monitoramento sem consulta ao Laya. O Qwen (`qwen2.5:1.5b` por padrão) gera rascunhos sob demanda na rota de mensagens e também funciona com a triagem por regras. |
-
-No Compose, use `docker compose up --build` para regras ou `MODO_ACAO=laya docker compose up --build` para habilitar Laya no lote. A avaliação avulsa em `POST /api/avaliar` tem padrão próprio (`regras`) e permite escolher `modo_acao=laya` por requisição ou por item. [Configuração do Compose](../docker-compose.yml)
-
-## Comparativo do híbrido com e sem Laya
-
-A rodada com Laya online, registrada no commit `6307930`, avaliou os mesmos 134 clientes no corte de 02/03/2026 às 12h, em Fortaleza. O hash do pipeline dessa rodada coincide com o do artefato atual. Foram 34 desativações observadas e 100 controles. A tabela usa a faixa alta como alerta. [Comparativo completo](benchmarks/comparativo_final_motores.md)
-
-| Medida | Híbrido com regras | Híbrido com Laya online |
-| --- | ---: | ---: |
-| Desativações detectadas | 20 de 34 | 20 de 34 |
-| Falsos positivos | 41 | 41 |
-| Recall / precisão | 58,82% / 32,79% | 58,82% / 32,79% |
-| Latência média por cliente | 4,92 ms | 440,24 ms |
-| Latência p95 por cliente | 6,79 ms | 552,28 ms |
-| Soma dos tempos das 134 avaliações | 0,66 s | 58,99 s |
-| Encaminhamentos para Suporte / Comercial / Financeiro | 77 / 29 / 15 | 52 / 65 / 4 |
-
-Os tempos medem a avaliação com o pipeline e os indicadores já em memória. A rodada online teve 121 chamadas ao Laya e 13 casos de Monitoramento. Já os [JSONs atuais do benchmark](benchmarks/hibrido/metricas.json) registram outra rodada, em que os 121 casos elegíveis usaram fallback. Seus tempos medem a execução com fallback.
-
-**Vale usar Laya?** Para detectar desativações e ordenar a fila, os modos são equivalentes. A rodada confirmou score, faixa, motivos e indicadores idênticos para os 134 clientes. O efeito do Laya apareceu no encaminhamento: área e diretriz mudaram em 83 dos 121 casos elegíveis, com uma latência média cerca de 89 vezes maior. Como a amostra tem rótulos de desativação e não tem rótulos sobre a melhor área ou abordagem, essa mudança por si só não demonstra vantagem operacional. Mantenha `regras` como padrão para a carga do painel. Se quiser avaliar a vantagem da triagem Laya, compare os casos divergentes com revisão humana e meça a adequação da área, a necessidade de reencaminhamento e a aceitação da diretriz.
-
-## Arquitetura da Integração
-
-```mermaid
-flowchart LR
-  subgraph IA1["IA 1 · Modelo de Decisão (Lote / Síncrono)"]
-    D["Planilhas / APIs<br/>Bitrix24 · Omie · Zabbix"] --> M["avaliar_cliente<br/>Logística + Regras ou laya:latest"]
-  end
-
-  subgraph BFF["Camada de Integração (Flask BFF + ACL)"]
-    M --> C["Cache em memória<br/>por data_corte"]
-    C --> G["GET /api/clientes<br/>GET /api/clientes/:id"]
-    C --> ACL["ACL · montar_contexto()<br/>traduz saída da IA 1"]
-    ACL --> IA2["IA 2 · gerar_mensagem()<br/>Ollama qwen2.5:1.5b + fallback"]
-    IA2 --> P1["POST /api/clientes/:id/mensagem"]
-    P2["POST /api/clientes/:id/avaliar-mensagem"] --> ST["Estado HITL (revisoes)<br/>pendente · rascunho · aprovado · rejeitado"]
-  end
-
-  subgraph FE["Frontend + Revisão Humana (AVALIAR)"]
-    G --> UI["Painel e Detalhe do Cliente"]
-    UI -->|Clique do operador| P1
-    P1 -->|Rascunho editável| UI
-    UI -->|Aprovar / Rejeitar| P2
-    P2 -->|payload_integracao| CRM["Envio futuro Bitrix24 / Cliente"]
-  end
-```
-
----
+Para executar o sistema, use `docker compose up --build`. A avaliação avulsa em `POST /api/avaliar` usa as regras oficiais e rejeita `modo_acao`. Veja também [ingestão e corte](ingestao_e_dados.md) e o [fluxo completo](arquitetura_sistema.md).
 
 ## ADR-01: Decisões de Implementação da Camada de Integração
 
 ### Contexto
 As duas IAs foram construídas de forma independente com contratos distintos:
-- A **IA 1** combina regressão logística tabular com triagem (`regras` ou `laya:latest`), produzindo `score_risco`, `faixa_risco`, `motivos`, `indicadores_resumo`, `area_responsavel`, `acao_sugerida` e `diretriz_proposta`.
+- A **IA 1** combina regressão logística tabular com triagem por regras determinísticas, produzindo `score_risco`, `faixa_risco`, `motivos`, `indicadores_resumo`, `area_responsavel`, `acao_sugerida` e `diretriz_proposta`.
 - A **IA 2** usa um modelo generativo local (`qwen2.5:1.5b` via Ollama) para redigir uma mensagem empática de retenção ao cliente, com validação de palavras proibidas e fallback determinístico.
 
 Era necessário integrar as duas IAs sem alterar as regras de decisão internas de cada modelo e entregar uma API pronta para o frontend, contemplando a etapa de revisão humana (**AVALIAR**) antes do contato com o cliente.
 
-### Decisões Tomadas (Baseadas na Literatura)
+### Decisões de integração
 
 1. **Arquitetura Híbrida (*Tabular ML + LLM*) com Acionamento Sob Demanda**
    - **Decisão:** Manter a IA 1 responsável pela pontuação e priorização na carga do lote (~5 ms/cliente em regras) e acionar a IA 2 apenas sob demanda via `POST /api/clientes/<id>/mensagem` para clientes com `diretriz_proposta != null` (faixas `medio` e `alto`).
-   - **Motivação:** O pipeline tabular mantém a pontuação reproduzível nos dois modos. Gerar o rascunho apenas quando o operador solicitar mantém o custo do Qwen fora da carga do painel.
+   - **Motivação:** O pipeline e as regras mantêm a avaliação oficial reproduzível. Gerar o rascunho apenas quando o operador solicitar mantém o custo do Qwen fora da carga do painel.
 
 2. **Camada Anticorrupção (*Anti-Corruption Layer — ACL*) em `motor/ai_mensagem.py`**
    - **Decisão:** Isolar a tradução de contratos dentro de `montar_contexto(cliente)`.
@@ -102,6 +46,26 @@ Era necessário integrar as duas IAs sem alterar as regras de decisão internas 
 ## Contrato da API para o Frontend
 
 Todas as rotas `/api/*` aceitam requisições cross-origin (`Access-Control-Allow-Origin: *`, configurável via `CORS_ALLOW_ORIGIN`).
+
+### Campos da avaliação
+
+| Campo | Leitura para consumo e revisão |
+|---|---|
+| `cliente_id` | Identifica a conta e permite cruzar o resultado com o cadastro. |
+| `nome_cliente` | Identifica o destinatário para conferência do administrador. |
+| `segmento` | `B2B` ou `B2G`. Orienta o tratamento do responsável pela conta ou do gestor do contrato público. |
+| `area_atuacao` | Setor da empresa, vindo de `empresa["area"]`. Dá contexto ao revisor. |
+| `score_risco` | Pontuação da regressão, de 0 a 100. Ordena a fila para revisão. |
+| `faixa_risco` | `baixo`, `medio` ou `alto`. Situa a prioridade do caso. |
+| `motivos` | Lista de explicações derivadas do modelo. Sustenta as afirmações do rascunho, inclusive quando o motor informa ausência de sinais críticos. |
+| `indicadores_resumo` | Evidência numérica no corte. Os campos fixos são `quedas_30d`, `minutos_queda_30d`, `violacoes_sla_30d`, `chamados_repetidos`, `dias_atraso_maximo` e `saldo_vencido`. Um valor `null` significa dado indisponível. Zero é um valor observado. |
+| `area_responsavel` | Destino interno da triagem: `Suporte`, `Comercial`, `Financeiro` ou `Monitoramento`. |
+| `acao_sugerida` | Providência interna para a equipe. Ajuda o administrador a conferir o que precisa ser validado antes do contato. |
+| `diretriz_proposta` | Abordagem do catálogo para orientar o texto do Qwen. `null` significa acompanhamento de rotina e encerra o fluxo antes da redação. |
+| `origem` | Rastreia o encaminhamento: `logistica+monitoramento` para risco baixo, `logistica+regras` para a triagem oficial por regras. |
+| `latencia_ms` | Tempo da avaliação individual em milissegundos. Serve à auditoria de desempenho. |
+
+Para revisar um caso concreto, compare os valores em `motivos` e `indicadores_resumo` com a abordagem sugerida em `diretriz_proposta`. A diretriz orienta uma proposta sujeita à aprovação. [Três exemplos reais do benchmark](benchmarks/hibrido/exemplos.json) · [Dicionário dos campos e métricas](../arquivo_ia/relatorios/dicionario_benchmarks.md)
 
 ### 1. Listar clientes (com status da revisão)
 - **Rota:** `GET /api/clientes`

@@ -2,16 +2,18 @@
 import hashlib
 import json
 from collections import Counter
+from functools import partial
 from statistics import mean
 
 import joblib
 import pandas as pd
 from sklearn.metrics import auc, precision_recall_curve, roc_auc_score
 
+from arquivo_ia.hibrido_laya_online import avaliar_cliente_laya, cliente_laya
 from arquivo_ia.scripts.metricas_benchmark import _gravar, _metricas
 from conectores.fontes import FonteArquivos
 from motor.features import consolidar_clientes
-from motor.hibrido_engine import AMOSTRA, MODELO, RAIZ, avaliar_cliente, cliente_laya
+from motor.hibrido_engine import AMOSTRA, MODELO, RAIZ, avaliar_cliente
 
 SAIDA = RAIZ / "docs/benchmarks/hibrido"
 HASH_AMOSTRA = "f6561b8f0bee60ec5415168880665d096a75085764f005cc1f987692051aa9b6"
@@ -34,12 +36,14 @@ def main():
     metricas = {}
     resultados = {}
     with cliente_laya() as cliente:
-        for modo in ("regras", "laya"):
+        avaliadores = {"regras": avaliar_cliente,
+                       "laya": partial(avaliar_cliente_laya, cliente=cliente)}
+        for modo, avaliar in avaliadores.items():
             saidas = []
             for linha in linhas:
                 id_cliente = linha["cliente_id"]
                 entrada = dict(linha, violacoes_sla_30d=base.at[id_cliente, "violacoes_sla_30d"])
-                saidas.append(avaliar_cliente(entrada, empresas.loc[id_cliente], pipeline, modo, cliente))
+                saidas.append(avaliar(entrada, empresas.loc[id_cliente], pipeline))
                 if len(saidas) % 25 == 0:
                     print(f"{modo}: {len(saidas)}/{len(linhas)}", flush=True)
             resultados[modo] = saidas

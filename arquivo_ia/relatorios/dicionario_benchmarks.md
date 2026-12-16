@@ -12,7 +12,7 @@ Imagine a equipe de retenção recebendo a fila do motor híbrido. Cada cliente 
 | Ficou fora do alerta | **14 FN** · falsos negativos, casos que passaram sem alerta | **59 VN** · verdadeiros negativos, controles que ficaram fora da fila | 73 |
 | Total | 34 | 100 | 134 |
 
-Um **falso positivo** pode ter sofrido quedas ou ter saldo vencido. O que torna o alerta falso para esta avaliação é o desfecho observado. Um **falso negativo** pode até ter recebido risco médio. No híbrido, somente a faixa alta conta como alerta oficial. [Métricas da rodada](hibrido/metricas.json)
+Um **falso positivo** pode ter sofrido quedas ou ter saldo vencido. O que torna o alerta falso para esta avaliação é o desfecho observado. Um **falso negativo** pode até ter recebido risco médio. No híbrido, somente a faixa alta conta como alerta oficial. [Métricas da rodada](../../docs/benchmarks/hibrido/metricas.json)
 
 ## 2. Como ler as métricas
 
@@ -28,7 +28,7 @@ Um **falso positivo** pode ter sofrido quedas ou ter saldo vencido. O que torna 
 | Impacto mensal capturado · `impacto_mensal_capturado_brl` | Quanto da perda mensal observada estava nos clientes detectados? | **R$ 156.750,14** dos **R$ 203.458,54** observados. Receita efetivamente recuperada depende de medir o resultado de uma intervenção. |
 | Latência · `latencia_ms`, `media`, `p95` | Quanto tempo levou a avaliação individual? | A unidade é milissegundo (1.000 ms = 1 s). O p95 é o tempo até o qual se completaram aproximadamente 95% das avaliações. O modo Laya inclui o tempo da chamada local quando ela ocorre. |
 
-No JSON, `0.588235` representa uma fração e corresponde a aproximadamente 58,82% de recall. A ROC-AUC e a PR-AUC avaliam o **ranking** ao longo de vários limiares. VP, FP, FN, VN, precisão, recall, F1 e impacto capturado dependem do **limiar escolhido**. Se o motor não emitir nenhum alerta, a precisão fica indefinida (0/0), registrada como `null` no JSON e “—” no relatório. Isso aconteceu com o V3. [Comparativo dos motores](comparativo_final_motores.md)
+No JSON, `0.588235` representa uma fração e corresponde a aproximadamente 58,82% de recall. A ROC-AUC e a PR-AUC avaliam o **ranking** ao longo de vários limiares. VP, FP, FN, VN, precisão, recall, F1 e impacto capturado dependem do **limiar escolhido**. Se o motor não emitir nenhum alerta, a precisão fica indefinida (0/0), registrada como `null` no JSON e “—” no relatório. Isso aconteceu com o V3. [Comparativo dos motores](../decisoes_e_benchmarks_ia.md)
 
 ## 3. Corte, amostra e nomes dos arquivos
 
@@ -40,9 +40,9 @@ No JSON, `0.588235` representa uma fração e corresponde a aproximadamente 58,8
 | Onde procurar | O que se encontra |
 |---|---|
 | [amostra.json](../../dados/benchmarks/amostra.json) | Lista `clientes` com o ID, os indicadores congelados e os alvos. Use `cliente_id` para cruzar com todos os resultados. |
-| [baseline](relatorio_laya_base.md), [v2](comparativo_laya_v2.md), [v3](relatorio_laya_v3.md) | `resultados*.json` contém as respostas individuais do Laya, indexadas pela representação textual do ID. `metricas*.json` agrega a rodada por dimensão e regra combinada. |
+| [baseline](experimentos_laya.md#laya-base), [v2](experimentos_laya.md#v2-comparativo), [v3](experimentos_laya.md#v3-relatorio) | `resultados*.json` contém as respostas individuais do Laya, indexadas pela representação textual do ID. `metricas*.json` agrega a rodada por dimensão e regra combinada. |
 | [diagnostico_sinal](diagnostico_sinal_tabular.md) | Em `cortes.csv`, cada linha é um corte histórico. Em `perfil.csv`, cada linha é uma variável (`feature`), e `cobertura` é a fração do grupo com valor disponível. `importancia.csv` mede a queda média de ROC-AUC ao embaralhar uma variável. `metricas.csv` compara regressão logística e floresta aleatória. |
-| [hibrido](hibrido/exemplos.json) | Em `resultados_regras.json` e `resultados_laya.json`, `clientes` é uma lista. Cada item descreve o risco e o encaminhamento de uma empresa. Os dois arquivos cobrem a mesma população: somá-los duplicaria os clientes. |
+| [hibrido](../../docs/benchmarks/hibrido/exemplos.json) | Em `resultados_regras.json` e `resultados_laya.json`, `clientes` é uma lista. Cada item descreve o risco e o encaminhamento de uma empresa. Os dois arquivos cobrem a mesma população: somá-los duplicaria os clientes. |
 
 ## 4. Nomes dos campos e unidades
 
@@ -61,13 +61,13 @@ Bitrix fornece cadastro, pontos, chamados e faturamento. Zabbix fornece os event
 | `pontos_ativos_perdidos_30d`, `pontos_faturados_perdidos` | Pontos desativados na janela de 30 dias e redução da quantidade de pontos faturados entre os dois meses. Medem eventos operacionais e variação de faturamento, respectivamente. |
 | `saldo_vencido`, `dias_atraso_max` / `dias_atraso_maximo` | Saldo de títulos vencidos em reais e maior atraso em dias no corte. O resumo usa `dias_atraso_maximo`. O saldo é uma dívida observada, enquanto o impacto mensal mede perda recorrente associada à desativação. |
 
-**Zero, ausência e abstenção têm leituras diferentes.** `0` em `quedas_30d` registra zero quedas na janela observada. `null` indica valor indisponível. O contrato V3 representa indicadores ausentes como `unknown/missing`. Já `dados_insuficientes` é uma **classe de resposta do Laya** para uma dimensão. No cliente 2197, os seis indicadores do resumo são nulos. A faixa baixa orienta acompanhamento de rotina e esses nulos continuam indisponíveis para o texto de uma mensagem. [Exemplos de saída](hibrido/exemplos.json)
+**Zero, ausência e abstenção têm leituras diferentes.** `0` em `quedas_30d` registra zero quedas na janela observada. `null` indica valor indisponível. O contrato V3 representa indicadores ausentes como `unknown/missing`. Já `dados_insuficientes` é uma **classe de resposta do Laya** para uma dimensão. No cliente 2197, os seis indicadores do resumo são nulos. A faixa baixa orienta acompanhamento de rotina e esses nulos continuam indisponíveis para o texto de uma mensagem. [Exemplos de saída](../../docs/benchmarks/hibrido/exemplos.json)
 
 ## 5. Como cada motor transforma dados em alerta
 
 **Laya.** `early_churn_risk` avalia desativação precoce, nos primeiros 90 dias desde a ativação. `revenue_churn_risk` avalia risco de perda de receita recorrente. As classes são `baixo`, `medio`, `alto` e `dados_insuficientes`. O alerta combinado dispara com `alto` em qualquer dimensão e conta o cliente uma vez. Para comparar rodadas, o benchmark usa os mesmos 34 desfechos nas duas dimensões. O recall de Early, portanto, mede quantos desses 34 receberam alerta Early. A auditoria dos 128 clientes já acima de 90 dias é uma verificação separada.
 
-**Classe e score.** `probabilidades` contém os pesos de cada classe previstos pelo Laya. Nos relatórios, `P(alto) + P(medio)` soma as duas probabilidades da dimensão. O V3 calcula seu `score_risco` com pesos distintos para médio e alto. Por isso, todos os 134 clientes puderam receber a classe baixa mesmo com 114 scores distintos. [Relatório V3](relatorio_laya_v3.md)
+**Classe e score.** `probabilidades` contém os pesos de cada classe previstos pelo Laya. Nos relatórios, `P(alto) + P(medio)` soma as duas probabilidades da dimensão. O V3 calcula seu `score_risco` com pesos distintos para médio e alto. Por isso, todos os 134 clientes puderam receber a classe baixa mesmo com 114 scores distintos. [Relatório V3](experimentos_laya.md#v3-relatorio)
 
 **Híbrido.** A regressão logística produz um `score_risco` de 0 a 100 para priorização. Um score 80 requer calibração para ser interpretado como 80% de chance de cancelamento. As faixas são `baixo` para score < 30, `medio` para 30 ≤ score < 50 e `alto` para score ≥ 50. Os modos `regras` e `laya` alteram a triagem posterior ao score. Um cliente médio pode receber proposta de abordagem e continuar fora do alerta usado para calcular VP e FP.
 
@@ -75,4 +75,4 @@ Bitrix fornece cadastro, pontos, chamados e faturamento. Zabbix fornece os event
 
 ## 6. Exemplo completo de leitura
 
-Para o cliente **1982**, cruze o mesmo `cliente_id` no resultado híbrido e na amostra. O score **96,96** gerou alerta alto. Na amostra, `alvo_cancelamento_total` é `true`: o cliente soma **1 VP**. O saldo vencido era **R$ 3.305,80**, mas o valor que entra no impacto mensal capturado é **R$ 826,45**, registrado em `alvo_valor_mensal_impactado`. Assim, um arquivo explica por que o cliente entrou na fila e o outro permite avaliar o que a fila teria identificado. [Saída individual](hibrido/exemplos.json) · [Desfecho observado](../../dados/benchmarks/amostra.json)
+Para o cliente **1982**, cruze o mesmo `cliente_id` no resultado híbrido e na amostra. O score **96,96** gerou alerta alto. Na amostra, `alvo_cancelamento_total` é `true`: o cliente soma **1 VP**. O saldo vencido era **R$ 3.305,80**, mas o valor que entra no impacto mensal capturado é **R$ 826,45**, registrado em `alvo_valor_mensal_impactado`. Assim, um arquivo explica por que o cliente entrou na fila e o outro permite avaliar o que a fila teria identificado. [Saída individual](../../docs/benchmarks/hibrido/exemplos.json) · [Desfecho observado](../../dados/benchmarks/amostra.json)
